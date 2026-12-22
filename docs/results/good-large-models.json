@@ -1,0 +1,58 @@
+{
+ "qwen2.5-1.5b-base": {
+  "key": "qwen2.5-1.5b-base",
+  "repo": "Qwen/Qwen2.5-1.5B",
+  "family": "qwen2.5",
+  "size": "1.5B",
+  "tuned": false,
+  "precision": "fp16",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "licence": "apache-2.0",
+  "gated": false,
+  "base_model": null,
+  "weights_gb": 3.09,
+  "last_modified": "2024-10-08T10:56:50+00:00"
+ },
+ "qwen2.5-1.5b-tuned": {
+  "key": "qwen2.5-1.5b-tuned",
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+  "family": "qwen2.5",
+  "size": "1.5B",
+  "tuned": true,
+  "precision": "fp16",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "licence": "apache-2.0",
+  "gated": false,
+  "base_model": "Qwen/Qwen2.5-1.5B",
+  "weights_gb": 3.09,
+  "last_modified": "2024-09-25T12:32:50+00:00"
+ },
+ "qwen2.5-7b-base": {
+  "key": "qwen2.5-7b-base",
+  "repo": "Qwen/Qwen2.5-7B",
+  "family": "qwen2.5",
+  "size": "7B",
+  "tuned": false,
+  "precision": "4bit",
+  "revision": "d149729398750b98c0af14eb82c78cfe92750796",
+  "licence": "apache-2.0",
+  "gated": false,
+  "base_model": null,
+  "weights_gb": 15.23,
+  "last_modified": "2024-09-25T12:32:32+00:00"
+ },
+ "qwen2.5-7b-tuned": {
+  "key": "qwen2.5-7b-tuned",
+  "repo": "Qwen/Qwen2.5-7B-Instruct",
+  "family": "qwen2.5",
+  "size": "7B",
+  "tuned": true,
+  "precision": "4bit",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "licence": "apache-2.0",
+  "gated": false,
+  "base_model": "Qwen/Qwen2.5-7B",
+  "weights_gb": 15.23,
+  "last_modified": "2025-01-12T02:10:10+00:00"
+ }
+}

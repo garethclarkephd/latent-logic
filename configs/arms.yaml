@@ -1,0 +1,58 @@
+# Experiment arms. All arms are matched on parameter count.
+# Budgets count every parameter, positions included (T1-D2), matched within ±2%.
+param_budgets: [3000, 12000, 50000, 107000, 400000, 1500000]
+
+arms:
+  - id: 1
+    name: fixed_depth
+    core: transformer
+    looped: false
+    halting: null
+    attention: standard
+    isolates: baseline
+
+  - id: 2
+    name: looped_halting
+    core: transformer_block
+    looped: true
+    halting: convergence    # exit at the first t >= 2 with KL(p_t || p_t-1) < tau (Tier 1 decision 6); no halting head
+    attention: standard
+    isolates: recurrence and adaptive depth
+
+  - id: 3
+    name: looped_safer_heads
+    core: transformer_block
+    looped: true
+    halting: learned
+    attention: safer        # h += out_pos - out_neg, S(.) learned
+    isolates: subversion as an operation within attention
+
+  - id: 4
+    name: looped_safer_verifier
+    core: transformer_block
+    looped: true
+    halting: safer_verifier # halt when the subversion channel reports consistency
+    attention: safer
+    isolates: subversion as consistency checker and compute governor
+
+  - id: 5
+    name: looped_diff_attention
+    core: transformer_block
+    looped: true
+    halting: learned
+    attention: differential # Ye et al. 2024
+    isolates: where to attend vs what retrieved content means
+
+tasks: [evaluate, compose, validity, chain, fixedpoint]
+
+control:
+  task: agreement           # MiniLang v2 agreement grammar (to be re-implemented)
+  expectation: no SAFER gain
+
+metrics:
+  - accuracy_on_compound_split
+  - corr_iterations_vs_min_steps
+  - iteration_savings_mt_vs_mp
+  - convergence_vs_oscillation_on_fixedpoint
+  - param_scaling_curve
+  - latent_state_decodability

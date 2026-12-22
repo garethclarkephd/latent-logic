@@ -1,0 +1,9 @@
+# Tier 1 pilot cell (full), written by scripts/tier1_pilot.py. Seeds: 0, 1 (pass --seed).
+task: good
+split: ex
+arm: looped
+budget: 107K
+lr: 0.001
+max_steps: 200000
+patience: 0
+name: good-full

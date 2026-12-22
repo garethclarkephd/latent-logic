@@ -1,0 +1,16 @@
+# Smoke run (plan task 6): evaluate fh on the gate's quick corpus, arm 1 at 3K, 50 steps.
+# `scripts/train.py --config configs/tier1/smoke.yaml --device cuda --set arm=looped --set budget=107K --max-steps 300`
+# measures throughput for the other cells. skip_gate is allowed only together with quick: true.
+task: evaluate
+split: fh
+quick: true
+skip_gate: true
+arm: fixed
+budget: 3K
+seed: 0
+max_steps: 50
+eval_every: 25
+patience: 0
+val_max: 2000
+extra_tests: [de]
+name: smoke

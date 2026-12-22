@@ -1,0 +1,1397 @@
+{
+ "name": "tier1-pilot",
+ "report_stage": "pilot",
+ "commit": "d1d44a333c1327f97b8dcac49b00a860ad0e84bb",
+ "code_fingerprint": "1155e0c81ac19ed7",
+ "lr": {
+  "fixed/50K": 0.002,
+  "fixed/107K": 0.001,
+  "looped/50K": 0.002,
+  "looped/107K": 0.001
+ },
+ "schedule": {
+  "gpu_hours": 15.0,
+  "budget_s": 54000.0,
+  "n_runs": 36,
+  "overhead_s_total": 1519.3043119008119,
+  "seconds_per_step_total": 1.1817720000001404,
+  "max_steps_raw": 44408.4778519824,
+  "max_steps": 44000,
+  "patience": 11000,
+  "expected_s_at_max_steps": 53517.27231190699
+ },
+ "runs": {
+  "0c6f52531112": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "0f818b63f38d": {
+   "stage": "throughput",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "id",
+    "rung": "Z2",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.002,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 2000,
+    "patience": 0,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "10f645776784": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fn",
+    "rung": null,
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "17d4f65a1284": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "Z2",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "199db2702b66": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fn",
+    "rung": null,
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "looped",
+    "budget": "50K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.002,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "1d236fb77f73": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fn",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "201df3872fc9": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "id",
+    "rung": "R0",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "2aca4c314c40": {
+   "stage": "lr",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.002,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "3277421608a2": {
+   "stage": "lr",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "50K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.004,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "3b65dda17ddf": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "id",
+    "rung": "Z2",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "4661c91c6437": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "50K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.002,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "47c7dd000f35": {
+   "stage": "lr",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "50K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "4ddb78ebcec4": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "50K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.002,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "5915d6848bef": {
+   "stage": "throughput",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.002,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 2000,
+    "patience": 0,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "5c04df83794b": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "id",
+    "rung": "Z2",
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "5f150f54e347": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "id",
+    "rung": "R0",
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "6c83fa810411": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fn",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "50K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.002,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "7c72179113d3": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "85371225bff2": {
+   "stage": "lr",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "50K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "8639d022b1f6": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "id",
+    "rung": "Z2",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "8ca853a891c2": {
+   "stage": "lr",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.004,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "90ca5ed97f81": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "id",
+    "rung": "R0",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "971ba3bcc2c3": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fn",
+    "rung": null,
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "98b11886861f": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "9ba01caf639b": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "id",
+    "rung": "Z2",
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "9bb50b2068a7": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "R0",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "a4f1f3a3e37e": {
+   "stage": "lr",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.004,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "a777eb1aa7a4": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fn",
+    "rung": null,
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "fixed",
+    "budget": "50K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.002,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "b3ef9e9f4158": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "Z2",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "bf7d59c8e89f": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "R0",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "bf9e74fd0037": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "fixed",
+    "budget": "50K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.002,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "c935ac0f04c1": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fn",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "ca264cfdbcf4": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fn",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "50K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.002,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "cf6b3de67b85": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "looped",
+    "budget": "50K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.002,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "d006d25d18ee": {
+   "stage": "lr",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "50K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.004,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "d38f88e22832": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "id",
+    "rung": "R0",
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "ebe193cf207b": {
+   "stage": "throughput",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.002,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 2000,
+    "patience": 0,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "f164da2e3857": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "f4369668dd10": {
+   "stage": "lr",
+   "status": "done",
+   "config": {
+    "task": "evaluate",
+    "split": "fh",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.002,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 44000,
+    "patience": 11000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": [
+     "de"
+    ]
+   }
+  },
+  "f6eac917abe7": {
+   "stage": "throughput",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "id",
+    "rung": "Z2",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.002,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 2000,
+    "patience": 0,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+# Tier 1 pilot cell (lr), written by scripts/tier1_pilot.py. Seeds: 0 (pass --seed).
+task: evaluate
+split: fh
+arm: fixed
+budget: 50K
+extra_tests:
+- de
+lr: 0.004
+max_steps: 44000
+patience: 11000
+name: tier1-lr

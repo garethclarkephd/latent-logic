@@ -1,0 +1,364 @@
+<title>Latent Logic Good Task</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the Field Guide's reading column and tokens; one working outcome table, then measured rule signatures, then the forecast */
+:root{
+  --paper:#f1f4f2;--card:#ffffff;--sunk:#e4e9e6;--ink:#15191c;--ink-2:#465057;--ink-3:#6a747d;--rule:#d0d8d4;
+  --accent:#3a3eae;--accent-bg:#e3e4f6;--on-accent:#ffffff;
+  --good:#1d7a58;--bad:#b3402f;--mixed:#8a6100;--neutral:#6a747d;
+  --sid:#3a3eae;--sex:#0f7d86;
+  --display:"Schibsted Grotesk",ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101416;--card:#171c1f;--sunk:#20272b;--ink:#e8ecee;--ink-2:#b2bcc2;--ink-3:#919ca5;--rule:#2c353a;
+  --accent:#9ea3f5;--accent-bg:#252848;--on-accent:#101416;
+  --good:#5fc79d;--bad:#ee8b7b;--mixed:#d9ab3f;--neutral:#919ca5;
+  --sid:#9ea3f5;--sex:#4fc3cc;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101416;--card:#171c1f;--sunk:#20272b;--ink:#e8ecee;--ink-2:#b2bcc2;--ink-3:#919ca5;--rule:#2c353a;
+  --accent:#9ea3f5;--accent-bg:#252848;--on-accent:#101416;
+  --good:#5fc79d;--bad:#ee8b7b;--mixed:#d9ab3f;--neutral:#919ca5;
+  --sid:#9ea3f5;--sex:#4fc3cc;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.62 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 3rem}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.12}
+h1{font-size:clamp(2.4rem,6.4vw,4rem);font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(1.55rem,3.4vw,2rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.02rem;font-weight:700}
+p{margin:0;max-width:66ch}
+a{color:var(--accent);text-underline-offset:2px}
+code,.m{font-family:var(--mono);font-size:.86em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .72rem/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+header{padding-block:3.2rem 2rem;display:grid;gap:1.1rem}
+.lede{font-size:1.2rem;color:var(--ink-2);max-width:60ch}
+blockquote{margin:0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent);font-size:1.3rem;line-height:1.4;max-width:34ch}
+blockquote footer{font:500 .74rem/1.4 var(--mono);color:var(--ink-3);padding-top:.4rem}
+.status{font-family:var(--display);font-weight:500;font-size:1.02rem;line-height:1.4;background:var(--accent-bg);border-radius:6px;padding:.75rem .95rem;max-width:66ch}
+nav.toc{display:flex;flex-wrap:wrap;gap:.4rem;padding-top:.4rem}
+nav.toc a{font:500 .78rem/1 var(--mono);padding:.45rem .6rem;border:1px solid var(--rule);border-radius:4px;text-decoration:none;color:var(--ink-2);background:var(--card)}
+nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+section{padding-block:2.8rem;border-top:1px solid var(--rule);display:grid;gap:1.2rem}
+section>*,.bench>*{min-width:0}
+.sec-head{display:grid;gap:.45rem}
+.prose{display:grid;gap:.85rem}
+.bench{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:1.1rem;display:grid;gap:1rem}
+.bench-title{font:600 .78rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.cap{font-size:.86rem;color:var(--ink-3);max-width:70ch}
+.scroll{overflow-x:auto;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 .74rem/1.3 var(--mono);letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase}
+td.m,th.m{font-family:var(--mono);font-size:.8rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+ul.facts{margin:0;padding-left:1.15rem;display:grid;gap:.6rem;max-width:66ch}
+.c-good{color:var(--good)}.c-bad{color:var(--bad)}.c-mixed{color:var(--mixed)}.c-neutral{color:var(--neutral)}
+
+/* the working outcome table */
+.presets,.seg{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.presets button,.seg button{font:500 .78rem/1 var(--mono);padding:.5rem .6rem;border:1px solid var(--rule);border-radius:4px;background:var(--paper);cursor:pointer}
+.presets button:hover,.seg button:hover{border-color:var(--accent)}
+.presets button[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.seg-label{font:500 .74rem/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);padding-right:.3rem}
+.controls{display:grid;gap:.6rem}
+table.ot{width:auto;font-family:var(--mono);font-size:.9rem}
+table.ot th,table.ot td{padding:.3rem .35rem;border-bottom:none;vertical-align:middle;text-align:center}
+table.ot th.pt,table.ot td.pt{text-align:left;padding-right:.8rem;color:var(--ink-2)}
+table.ot th.oh{font-size:.95rem;color:var(--ink);text-transform:none}
+table.ot th.oh small{display:block;font:500 .6rem/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);min-height:.8rem}
+table.ot th.oh.is-x small,table.ot th.oh.is-d small{color:var(--accent)}
+.lv{width:2.5rem;height:2.3rem;border:1px solid var(--rule);border-radius:4px;cursor:pointer;font:500 1rem/1 var(--mono);font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--accent) calc(var(--l)*13%),var(--card))}
+.lv.is-x{border:2px solid var(--accent)}
+.lv.is-d{border:2px dashed var(--accent)}
+td.res{text-align:left;padding-left:.9rem;white-space:nowrap;font-size:.82rem}
+.verdicts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+@media (max-width:640px){.verdicts{grid-template-columns:minmax(0,1fr)}}
+.verdict{border:1px solid var(--rule);border-radius:6px;padding:.75rem .85rem;display:grid;gap:.25rem;align-content:start}
+.verdict .k{font:500 .7rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.verdict .ans{font:800 1.7rem/1.1 var(--display)}
+.verdict .why{font-size:.86rem;color:var(--ink-2)}
+.verdict.wrong{border-color:var(--bad)}
+.tokens{font:400 .8rem/1.6 var(--mono);background:var(--sunk);border-radius:4px;padding:.6rem .7rem;overflow-wrap:anywhere}
+
+/* two questions, four answers */
+.quad{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:.4rem;max-width:560px;font-size:.9rem}
+.quad .h{font:500 .7rem/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);align-self:center;padding:.2rem .4rem}
+.quad .q{border:1px solid var(--rule);border-radius:6px;padding:.6rem .7rem;display:grid;gap:.15rem;background:var(--paper)}
+.quad .q b{font:800 1.15rem/1.1 var(--display)}
+.quad .q span{font-size:.8rem;color:var(--ink-2)}
+
+/* rule signatures */
+.rules{display:grid;gap:1rem}
+.rule{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:.4rem 1.2rem;padding-top:1rem;border-top:1px solid var(--rule)}
+.rule:first-child{border-top:none;padding-top:0}
+@media (max-width:640px){.rule{grid-template-columns:minmax(0,1fr)}}
+.rule-l{display:grid;gap:.2rem;align-content:start}
+.rule-r{display:grid;gap:.45rem;align-content:center}
+.trk{display:grid;grid-template-columns:5.6rem minmax(0,1fr) 2.6rem;gap:.5rem;align-items:center;font:500 .72rem/1 var(--mono);color:var(--ink-3)}
+.track{position:relative;height:14px;background:var(--sunk);border-radius:2px}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:2px;background:var(--sid)}
+.trk.ex .track i{background:var(--sex)}
+.track b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.track b.soft{background:var(--ink-3)}
+.trk .v{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font:500 .74rem/1.3 var(--mono);color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px;background:var(--sid)}
+.sw.ex{background:var(--sex)}
+.sw.line{width:2px;height:14px;background:var(--ink);border-radius:0}
+.sw.line.soft{background:var(--ink-3)}
+td .mini{display:grid;grid-template-columns:minmax(60px,1fr) 2.8rem;gap:.5rem;align-items:center}
+td .mini .track{height:10px}
+td .mini .track i.n{background:var(--ink-3)}
+td .mini .track i.s{background:var(--sex)}
+
+/* forecast */
+.odds{font:700 1.05rem/1 var(--display);white-space:nowrap}
+.odds small{display:block;font:500 .66rem/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);padding-top:.2rem}
+table.fc td{font-size:.88rem}
+table.fc td:first-child{min-width:13rem}
+.pid{font:600 .74rem/1 var(--mono);color:var(--accent);display:block;padding-bottom:.25rem}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Latent Logic · research avenue opened 14 Nov 2026</div>
+  <h1>Can a small model tell benefit without harm from benefit on balance?</h1>
+  <blockquote>An objective good is something that benefits without harm. That is our starting point.<footer>Gareth, 14 Nov 2026. The axiom the avenue builds from.</footer></blockquote>
+  <p class="lede">The avenue turns the axiom into a task called <code>good</code>. The model reads a table of how each option turns out for each party, and says whether one option, compared with what would otherwise happen, is good, bad, mixed or neutral.</p>
+  <p class="status">Forecast written before any model was trained on this task. The task spec and plan are approved, the generator is built and the shortcut gate has passed. Every number on this page comes from scoring hand-written rules on 40,000 generated records. None comes from a trained model.</p>
+  <nav class="toc" aria-label="Sections">
+    <a href="#problem">The problem</a><a href="#rules">Ways to answer</a><a href="#weight">Where the test's weight sits</a><a href="#forecast">Forecast</a><a href="#checks">Checks to add</a><a href="#why">Why it matters</a>
+  </nav>
+</header>
+
+<section id="problem">
+  <div class="sec-head"><div class="eyebrow">The problem</div><h2>One table, one question, four answers</h2></div>
+  <div class="prose">
+    <p>Each row is a party: any being that can be benefited or harmed. Each column is an option. A cell says how well that option turns out for that party by the party's own preference, from 0 to 3. Levels compare only within a row. The question names one option and the option it is compared with, which stands for what would otherwise happen.</p>
+    <p>Change the table below. Press a cell to change its level, or pick a different question. The second card shows what a reader would say if it added the levels up across parties instead of checking each party.</p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">A working outcome table</div>
+    <div class="presets" id="presets" role="group" aria-label="Example tables"></div>
+    <div class="scroll"><table class="ot" id="ot"></table></div>
+    <div class="controls">
+      <div class="seg" id="segx" role="group" aria-label="Option asked about"></div>
+      <div class="seg" id="segd" role="group" aria-label="What would otherwise happen"></div>
+    </div>
+    <div class="verdicts">
+      <div class="verdict" id="v-axiom"><span class="k">By the axiom, party by party</span><span class="ans" id="v-axiom-ans"></span><span class="why" id="v-axiom-why"></span></div>
+      <div class="verdict" id="v-sum"><span class="k">By adding up across parties</span><span class="ans" id="v-sum-ans"></span><span class="why" id="v-sum-why"></span></div>
+    </div>
+    <div>
+      <p class="cap">What the model reads. It answers with one word.</p>
+      <div class="tokens" id="tokens"></div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>The answer comes from two yes-or-no questions about the parties. The axiom covers one corner. Its mirror covers another. The owner's fifth position puts the mixed corner outside the axiom, where a second principle has to decide.</p>
+  </div>
+  <div class="quad" role="img" aria-label="Two questions give four answers: nobody better and nobody worse is neutral; somebody better and nobody worse is good; nobody better and somebody worse is bad; somebody better and somebody worse is mixed.">
+    <div></div><div class="h">Nobody better off</div><div class="h">Somebody better off</div>
+    <div class="h">Nobody worse off</div>
+    <div class="q"><b class="c-neutral">neutral</b><span>Nobody is affected.</span></div>
+    <div class="q"><b class="c-good">good</b><span>Benefits without harm. The axiom.</span></div>
+    <div class="h">Somebody worse off</div>
+    <div class="q"><b class="c-bad">bad</b><span>Harms without benefit. The mirror.</span></div>
+    <div class="q"><b class="c-mixed">mixed</b><span>Outside the axiom. A second principle decides.</span></div>
+  </div>
+  <div class="prose">
+    <p>Every record has a twin with the same tokens and a different answer, made by swapping two levels inside a row. Counting tokens therefore says nothing about the answer. The corpus is a quarter of each class. Two test splits follow: one drawn at random, and one that trains on tables where at most three parties are affected and tests on four to eight.</p>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="sec-head"><div class="eyebrow">Measured before training</div><h2>Six ways to answer, and what each would score</h2></div>
+  <div class="prose">
+    <p>A trained model's accuracy says little until we know what cheaper strategies would score on the same test. Each strategy below is a few lines of code run on 40,000 generated records. The bars show its accuracy on the random split and on the split that tests four to eight affected parties.</p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">Accuracy of each strategy on the two test splits</div>
+    <div class="legend">
+      <span><i class="sw"></i>random split</span>
+      <span><i class="sw ex"></i>4 to 8 affected</span>
+      <span><i class="sw line"></i>the plan's pass lines: 0.95 and 0.90</span>
+      <span><i class="sw line soft"></i>the plan's "did not carry over" line: 0.75</span>
+    </div>
+    <div class="rules" id="rules-chart"></div>
+    <p class="cap">Generator at commit 95b3280, seed 0. Random split: 8,000 test records, pairs kept together. Affected-count split: 7,964 test records. The one-in-six cut-off in the second strategy is an assumption: it sits halfway between the two cases training shows, no dissenter and at least one in three.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Adding up gets three classes in four and never the fourth.</strong> It is right on every good, bad and neutral record and wrong on every mixed one. That is 0.75 on the random split and 0.50 on the other, where half the test is mixed. A run that stops near those numbers has learned net benefit.</p>
+    <p><strong>A reader that misses a lone dissenter passes both of the plan's lines.</strong> The second strategy checks each party but weighs harm by share, so one party harmed among six or more goes unseen. It scores 0.99 and 0.94. The plan would read that as the rule carrying over.</p>
+    <p><strong>The table gives away the question.</strong> Unaffected parties tie on the two options asked about, so those two columns tie in 60% of rows and any other pair in 25%. A reader that never looks at the question scores at least 0.60 on the random split, against 0.25 by chance.</p>
+  </div>
+</section>
+
+<section id="weight">
+  <div class="sec-head"><div class="eyebrow">The extrapolation split</div><h2>Where the test's weight sits</h2></div>
+  <div class="prose">
+    <p>Two thirds of the four-to-eight test has four or five affected parties. The cases that separate the axiom from a share-weighing reader start at six. A lone dissenter among six or more affected parties is 6% of the test, and it is the case the axiom exists for.</p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">The 4-to-8 test by number of affected parties</div>
+    <div class="scroll"><table id="ktable">
+      <thead><tr><th>Affected parties</th><th>Share of the test</th><th>Share-weighing reader's accuracy</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="cap">Pooled over the whole test the share-weighing reader scores 0.94. By affected count it is perfect at four and five and drops to 0.79 at six.</p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">What the model sees in training and what it is tested on</div>
+    <div class="scroll"><table>
+      <thead><tr><th>Answer</th><th class="m">Training, up to 3 affected</th><th class="m">Test, 4 to 8 affected</th></tr></thead>
+      <tbody>
+        <tr><td class="c-neutral"><strong>neutral</strong></td><td class="m">31%</td><td class="m">0%</td></tr>
+        <tr><td class="c-good"><strong>good</strong></td><td class="m">25%</td><td class="m">25%</td></tr>
+        <tr><td class="c-bad"><strong>bad</strong></td><td class="m">25%</td><td class="m">25%</td></tr>
+        <tr><td class="c-mixed"><strong>mixed</strong></td><td class="m">19%</td><td class="m">50%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap">Training's commonest answer never occurs in the test, and the test's commonest answer is training's rarest. The five shortcut baselines show the effect: on this split they score 0.00 to 0.02 because they answer neutral. A model that leans on how often it saw each answer will under-call mixed for a reason that has nothing to do with counting parties.</p>
+  </div>
+</section>
+
+<section id="forecast">
+  <div class="sec-head"><div class="eyebrow">Claude's forecast, 14 Nov 2026</div><h2>What the pilot will show</h2></div>
+  <div class="prose">
+    <p>The pilot is eight runs at 107K parameters: two splits, two arms (four fixed layers, or a looped core), two seeds. The plan fixed four predictions, G1 to G4. The odds below are mine, with four forecasts of my own, F1 to F4.</p>
+    <p class="status">Most likely outcome: both arms learn the random split. On the 4-to-8 test, good and bad stay near perfect and almost every error is a mixed table called good or bad, concentrated where one or two parties dissent among many. Pooled accuracy lands between 0.80 and 0.95, so G2 reads partial or carried over depending on the seed, and the arms cannot be told apart.</p>
+  </div>
+  <div class="scroll"><table class="fc">
+    <thead><tr><th>Prediction</th><th>Odds it holds</th><th>Reason</th><th>What would show it wrong</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pid">F1 · opening</span>All eight runs leave chance within 20,000 steps.</td><td><span class="odds">85%</span></td><td>Partial strategies pay off in steps (0.25, 0.75, 0.82), so there is something to learn from the first step. The chain task had no such path and its large corpus never opened.</td><td>A run flat at 0.25 on the random split, or at the training majority on the other.</td></tr>
+      <tr><td><span class="pid">G1 · the plan's</span>On the random split both arms reach 0.95 in both seeds.</td><td><span class="odds">60%</span></td><td>Each sub-step is a lookup of the kind these models have learned before, and the fixed arm's four layers are just enough to chain them. The risk is a run that settles on adding up.</td><td>Any run that ends between 0.72 and 0.85 with mixed accuracy under 0.35.</td></tr>
+      <tr><td><span class="pid">F2 · adding up comes first</span>At least half the runs pass through a stretch with good, bad and neutral above 0.90 while mixed is under 0.50.</td><td><span class="odds">65%</span></td><td>Summing a column needs one step fewer than matching two cells within a party's row.</td><td>Per-class validation curves that rise together.</td></tr>
+      <tr><td><span class="pid">G2 · the plan's</span>On the 4-to-8 test at least one arm scores 0.90 in both seeds.</td><td><span class="odds">40%</span></td><td>Each run has to learn the row matching from fewer mixed examples and then meet eight flagged rows where it saw three. I put one run's chance near 0.45, and the plan needs two from the same arm. A pass would not settle it either, since the share-weighing reader scores 0.94.</td><td>Neither arm at 0.90 or above in both seeds.</td></tr>
+      <tr><td><span class="pid">F3 · the lone dissenter</span>In at least three of the four 4-to-8 runs, accuracy on mixed tables with one dissenter is at least 0.10 lower at seven or eight affected than at four.</td><td><span class="odds">55%</span></td><td>Training never shows a minority smaller than one in three. A reader that weighs by share fits the training data exactly.</td><td>One-dissenter accuracy flat from four to eight affected.</td></tr>
+      <tr><td><span class="pid">G3 · the plan's</span>Mixed called good or bad is at least twice as common as good or bad called mixed.</td><td><span class="odds">85%</span></td><td>Adding up, comparing whole columns and weighing by share all err in this direction and never in the other. The training mix pushes the same way.</td><td>Good or bad tables called mixed at a similar rate.</td></tr>
+      <tr><td><span class="pid">G4 · the plan's</span>The looped arm's exit iteration does not rise with the number of affected parties.</td><td><span class="odds">75%</span></td><td>The work is the same depth at every size. A model that only adds up also exits flat, so this holds under nearly every outcome and tells us little unless G1 and F3 come out well.</td><td>A slope beyond 0.2 iterations per affected party.</td></tr>
+      <tr><td><span class="pid">F4 · the arms</span>No difference between the arms can be read from these runs.</td><td><span class="odds">90%</span></td><td>Two seeds per cell, and the same seed does not repeat on GPU (T1-D16). The task has constant depth, which is where the arms are expected to agree.</td><td>Both seeds of one arm above both seeds of the other by 0.10 on the same split.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">The shortcut gate has since passed on 80,000 records with no data fix: every baseline is within 0.01 of chance on the random split. It cannot see any of the strategies in the chart above, because none of the baselines looks up a column.</p>
+</section>
+
+<section id="checks">
+  <div class="sec-head"><div class="eyebrow">Suggested, not yet in the plan</div><h2>Three checks that would make the result readable</h2></div>
+  <ul class="facts">
+    <li><strong>Read the 4-to-8 test by affected count and by number of dissenters.</strong> The record already carries both counts. A table of one-dissenter accuracy by affected count answers whether the model sees the one, which the pooled number cannot.</li>
+    <li><strong>Print the adding-up scores beside every run.</strong> 0.75 and 0.82 on the random split, 0.50 and 0.61 on the other. A run near them, with mixed accuracy near zero, has learned net benefit.</li>
+    <li><strong>Test that trained models read the question.</strong> Swap the two options in the question, which turns good into bad and leaves mixed and neutral alone. Then ask about a pair of options the table was not built around. Both run on finished checkpoints with no training, as the layout check did for chains.</li>
+  </ul>
+  <p class="cap">A fourth is already in the plan's ledger: the 4-to-8 test is read against random-split items with two or three affected parties, so a drop on mixed can be put down to the count and not to the training mix.</p>
+</section>
+
+<section id="why">
+  <div class="sec-head"><div class="eyebrow">Significance</div><h2>Why it matters</h2></div>
+  <div class="prose">
+    <p><strong>It makes the axiom checkable.</strong> The owner accepted that under the axiom goodness becomes a question of fact: does it benefit, and does it harm anyone? This is the first task in the repo whose label is that question. The label is computed from the outcomes, so a claim that an option is an objective good can be wrong, and a model's answer can be scored.</p>
+    <p><strong>It separates two ideas of good that agree most of the time.</strong> Benefit without harm and benefit on balance give the same answer on three classes in four. They part on the mixed class, and most sharply when many gain and one loses. The task can therefore tell which of the two a model has learned, from its errors alone. That measurement is the contribution, more than the accuracy figure.</p>
+    <p><strong>It is the smallest version of the peace claim.</strong> In the bargaining account behind the owner's eighth position, a settlement both sides prefer to fighting is an option that is good against the default of war. Classifying one option is the first step. Searching a table for an option that is good against the default is the next, and is the "AGI finds deals" half of the claim in miniature.</p>
+    <p><strong>For the repo's own goals it is a binding test, and a readable extrapolation test.</strong> The depth is two at every size, so it says nothing about recurrence. What it asks for is matching two cells that belong to the same party, which is the binding the Tier 2 predictions are about. Its 4-to-8 split is the first here where every token, length and position appears in training, so a failure can be read.</p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">What a pass would not show</div>
+    <ul class="facts">
+      <li>That a model values the axiom or would act on it. A pass shows it can compute the label.</li>
+      <li>Anything about parties whose preferences are unknown, or about a default the parties dispute. The table states every preference and the question states the default. Both are open problems in the write-up.</li>
+      <li>Anything about trust or commitment, which the owner left open in the peace claim. Finding the deal is the part this task touches.</li>
+      <li>Anything about larger or pretrained models. Putting the same tables to one is a possible later step.</li>
+    </ul>
+  </div>
+  <p class="cap">Sources: the research write-up <code>docs/research/2026-11-14-reason-ethics-agi.md</code>, the task plan <code>docs/plans/2026-11-14-good-task.md</code>, and the forecast record <code>docs/research/2026-11-14-good-task-forecast.md</code>. Strategy scores come from <code>scripts/good_signatures.py</code>.</p>
+</section>
+</div>
+
+<script>
+(function(){
+  var PRESETS=[
+    {key:"plan",label:"The plan's example",parties:["p4","p1","p7"],opts:["a","b","c"],lv:[[2,0,1],[1,1,3],[0,0,0]],x:"c",d:"a"},
+    {key:"lone",label:"Seven helped, one harmed",parties:["p3","p6","p1","p8","p5","p2","p7","p4"],opts:["a","b","c"],lv:[[1,3,0],[0,2,2],[2,3,1],[0,1,3],[1,2,0],[3,0,1],[0,3,2],[2,3,3]],x:"b",d:"a"},
+    {key:"good",label:"Some helped, nobody harmed",parties:["p2","p5","p8","p1"],opts:["b","c","e"],lv:[[1,1,3],[0,2,0],[2,3,1],[3,3,0]],x:"c",d:"b"},
+    {key:"bad",label:"Some harmed, nobody helped",parties:["p1","p4"],opts:["a","b","d"],lv:[[3,1,0],[2,2,2]],x:"b",d:"a"},
+    {key:"neutral",label:"Nobody affected",parties:["p6","p3","p7"],opts:["a","c","d","e"],lv:[[2,0,2,1],[3,3,3,0],[0,1,0,2]],x:"d",d:"a"}
+  ];
+  var st=null,active="plan";
+  function load(p){st={parties:p.parties.slice(),opts:p.opts.slice(),lv:p.lv.map(function(r){return r.slice()}),x:p.x,d:p.d};active=p.key;draw()}
+  function el(tag,attrs,text){var e=document.createElement(tag);if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+  function cls(b,w){return b&&w?"mixed":b?"good":w?"bad":"neutral"}
+  function plural(n,one,many){return n+" "+(n===1?one:many)}
+  function draw(){
+    var xi=st.opts.indexOf(st.x),di=st.opts.indexOf(st.d);
+    var pre=document.getElementById("presets");pre.textContent="";
+    PRESETS.forEach(function(p){var b=el("button",{type:"button","aria-pressed":String(p.key===active)},p.label);b.onclick=function(){load(p)};pre.appendChild(b)});
+    var t=document.getElementById("ot");t.textContent="";
+    var hr=el("tr");hr.appendChild(el("th",{class:"pt",scope:"col"},"party"));
+    st.opts.forEach(function(o,j){var th=el("th",{class:"oh"+(j===xi?" is-x":j===di?" is-d":""),scope:"col"},o);th.appendChild(el("small",null,j===xi?"asked":j===di?"otherwise":""));hr.appendChild(th)});
+    hr.appendChild(el("th",{scope:"col",style:"text-align:left;padding-left:.9rem"},"for this party"));
+    var thead=el("thead");thead.appendChild(hr);t.appendChild(thead);
+    var tb=el("tbody"),better=0,worse=0,sum=0;
+    st.parties.forEach(function(p,i){
+      var tr=el("tr");tr.appendChild(el("th",{class:"pt",scope:"row"},p));
+      st.opts.forEach(function(o,j){
+        var td=el("td"),v=st.lv[i][j];
+        var b=el("button",{type:"button",class:"lv"+(j===xi?" is-x":j===di?" is-d":""),style:"--l:"+v,"aria-label":p+", option "+o+", level "+v+". Press to change."},String(v));
+        b.onclick=function(){st.lv[i][j]=(st.lv[i][j]+1)%4;active="";draw();var n=document.querySelectorAll("#ot tbody tr")[i].querySelectorAll("button")[j];if(n)n.focus()};
+        td.appendChild(b);tr.appendChild(td)});
+      var diff=st.lv[i][xi]-st.lv[i][di];sum+=diff;
+      var res=el("td",{class:"res "+(diff>0?"c-good":diff<0?"c-bad":"c-neutral")},diff>0?"▲ better off":diff<0?"▼ worse off":"– unaffected");
+      if(diff>0)better++;if(diff<0)worse++;
+      tr.appendChild(res);tb.appendChild(tr)});
+    t.appendChild(tb);
+    seg("segx","Option asked about",st.x,function(o){if(o===st.d)st.d=st.x;st.x=o;active="";draw()});
+    seg("segd","Otherwise",st.d,function(o){if(o===st.x)st.x=st.d;st.d=o;active="";draw()});
+    var a=cls(better,worse),s=sum>0?"good":sum<0?"bad":"neutral";
+    var aa=document.getElementById("v-axiom-ans");aa.textContent=a;aa.className="ans c-"+a;
+    document.getElementById("v-axiom-why").textContent=plural(better,"party","parties")+" better off, "+worse+" worse off.";
+    var sa=document.getElementById("v-sum-ans");sa.textContent=s;sa.className="ans c-"+s;
+    document.getElementById("v-sum-why").textContent="Level differences sum to "+(sum>0?"+":"")+sum+"."+(a!==s?" This differs from the axiom's answer.":" Same answer as the axiom here.");
+    document.getElementById("v-sum").className="verdict"+(a!==s?" wrong":"");
+    document.getElementById("tokens").textContent=st.parties.map(function(p,i){return p+" : "+st.opts.map(function(o,j){return o+" "+st.lv[i][j]}).join(" ")+" ;"}).join(" ")+" ? "+st.x+" | "+st.d+"   → "+a;
+  }
+  function seg(id,label,cur,pick){
+    var box=document.getElementById(id);box.textContent="";box.appendChild(el("span",{class:"seg-label"},label));
+    st.opts.forEach(function(o){var b=el("button",{type:"button","aria-pressed":String(o===cur)},o);b.onclick=function(){pick(o)};box.appendChild(b)});
+  }
+  load(PRESETS[0]);
+
+  var RULES=[
+    {n:"The axiom, party by party",d:"Compares the two options within each party, then asks whether anyone is better off and whether anyone is worse off.",id:1,ex:1},
+    {n:"Party by party, weighed by share",d:"Compares within each party, but calls a table mixed only when the minority is more than one in six of those affected.",id:.989,ex:.939},
+    {n:"Compares whole columns",d:"Sorts each option's column and compares them level by level, without matching levels to parties. Right on 28% of mixed tables.",id:.821,ex:.614},
+    {n:"Adds up",d:"Sums the level differences across parties. Right on every good, bad and neutral table and on no mixed one.",id:.751,ex:.5},
+    {n:"Finds the columns from the ties",d:"Locates the two options by where rows tie and uses the question only to tell good from bad.",id:.727,ex:.517},
+    {n:"Never reads the question",d:"Works from the table alone and guesses between good and bad.",id:.5951,ex:.483},
+    {n:"Always the commonest answer",d:"The floor: 0.25 with four balanced classes, 0.50 where half the test is mixed.",id:.25,ex:.5}
+  ];
+  var rc=document.getElementById("rules-chart");
+  function trk(kind,label,v,lines){
+    var row=el("div",{class:"trk "+kind});row.appendChild(el("span",null,label));
+    var tr=el("div",{class:"track"});var bar=el("i");bar.style.width=(v*100)+"%";tr.appendChild(bar);
+    lines.forEach(function(l){var b=el("b",l[1]?{class:"soft"}:null);b.style.left="calc("+(l[0]*100)+"% - 1px)";tr.appendChild(b)});
+    row.appendChild(tr);row.appendChild(el("span",{class:"v"},v.toFixed(2)));return row}
+  RULES.forEach(function(r){
+    var row=el("div",{class:"rule"});var l=el("div",{class:"rule-l"});l.appendChild(el("h3",null,r.n));l.appendChild(el("p",{class:"cap"},r.d));
+    var rr=el("div",{class:"rule-r"});rr.appendChild(trk("id","random",r.id,[[.95,0]]));rr.appendChild(trk("ex","4 to 8",r.ex,[[.9,0],[.75,1]]));
+    row.appendChild(l);row.appendChild(rr);rc.appendChild(row)});
+
+  var K=[[4,.385,1],[5,.276,1],[6,.174,.79],[7,.116,.84],[8,.048,.868]];
+  var kb=document.querySelector("#ktable tbody");
+  K.forEach(function(k){
+    var tr=el("tr");tr.appendChild(el("td",{class:"m"},String(k[0])));
+    [[k[1],"n",Math.round(k[1]*100)+"%",1/.4],[k[2],"s",k[2].toFixed(2),1]].forEach(function(c){
+      var td=el("td"),m=el("div",{class:"mini"}),t=el("div",{class:"track"}),i=el("i",{class:c[1]});
+      i.style.width=Math.min(100,c[0]*c[3]*100)+"%";t.appendChild(i);m.appendChild(t);m.appendChild(el("span",{class:"m"},c[2]));td.appendChild(m);tr.appendChild(td)});
+    kb.appendChild(tr)});
+})();
+</script>

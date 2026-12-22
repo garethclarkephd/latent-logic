@@ -1,0 +1,1299 @@
+<title>Latent Logic Field Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column of argued sections; each idea gets a working bench (a live widget that computes the real thing) */
+:root{
+  --paper:#f1f4f2;--card:#ffffff;--sunk:#e4e9e6;--ink:#15191c;--ink-2:#465057;--ink-3:#77818a;--rule:#d0d8d4;
+  --accent:#3a3eae;--accent-bg:#e3e4f6;--on-accent:#ffffff;
+  --true:#1a67c4;--false:#c4442d;--undef:#9a7410;--undef-bg:#f4ead2;--on-tv:#ffffff;
+  --ok:#1e7a52;--ok-bg:#ddf0e6;--warn-bg:#f8e3dd;
+  --d0:#b9bde3;--d1:#8e94d6;--d2:#666dc6;--d3:#4148b0;--d4:#2c3190;--d5:#1b1f63;
+  --display:"Schibsted Grotesk",ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101416;--card:#171c1f;--sunk:#20272b;--ink:#e8ecee;--ink-2:#b2bcc2;--ink-3:#85909a;--rule:#2c353a;
+  --accent:#9ea3f5;--accent-bg:#252848;--on-accent:#101416;
+  --true:#5b9cf0;--false:#ee7a63;--undef:#dcb04a;--undef-bg:#3a3020;--on-tv:#0d1114;
+  --ok:#58c592;--ok-bg:#163126;--warn-bg:#3a201a;
+  --d0:#3a3f6e;--d1:#4f56a0;--d2:#6b72cc;--d3:#8c92e6;--d4:#b0b5f2;--d5:#d3d6fb;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101416;--card:#171c1f;--sunk:#20272b;--ink:#e8ecee;--ink-2:#b2bcc2;--ink-3:#85909a;--rule:#2c353a;
+  --accent:#9ea3f5;--accent-bg:#252848;--on-accent:#101416;
+  --true:#5b9cf0;--false:#ee7a63;--undef:#dcb04a;--undef-bg:#3a3020;--on-tv:#0d1114;
+  --ok:#58c592;--ok-bg:#163126;--warn-bg:#3a201a;
+  --d0:#3a3f6e;--d1:#4f56a0;--d2:#6b72cc;--d3:#8c92e6;--d4:#b0b5f2;--d5:#d3d6fb;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.62 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 5rem}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.12}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(1.55rem,3.4vw,2rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0;max-width:66ch}
+a{color:var(--accent);text-underline-offset:2px}
+code,.m{font-family:var(--mono);font-size:.86em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .72rem/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+header{padding-block:3.2rem 2rem;display:grid;gap:1.1rem}
+.lede{font-size:1.2rem;color:var(--ink-2);max-width:60ch}
+.question{font-family:var(--display);font-weight:500;font-size:clamp(1.15rem,2.6vw,1.45rem);line-height:1.35;border-left:3px solid var(--accent);padding-left:1rem;max-width:44ch}
+nav.toc{display:flex;flex-wrap:wrap;gap:.4rem;padding-top:.4rem}
+nav.toc a{font:500 .78rem/1 var(--mono);padding:.45rem .6rem;border:1px solid var(--rule);border-radius:4px;text-decoration:none;color:var(--ink-2);background:var(--card)}
+nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+section{padding-block:2.8rem;border-top:1px solid var(--rule);display:grid;gap:1.2rem}
+.sec-head{display:grid;gap:.45rem}
+.prose{display:grid;gap:.85rem}
+.prose p{color:var(--ink)}
+.small{font-size:.9rem;color:var(--ink-2)}
+.bench{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:1.1rem;display:grid;gap:1rem;min-width:0}
+.bench>*,section>*,.panel>*{min-width:0}
+.bench-title{font:600 .78rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.cap{font-size:.86rem;color:var(--ink-3);max-width:70ch}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.grow{flex:1 1 16rem;min-width:0}
+input[type=text]{font:500 .95rem var(--mono);width:100%;min-width:0;padding:.55rem .7rem;border:1px solid var(--rule);border-radius:5px;background:var(--paper);color:var(--ink)}
+select{font:500 .85rem var(--mono);padding:.45rem .5rem;border:1px solid var(--rule);border-radius:5px;background:var(--paper);color:var(--ink)}
+button{font:500 .82rem/1 var(--mono);padding:.5rem .7rem;border:1px solid var(--rule);border-radius:5px;background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip{font:500 .8rem/1 var(--mono);padding:.4rem .55rem;border-radius:4px;border:1px solid var(--rule);background:var(--paper);cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--accent)}
+.err{font:.85rem var(--body);color:var(--false);min-height:1.25em}
+.tokens{font:500 .9rem/1.9 var(--mono);background:var(--sunk);border-radius:5px;padding:.55rem .75rem;overflow-x:auto;white-space:nowrap}
+.scroll{overflow-x:auto;min-width:0}
+svg{display:block}
+svg text{font-family:var(--mono);fill:var(--ink-2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
+.stat{background:var(--sunk);border-radius:5px;padding:.55rem .75rem;display:grid;gap:.1rem}
+.stat .l{font:.74rem/1.3 var(--mono);color:var(--ink-3);letter-spacing:.03em}
+.stat .v{font:600 1.25rem/1.25 var(--mono);font-variant-numeric:tabular-nums}
+.slider{display:grid;grid-template-columns:auto minmax(0,1fr) 3rem;gap:.7rem;align-items:center;font:.85rem var(--mono);color:var(--ink-2)}
+.slider output{font-weight:600;color:var(--ink);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.assign{display:flex;flex-wrap:wrap;gap:.35rem}
+.assign button{min-width:4.2rem}
+.assign button[data-v="1"]{background:var(--true);border-color:var(--true);color:var(--on-tv)}
+.assign button[data-v="0"]{background:var(--false);border-color:var(--false);color:var(--on-tv)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font:.8rem var(--mono);color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.sw{width:11px;height:11px;border-radius:50%;display:inline-block}
+.sq{width:11px;height:11px;border-radius:2px;display:inline-block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.two>*{min-width:0}
+.panel{border:1px solid var(--rule);border-radius:6px;padding:.9rem;display:grid;gap:.6rem;align-content:start;background:var(--paper)}
+.panel h3{font-size:.98rem}
+.tag{font:600 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.28rem .4rem;border-radius:3px;background:var(--sunk);color:var(--ink-2);justify-self:start}
+.tag.pred{background:var(--accent-bg);color:var(--accent)}
+.tag.done{background:var(--ok-bg);color:var(--ok)}
+.tag.next{background:var(--accent);color:var(--on-accent)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 .74rem/1.3 var(--mono);letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase}
+td.m,th.m{font-family:var(--mono);font-size:.82rem;white-space:nowrap}
+.kv{font-family:var(--mono);font-size:.84rem;font-variant-numeric:tabular-nums}
+.tv{display:inline-block;min-width:1.9rem;text-align:center;font:600 .82rem/1.6 var(--mono);border-radius:3px}
+.tv.T{background:var(--true);color:var(--on-tv)} .tv.F{background:var(--false);color:var(--on-tv)} .tv.U{background:var(--undef-bg);color:var(--undef)}
+.class-badge{font:700 .95rem var(--display);padding:.35rem .6rem;border-radius:4px;background:var(--accent-bg);color:var(--accent);justify-self:start}
+.chain-row{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.el{font:500 .78rem/1 var(--mono);padding:.42rem .5rem;border-radius:4px;background:var(--sunk);border:1px solid var(--rule);white-space:nowrap}
+.el.prod{background:var(--accent-bg);border-color:transparent;color:var(--accent)}
+.el.final{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.lvl{font:.72rem var(--mono);color:var(--ink-3);min-width:4.6rem}
+.eq{font:500 .9rem/1.7 var(--mono);background:var(--sunk);padding:.75rem .9rem;border-radius:5px;overflow-x:auto;white-space:pre}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.8rem}
+.leak{border:1px solid var(--rule);border-radius:6px;background:var(--card);padding:.85rem .95rem;display:grid;gap:.45rem;align-content:start;min-width:0}
+.leak .where{font:600 .72rem/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.leak .bad{font-size:.9rem}
+.leak .fix{font-size:.9rem;color:var(--ink-2);border-top:1px dashed var(--rule);padding-top:.45rem}
+.leak .fix b{color:var(--ok);font-family:var(--mono);font-size:.78rem;letter-spacing:.04em}
+.cascade{display:grid;gap:.6rem}
+.if{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.7rem;align-items:center}
+.if>div{border:1px solid var(--rule);border-radius:6px;padding:.65rem .8rem;font-size:.9rem;background:var(--card);min-width:0}
+.if .then{background:var(--accent-bg);border-color:transparent}
+.arrow{font:600 1.1rem var(--mono);color:var(--ink-3)}
+@media (max-width:620px){.if{grid-template-columns:1fr}.arrow{justify-self:center;transform:rotate(90deg)}}
+.timeline{display:grid;gap:.6rem}
+.tier{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:.9rem;padding:.8rem .9rem;border:1px solid var(--rule);border-radius:6px;background:var(--card)}
+.tier.is-done{background:var(--sunk)}
+.tier.is-next{border:2px solid var(--accent)}
+.tier .when{display:grid;gap:.35rem;align-content:start;font:.8rem var(--mono);color:var(--ink-3)}
+.tier .what{display:grid;gap:.3rem;min-width:0}
+@media (max-width:560px){.tier{grid-template-columns:1fr}}
+footer{padding-block:2rem 0;border-top:1px solid var(--rule);font-size:.88rem;color:var(--ink-3);display:grid;gap:.4rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.node circle{transition:fill .25s,stroke .25s}
+.brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.7rem}
+.brief>div{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:.8rem .9rem;display:grid;gap:.45rem;align-content:start;min-width:0}
+.brief .bh{font:600 .7rem/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.brief p{font-size:.88rem;line-height:1.5;color:var(--ink)}
+.brief p b{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--ink-2)}
+.v3{touch-action:none;cursor:grab;user-select:none}
+.v3:active{cursor:grabbing}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">latent-logic · research map · 30 Oct 2026 · status updated 2 Nov 2026</div>
+  <h1>Latent Logic</h1>
+  <p class="lede">Train very small networks on propositional logic, where the minimum computation every item needs is known exactly. Then check whether the network learns to spend that much computation, in a form we can read back out.</p>
+  <p class="question">Which algebraic structures does gradient descent represent linearly, in what basis, and at what cost in width or depth?</p>
+  <nav class="toc" aria-label="Sections">
+    <a href="#bet">The bet</a><a href="#origin">How it started</a><a href="#models">Two kinds of model</a><a href="#depth">Depth ladder</a><a href="#basis">Basis</a><a href="#binding">Binding</a><a href="#paradox">Paradox</a><a href="#rotations">Rotations</a><a href="#shortcuts">Shortcuts</a><a href="#predictions">Predictions</a><a href="#status">Where it stands</a>
+  </nav>
+  <p class="small">This page explains the ideas and the predictions. What the runs have found so far is on <a href="https://claude.ai/artifact/3fJDvX8gzbVADicY6WytG3">Latent Logic Results</a>.</p>
+</header>
+
+<!-- ============ THE BET ============ -->
+<section id="bet">
+  <div class="sec-head">
+    <div class="eyebrow">Why logic</div>
+    <h2>Every item comes with its exact compute bill</h2>
+  </div>
+  <div class="brief">
+    <div><span class="bh">Why it matters</span><p>Latent reasoning claims a model can think for as long as a problem needs. Checking that needs problems whose minimum computation is known exactly, and propositional logic gives it item by item.</p></div>
+    <div><span class="bh">How it is measured</span><p>Arm 2 exits when its answer stops changing (KL between successive iterations below τ) and is never told the depth. P4 correlates iterations-to-halt with <code>depth_parallel</code> on held-out <code>evaluate</code> formulas (Spearman ρ and OLS slope) and reports <code>steps_sequential</code> beside it.</p></div>
+    <div><span class="bh">What the result would mean</span><p><b>ρ ≥ 0.6, slope 0.7–1.3 →</b> the loop has learned to spend compute in proportion to parallel depth.</p><p><b>tracks steps_sequential instead →</b> it evaluates roughly one connective per iteration.</p><p><b>ρ &lt; 0.3 or flat slope →</b> iteration count does not follow difficulty; adaptive depth is not what the loop learned.</p></div>
+  </div>
+  <div class="prose">
+    <p>In natural language nobody knows how many steps a question "really" needs. In propositional logic we do. To evaluate a formula, every connective at the same height can be computed at once, so the formula's <b>depth</b> is the minimum number of parallel steps. Its <b>size</b>, the number of connectives, is the minimum number of one-at-a-time steps. Each record stores both: <code>meta.depth_parallel</code> and <code>meta.steps_sequential</code>.</p>
+    <p>A looped model applies the same block again and again. The central prediction (P4) is that it settles after roughly one iteration per level of depth: slope 0.7 to 1.3 iterations per level. The halting rule never sees the depth label, so a match would be learned, not built in.</p>
+  </div>
+  <div class="bench" id="evalBench">
+    <div class="bench-title">Bench · evaluate a formula level by level</div>
+    <div class="row">
+      <div class="grow"><input type="text" id="fInput" aria-label="Formula" value="( p ∧ ¬ q ) → r" spellcheck="false" autocomplete="off"></div>
+    </div>
+    <div class="row" id="fPresets" aria-label="Example formulas"></div>
+    <div class="err" id="fErr" role="status"></div>
+    <div class="row" style="justify-content:space-between">
+      <div class="assign" id="assign" aria-label="Assignment"></div>
+      <button id="playBtn" type="button">Replay the iterations</button>
+    </div>
+    <div class="slider"><label for="iter">iteration</label><input type="range" id="iter" min="0" max="3" value="3"><output id="iterOut">3</output></div>
+    <div class="scroll"><svg id="treeSvg" role="img" aria-label="Formula tree evaluated level by level"></svg></div>
+    <div class="legend"><span><i class="sw" style="background:var(--true)"></i>true (1)</span><span><i class="sw" style="background:var(--false)"></i>false (0)</span><span><i class="sw" style="background:var(--sunk);border:1px solid var(--rule)"></i>not yet computed</span></div>
+    <div class="stats">
+      <div class="stat"><span class="l">depth_parallel</span><span class="v" id="sDepth">3</span></div>
+      <div class="stat"><span class="l">steps_sequential</span><span class="v" id="sSize">3</span></div>
+      <div class="stat"><span class="l">predicted iterations (P4)</span><span class="v" id="sPred">2–4</span></div>
+      <div class="stat"><span class="l">target</span><span class="v" id="sTarget">1</span></div>
+    </div>
+    <div>
+      <div class="eyebrow" style="margin-bottom:.35rem">what the model reads</div>
+      <div class="tokens" id="fTokens"></div>
+    </div>
+    <p class="cap">Each row of the tree is one parallel step. Drag the slider to see what a model running one iteration per level would have resolved so far. The corpus uses 5 atoms so that the 32 possible assignments give enough Walsh characters to tell memorisation from mechanism (see <a href="#basis">Basis</a>).</p>
+  </div>
+</section>
+
+<!-- ============ ORIGIN ============ -->
+<section id="origin">
+  <div class="sec-head">
+    <div class="eyebrow">How it started</div>
+    <h2>SAFER was the starting idea. The review narrowed it.</h2>
+  </div>
+  <div class="brief">
+    <div><span class="bh">Why it matters</span><p>SAFER was the original architectural claim. If it is an extra head in disguise, nothing should be built on it.</p></div>
+    <div><span class="bh">How it is measured</span><p>Accuracy against log parameters is fitted per arm over 6 budgets × 5 seeds; the horizontal shift between SAFER and the untied-heads control is a parameter-efficiency multiplier with a bootstrap CI. P1 uses <code>entail</code> and contraposed chains; P2 the negation-free fragments; plus the + vs − and S = I variants.</p></div>
+    <div><span class="bh">What the result would mean</span><p><b>P1 and P2 pass →</b> an inductive-bias result worth scaling to 5M–50M parameters with natural-language surface forms.</p><p><b>P1 passes, P2 fails →</b> generic capacity; rename it and drop the negation story.</p><p><b>P1 fails, + = −, untied = SAFER →</b> SAFER is retired as an operation; the looped-core work continues.</p></div>
+  </div>
+  <div class="prose">
+    <p>The project began with <b>SAFER</b> (Subversion Attention For Efficient Reasoning): pairs of attention heads that share a query, where the second head looks for what <i>contradicts</i> the first and its output is subtracted. The hope was that this would give attention a native "not", act as an internal consistency checker, and decide when a looped model has finished thinking.</p>
+    <p>The review (<code>design review spec</code>) found that softmax constrains the mixing weights, not the sign of what is mixed. Any head can already write −v through its value and output maps, and two plain heads reproduce SAFER's subtraction exactly. So SAFER adds no expressive power. What survives is a weaker, testable claim: tying the query and giving the second head its own key space may make contradiction circuits <i>easier to learn</i> at small scale.</p>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <span class="tag">SAFER head pair</span>
+      <div class="eq">q  = W_Q h           shared query
+α  = softmax(q·k⁺ᵀ/√d)
+β  = softmax(q·k⁻ᵀ/√d)   own key space
+out = W_O ( Σ αᵢvᵢ − Σ βᵢ S vᵢ )</div>
+    </div>
+    <div class="panel">
+      <span class="tag pred">Ablations, matched parameters</span>
+      <div class="scroll"><table>
+        <thead><tr><th>Variant</th><th>If it matches SAFER</th></tr></thead>
+        <tbody>
+          <tr><td class="m">S = I</td><td>the learned map S does nothing</td></tr>
+          <tr><td class="m">+ instead of −</td><td>the sign story is dead</td></tr>
+          <tr><td class="m">untied heads</td><td>tying does nothing; SAFER is just an extra head</td></tr>
+          <tr><td class="m">Cog / Diff attn</td><td>prior art already covers it</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="bench">
+    <div class="bench-title">Geometry · subtraction is a reflected hull</div>
+    <p class="small">Softmax weights are positive and sum to 1, so one head's output is a point inside the convex hull of its value vectors (blue region). SAFER subtracts a second head's output, a point inside the hull of the S-mapped values. Subtracting a point of S·H is the same as adding a point of −S·H, the reflected hull (red region), and a plain head whose value map is −S·W<sub>V</sub> reaches exactly that region. Either way the pair's output (dark point) ranges over the same Minkowski sum (dashed outline).</p>
+    <div class="slider"><label for="hPhi">query direction</label><input type="range" id="hPhi" min="0" max="359" value="40"><output id="hPhiO">40°</output></div>
+    <div class="slider"><label for="hSharp">query sharpness</label><input type="range" id="hSharp" min="0" max="12" step="0.5" value="3"><output id="hSharpO">3</output></div>
+    <div class="slider"><label for="hTheta">S rotates values by</label><input type="range" id="hTheta" min="0" max="180" value="0"><output id="hThetaO">0°</output></div>
+    <div class="scroll"><svg id="hullSvg" viewBox="0 0 420 340" width="420" height="340" role="img" aria-label="Convex hull of values, its reflection, and the Minkowski sum reached by the head pair"></svg></div>
+    <p class="cap">Two-dimensional toy with five value vectors; the second head's keys are its own (rotated 120° from the first head's). For fixed weights a head's output is linear in the values, so what one head cannot do is fold: compute "A iff not B" from two attended values without the MLP. That is a limit on interaction, not on sign.</p>
+  </div>
+  <p class="small">Pre-registered: the <code>+</code> and <code>−</code> variants will perform the same, because <code>W_O</code> can absorb the sign. Any SAFER gain must survive the untied-heads control and vanish on negation-free tasks (P1, P2). The broader programme now asks where the real bottleneck is: depth (<a href="#depth">EXP-2</a>) or binding (<a href="#binding">EXP-3</a>).</p>
+</section>
+
+<!-- ============ MODELS ============ -->
+<section id="models">
+  <div class="sec-head">
+    <div class="eyebrow">The arms</div>
+    <h2>Same parameters, different ways to spend compute</h2>
+  </div>
+  <div class="brief">
+    <div><span class="bh">Why it matters</span><p>Every later claim is a contrast between arms at equal parameter count, so this comparison is the instrument the rest of the programme reads through.</p></div>
+    <div><span class="bh">How it is measured</span><p>Arms are matched within ±2% at each budget and exact counts are logged. P7 measures accuracy against chain length k = 1–8 on polarity-flip chains for arm 1 (L = 4) and arm 2. The Tier 1 pilot ran this at 107K on compose R0 and Z2, and the runs since then are on <a href="https://claude.ai/artifact/3fJDvX8gzbVADicY6WytG3">Latent Logic Results</a>.</p></div>
+    <div><span class="bh">What the result would mean</span><p><b>arm 1 falls near k ≈ 6, arm 2 flat →</b> serial depth is the bottleneck and recurrence supplies it.</p><p><b>arm 1 stays flat →</b> parity is not the bottleneck at this scale; the chain generator is re-examined before anything else.</p></div>
+  </div>
+  <div class="prose">
+    <p>Every comparison is made at matched parameter counts (3K, 12K, 50K, 107K, 400K, 1.5M, within ±2%). Arm 1 is an ordinary fixed-depth transformer. Arm 2 reuses one block in a loop and stops when its answer stops changing. Arms 3 to 5 add SAFER heads, SAFER as the exit signal, or differential attention on top of the loop. Tier 1 builds only arms 1 and 2.</p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">Arm 1 against arm 2</div>
+    <div class="scroll"><svg id="armsSvg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="Diagram: fixed-depth stack of four distinct layers versus one block applied in a loop with a convergence exit"></svg></div>
+    <p class="cap">Arm 2 re-injects the input embedding every iteration. Training samples the iteration count from a log-normal around 6 (clipped to 1–16) and backpropagates through the last 4 only. At test time it exits at the first step where KL(pₜ ‖ pₜ₋₁) falls below τ. Nothing sees <code>min_steps</code>; halting supervised by the depth label would make the P4 result circular.</p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">Shape of prediction P7 · polarity-flip chains</div>
+    <div class="scroll"><svg id="p7Svg" viewBox="0 0 620 260" width="620" height="260" role="img" aria-label="Predicted accuracy against chain length: arm 1 falls to chance near k equals 6, arm 2 stays flat"></svg></div>
+    <p class="cap">A pre-registered prediction drawn as a schematic, not data. The readings so far are on <a href="https://claude.ai/artifact/3fJDvX8gzbVADicY6WytG3">Latent Logic Results</a>. Accumulated polarity flips are parity, which fixed-depth transformers struggle with. Arm 1 (L = 4 layers) should fall to chance by k ≈ L + 2. Arm 2 should stay flat to k = 8. If arm 1 stays flat, the parity framing is wrong.</p>
+  </div>
+</section>
+
+<!-- ============ DEPTH LADDER ============ -->
+<section id="depth">
+  <div class="sec-head">
+    <div class="eyebrow">EXP-2 · group complexity vs depth</div>
+    <h2>A chain of inferences is a product of group elements</h2>
+  </div>
+  <div class="brief">
+    <div><span class="bh">Why it matters</span><p>It decides whether the missing primitive is depth. If recurrence explains the whole ladder, attention variants such as SAFER can at best be sample-efficiency biases on top.</p></div>
+    <div><span class="bh">How it is measured</span><p>Per rung: the critical length k* (largest k whose Wilson lower bound on accuracy is ≥ 90%), arm 2's iterations per link, in-distribution and trained-on-k ≤ 4 extrapolation, a FLOPs-matched arm 1, and a linear probe for the partial product at each iteration (H6). Five seeds, paired Wilcoxon.</p></div>
+    <div><span class="bh">What the result would mean</span><p><b>k* R0 &gt; Z2 ≈ Z5 &gt; F20 &gt; S5, arm 2 flat →</b> depth tracks algebraic complexity; with a null from EXP-3, recurrence is the primitive and arms 3–5 are dropped.</p><p><b>S5 k* ≥ F20 k* →</b> complexity does not order the depth needed.</p><p><b>FLOPs-matched arm equals arm 2 on extrapolation →</b> weight sharing adds nothing beyond depth itself.</p></div>
+  </div>
+  <div class="prose">
+    <p>A k-link chain composes k maps. Which algebra those maps live in decides how much serial depth the composition needs. For abelian groups the answer is just a count (how many flips, the sum mod 5), which a constant-depth threshold circuit can compute (TC⁰). For the non-solvable group S5, composition is NC¹-complete (Barrington 1989): no constant-depth shortcut is known, and depth has to grow like log k.</p>
+    <p>The <code>compose</code> task builds the same surface form on five rungs, so that only the algebra changes. Arm 1 should fail earlier as you climb the ladder; arm 2 should stay flat on every rung but take more iterations per link on the harder ones.</p>
+    <p>The rungs have a geometric reading. A Z2 link is a reflection of a line, and a Z5 link a rotation of a pentagon. Turns about one centre commute, so only the total matters and the product is a single sum. S5 is the full symmetry group of the regular 4-simplex: five mutually equidistant points in four dimensions, where every permutation of the letters is a rigid motion. Those motions rarely commute, so the order of the links carries information that no sum can hold.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Rung</th><th>Algebra</th><th class="m">|G|</th><th>Solvable</th><th>Shortcut</th><th>Arm 1 k* (pred.)</th></tr></thead>
+    <tbody>
+      <tr><td class="m">R0</td><td>Boolean monoid (plain implication)</td><td class="m">–</td><td>–</td><td>check each link</td><td class="m">8 (flat)</td></tr>
+      <tr><td class="m">Z2</td><td>polarity flips</td><td class="m">2</td><td>yes, abelian</td><td>parity of flips</td><td class="m">4–7</td></tr>
+      <tr><td class="m">Z5</td><td>rotations of 5 letters</td><td class="m">5</td><td>yes, abelian</td><td>sum mod 5</td><td class="m">≈ Z2</td></tr>
+      <tr><td class="m">F20</td><td>affine maps x ↦ ax + b mod 5</td><td class="m">20</td><td>yes</td><td>two layers of counting</td><td class="m">≤ Z5 − 1</td></tr>
+      <tr><td class="m">S5</td><td>all permutations of 5 letters</td><td class="m">120</td><td>no</td><td>none known</td><td class="m">≤ 4</td></tr>
+    </tbody>
+  </table></div>
+  <div class="bench">
+    <div class="bench-title">Bench · compose k links</div>
+    <div class="row">
+      <div class="row" id="rungBtns" role="group" aria-label="Rung"></div>
+      <button type="button" id="redraw">Draw new links</button>
+    </div>
+    <div class="slider"><label for="kSlider">k links</label><input type="range" id="kSlider" min="1" max="8" value="6"><output id="kOut">6</output></div>
+    <div id="seqView" class="small" style="display:grid;gap:.5rem"></div>
+    <div id="treeView" style="display:grid;gap:.4rem"></div>
+    <div class="two">
+      <div style="display:grid;gap:.4rem;align-content:start">
+        <div class="eyebrow" id="pentLab">path of the tracked letter</div>
+        <div class="scroll"><svg id="pentSvg" viewBox="0 0 320 300" width="320" height="300" role="img" aria-label="Path of the tracked letter under each link"></svg></div>
+      </div>
+      <div style="display:grid;gap:.6rem;align-content:start">
+        <div class="eyebrow">does the order of the links matter?</div>
+        <div class="stat"><span class="l">pairs of elements in this group that commute</span><span class="v" id="commPct">–</span></div>
+        <div class="stat"><span class="l">shuffles of these links that change the product</span><span class="v" id="ordPct">–</span></div>
+        <p class="small" id="ordWhy"></p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="l">sequential steps</span><span class="v" id="cSeq">6</span></div>
+      <div class="stat"><span class="l">tree depth ⌈log₂k⌉ + 1</span><span class="v" id="cTree">4</span></div>
+      <div class="stat"><span class="l">counting shortcut</span><span class="v" id="cShort" style="font-size:.95rem">parity</span></div>
+    </div>
+    <div id="z2Surface" hidden>
+      <div class="eyebrow" style="margin-bottom:.35rem">Z2 surface form (sorted order, no distractors)</div>
+      <div class="tokens" id="z2Tokens"></div>
+      <p class="cap" style="margin-top:.4rem">Every link carries exactly two ¬ whether it flips or not. An earlier version did not, and counting ¬ tokens predicted the label perfectly. The invalid partner of this record keeps the same conclusion and breaks one link.</p>
+    </div>
+    <p class="cap">Top: the partial products a looped model would carry if each iteration absorbed one link. Bottom: the balanced tree a deeper network could use instead, pairing neighbours level by level. The repo's <code>min_steps</code> for compose is ⌈log₂ k⌉ + 1 (R0: 1). The tracked letter starts at <span class="m">x</span>.</p>
+  </div>
+</section>
+
+<!-- ============ BASIS ============ -->
+<section id="basis">
+  <div class="sec-head">
+    <div class="eyebrow">EXP-1 · Walsh characters</div>
+    <h2>Which basis does the network think in?</h2>
+  </div>
+  <div class="brief">
+    <div><span class="bh">Why it matters</span><p>Building primitives from mechanism needs the representation, and every spectral probe in the arm grid assumes a basis.</p></div>
+    <div><span class="bh">How it is measured</span><p>On the function-held-out split at 50K–1.5M: share of logit variance on the target's Walsh support (H1, ≥ 0.90); accuracy after projecting onto the top-k characters against k random ones (H2); cross-seed spectral cosine (H3); degree centroid by iteration in looped models (H4, ρ with depth ≥ 0.6, read within formulas whose target centroid exceeds 1.0 per T1-D6). The pilot reads H3 against a random-init baseline (≈ 0.96 at 50K), not the fixed 0.40 floor (T1-D5).</p></div>
+    <div><span class="bh">What the result would mean</span><p><b>Walsh-sparse and shared across seeds →</b> probe in this basis; the legibility contract has a concrete target.</p><p><b>hybrid basis →</b> stratify probes by connective and build a cheap parity path.</p><p><b>correct but not Walsh-sparse →</b> the model uses another basis and spectral probes are the wrong instrument.</p></div>
+  </div>
+  <div class="prose">
+    <p>Models trained on modular addition represent it in the Fourier basis of ℤₚ, and finite-group models in the group's irreducible representations, the same way across seeds. The Boolean analogue is the Walsh–Hadamard basis: every function of 5 bits is a weighted sum of 32 parity functions χ<sub>S</sub>, one per subset S of the atoms. AND and OR spread their weight across many low-degree characters. Parity puts all of it on one character of top degree.</p>
+    <p>EXP-1 asks whether the logits and the residual stream are sparse in this basis (H1, H2), whether that spectrum is the same across seeds and sizes (H3), and whether a looped model raises the degree of its representation one level per iteration (H4).</p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">Bench · which atoms interact</div>
+    <div class="m" id="wFormula" style="font-size:.95rem"></div>
+    <div class="scroll"><svg id="walshSvg" viewBox="0 0 760 414" width="760" height="414" role="img" aria-label="Lattice of atom subsets; node area is the share of energy on that interaction, colour its sign"></svg></div>
+    <div class="scroll"><svg id="energySvg" viewBox="0 0 760 64" width="760" height="64" role="img" aria-label="Energy by degree"></svg></div>
+    <div class="stats">
+      <div class="stat"><span class="l">Fourier degree</span><span class="v" id="wDeg">–</span></div>
+      <div class="stat"><span class="l">support |supp(f)|</span><span class="v" id="wSupp">–</span></div>
+      <div class="stat"><span class="l">formula depth</span><span class="v" id="wDepth">–</span></div>
+    </div>
+    <p class="cap">Each node is one subset S of the atoms, one row per subset size: a node in the k-way row is an interaction among exactly those k atoms. Node area is that interaction's share of f's energy, f̂(S)² with f̂(S) = 2⁻⁵ Σₓ f(x) χ<sub>S</sub>(x) (true = +1); colour is its sign; lines join S to S plus one atom, so you can see which lower-order terms a high-order one sits above. Shares sum to 1 (Parseval); the strip totals them by row. Edit the formula in <a href="#bet">the first bench</a>, or try <button class="chip" type="button" data-f="( p → q ) ∧ ( q → p )">p ↔ q</button> <button class="chip" type="button" data-f="p ∧ q ∧ r ∧ s ∧ t">5-way AND</button> <button class="chip" type="button" data-f="( ( p → q ) ∧ ( q → p ) ) → ¬ ( ( r → s ) ∧ ( s → r ) )">nested ↔</button></p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">Geometry · a coefficient is a cosine in ℝ³²</div>
+    <p class="small">List f's value at all 32 corners of the 5-dimensional cube and it becomes a vector in ℝ³². Each character χ<sub>S</sub> is another such vector: a checkerboard that flips sign along every axis in S and ignores the others. The 32 characters are mutually perpendicular, so f̂(S) is the cosine of the angle between f and χ<sub>S</sub>, and Parseval is Pythagoras. The maps lay the cube out flat (a Karnaugh map: neighbouring cells differ in one atom, wrapping at the edges).</p>
+    <div class="row"><label for="chiSel" class="m" style="font-size:.85rem;color:var(--ink-2)">character</label><select id="chiSel"></select></div>
+    <div class="two">
+      <div style="display:grid;gap:.3rem"><div class="eyebrow">f, as ±1</div><div class="scroll"><svg id="kmapF" viewBox="0 0 310 176" width="310" height="176" role="img" aria-label="Karnaugh map of f"></svg></div></div>
+      <div style="display:grid;gap:.3rem"><div class="eyebrow" id="chiLab">χ</div><div class="scroll"><svg id="kmapChi" viewBox="0 0 310 176" width="310" height="176" role="img" aria-label="Karnaugh map of the selected character"></svg></div></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="l">corners where they agree</span><span class="v" id="kAgree">–</span></div>
+      <div class="stat"><span class="l">cosine = f̂(S)</span><span class="v" id="kCos">–</span></div>
+      <div class="stat"><span class="l">angle between them</span><span class="v" id="kAngle">–</span></div>
+    </div>
+    <p class="cap">Click a node in the lattice above, or pick a character here; it opens on the character with the largest coefficient. Blue is +1, red −1. The repo's convention makes χ<sub>S</sub> = +1 when an even number of the atoms in S are true, so f = p has f̂({p}) = −1.</p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">Geometry · one threshold unit is one plane</div>
+    <p class="small">A single neuron with a threshold computes "is w·x above t?". Geometrically it cuts the cube with one plane. AND, OR and majority can be cut off that way. Parity cannot: it is a checkerboard, every edge of the cube joins corners of opposite colour, and any plane leaves mistakes. It needs a count followed by a fold, and every extra flip adds a dimension along which the answer is a checkerboard. Fixed-depth transformers rarely learn that fold (Hahn 2020; Delétang et al. 2023), which is what P7 tests.</p>
+    <div class="row" id="cubePresets" role="group" aria-label="Function on the cube"></div>
+    <div class="two">
+      <div class="scroll"><svg id="cubeSvg" class="v3" tabindex="0" viewBox="0 0 340 300" width="340" height="300" role="img" aria-label="Rotatable 3-cube over p, q, r coloured by the function, with a separating plane when one exists; drag or use arrow keys to turn"></svg></div>
+      <div style="display:grid;gap:.6rem;align-content:start">
+        <div class="stat"><span class="l">one plane separates it?</span><span class="v" id="cSep" style="font-size:1rem">–</span></div>
+        <div class="stat"><span class="l">cube edges cut (of 12)</span><span class="v" id="cCut">–</span></div>
+        <div class="stat"><span class="l">total influence Σ k·Wᵏ = cut / 4</span><span class="v" id="cInf">–</span></div>
+        <div class="stat"><span class="l">weight at degree ≤ 1</span><span class="v" id="cW1">–</span></div>
+      </div>
+    </div>
+    <p class="cap">Drag the cube to turn it. Edges in accent colour join corners with different values. The share of cut edges is the total influence Σₖ k·Wᵏ, the average degree of the spectrum, which is the quantity EXP-1's degree centroid tracks across iterations (H4). Functions one plane can separate keep much of their weight at degree ≤ 1; parity keeps none. "Slice of your formula" takes the formula from the first bench with s and t fixed at their current values: a 3-dimensional face of the 5-cube.</p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">What H4 expects · the spectrum a level-by-level evaluator holds</div>
+    <p class="small">A looped model that resolves one level per iteration holds, after iteration t, the value of every subformula of height ≤ t. Each filled dot is one subformula of the formula in the first bench, placed by its height and the Fourier degree of the function it computes. The ring beside it is that function's degree centroid Σk·Wᵏ, the statistic H4 tracks in the residual stream. Levels the iteration slider in the first bench has not reached are faded.</p>
+    <div class="scroll"><svg id="stairSvg" viewBox="0 0 580 290" width="580" height="290" role="img" aria-label="Fourier degree and degree centroid of each subformula against its height"></svg></div>
+    <p class="cap">An observation from this page, not part of the spec: degree climbs with height on most formulas, but the centroid need not. p ∧ q has degree 2 and a centroid of 1.0, the same as p alone. Measured over 25,760 formulas like those in evaluate, the target's centroid is uncorrelated with depth (Spearman −0.01; Fourier degree 0.02), and about three in four targets have a centroid no higher than a single atom's. A model whose spectrum settles once the target's shape is fixed could miss H4's ρ(t*, depth) ≥ 0.6 while computing exactly level by level. The Tier 1 ledger records this as spec issue 8. The owner's decision (T1-D6) is that H4 is tested within the formulas whose target centroid climbs above 1.0, with these population statistics printed beside the raw result. The nested ↔ example shows a centroid that climbs.</p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">Across formulas · how tightly depth and atoms bound degree</div>
+    <p class="small">560 random formulas over the five atoms (all 80 of depth 1, 160 at each depth from 2 to 4), counted by depth and Fourier degree (left) and by atoms used and Fourier degree (right). Darker cells hold more formulas. The dashed lines are hard limits: a formula of depth d has at most 2ᵈ leaves, so its degree is at most 2ᵈ, and degree can never exceed the number of atoms used.</p>
+    <div class="scroll"><svg id="heatSvg" viewBox="0 0 620 340" width="620" height="340" role="img" aria-label="Counts of formulas by depth and degree, and by atoms used and degree"></svg></div>
+    <p class="small" id="fsStatus" role="status">Click a cell to load one of its formulas into the first bench. The outlined cells hold the formula there now.</p>
+    <p class="cap" id="heatCap">Read from this sample: most formulas sit on the right panel's diagonal (138 of 181 two-atom formulas have degree 2, 130 of 199 three-atom formulas degree 3), so a formula usually depends jointly on every atom it mentions and the number of atoms sets its degree. Depth does much less. Depths 2, 3 and 4 share the same most common degree (2 or 3), and deeper formulas are more often constant (degree 0 for 20, 20 and 27 of 160), because repeated atoms cancel. Past depth 2, the compute measure and the representation measure are close to independent. That is why EXP-1 reads the spectrum directly on a function-held-out split, and why H4's claim that degree climbs once per iteration is a real prediction rather than a consequence of depth. The formulas come from a sampler in this page shaped like the evaluate generator, not from the corpus.</p>
+  </div>
+</section>
+
+<!-- ============ BINDING ============ -->
+<section id="binding">
+  <div class="sec-head">
+    <div class="eyebrow">EXP-3 · binding, not negation</div>
+    <h2>Same tokens, different slots</h2>
+  </div>
+  <div class="brief">
+    <div><span class="bh">Why it matters</span><p>If binding rather than negation is what small models pay for, the head in arms 3 and 4 should be a binding primitive, not SAFER.</p></div>
+    <div><span class="bh">How it is measured</span><p>B1: arm 1's error on slot-only pairs against surface-differing pairs at 12K and 50K. B2: parameter-efficiency multiplier of an HRR head over a plain extra head on <code>bind</code> and slot-only <code>validity</code>, with <code>bind_light</code> and <code>entail_pos</code> as controls. B3: the same multiplier for SAFER. B4: role capacity k* against head width.</p></div>
+    <div><span class="bh">What the result would mean</span><p><b>B1–B3 pass →</b> binding is the paid-for operation: arm 3 becomes looped core + HRR head, arm 4 exits on unbinding confidence, SAFER stays only as a control.</p><p><b>B1 ratio &lt; 1.3 →</b> binding is not the bottleneck.</p><p><b>HRR ≥ 1.3× on binding-light items →</b> generic capacity, not binding.</p></div>
+  </div>
+  <div class="prose">
+    <p>Negation is cheap: a sign flip, a group with a one-dimensional representation. Binding is not. Seven of the eleven inference rules in the repo are paired with a fallacy that uses <b>exactly the same tokens</b>. The label depends only on which atom fills which role. To tell them apart, a network has to hold several (role, filler) pairs at once without mixing them up.</p>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <span class="tag done">valid · modus ponens</span>
+      <div class="tokens" id="mpTok"></div>
+    </div>
+    <div class="panel">
+      <span class="tag">invalid · affirming the consequent</span>
+      <div class="tokens" id="acTok"></div>
+    </div>
+  </div>
+  <p class="small">Both sides contain {p, p, q, q, →, ",", ⊢}. A bag-of-tokens reader cannot separate them. EXP-3 predicts that errors concentrate on these slot-only pairs (B1, ≥ 2× the error rate), that a holographic binding head (HRR) gains ≥ 1.5× parameter efficiency there, and that SAFER gains nothing there (B3).</p>
+  <div class="bench">
+    <div class="bench-title">Geometry · the same sum, until tokens are bound to slots</div>
+    <p class="small">A bag-of-tokens reader adds the token vectors. Drawn tip to tail, the valid argument (blue) and the fallacy (red) take different routes and end on the same point. Bind each token to its slot by turning its vector through an angle proportional to its position, as rotary position codes and HRR's phase rotations do, and the endpoints separate. The gap comes only from the two swapped slots.</p>
+    <div class="slider"><label for="sumTh">turn per position</label><input type="range" id="sumTh" min="0" max="60" value="0"><output id="sumThO">0°</output></div>
+    <div class="scroll"><svg id="sumSvg" viewBox="0 0 520 300" width="520" height="300" role="img" aria-label="Token vectors added tip to tail for both arguments"></svg></div>
+    <div class="stats"><div class="stat"><span class="l">distance between endpoints</span><span class="v" id="sumGap">0.000</span></div></div>
+  </div>
+  <div class="bench">
+    <div class="bench-title">Bench · holographic reduced representations</div>
+    <p class="small">HRR binds a role vector to a filler by circular convolution, adds all bound pairs into one memory vector, and retrieves a filler by circular correlation with its role. The answer comes back noisy, and the noise grows with every pair stored. The cosine to each stored filler is shown below; the bar outlined in accent colour is the right answer.</p>
+    <div class="row">
+      <label class="m" for="dSel" style="font-size:.85rem;color:var(--ink-2)">width d</label>
+      <select id="dSel"><option value="64">64</option><option value="256" selected>256</option><option value="1024">1024</option></select>
+      <button type="button" id="hrrRedraw">Draw new vectors</button>
+    </div>
+    <div class="slider"><label for="nSlider">pairs stored</label><input type="range" id="nSlider" min="1" max="32" value="8"><output id="nOut">8</output></div>
+    <div class="two">
+      <div><div class="scroll"><svg id="hrrBars" viewBox="0 0 400 200" width="400" height="200" role="img" aria-label="Cosine similarity of the retrieved vector to each stored filler"></svg></div></div>
+      <div><div class="scroll"><svg id="hrrCurve" viewBox="0 0 400 200" width="400" height="200" role="img" aria-label="Retrieval accuracy against number of pairs, for three widths"></svg></div></div>
+    </div>
+    <div style="display:grid;gap:.4rem">
+      <div class="eyebrow">why capacity runs out · three frequencies after unbinding</div>
+      <div class="scroll"><svg id="phasorSvg" viewBox="0 0 640 230" width="640" height="230" role="img" aria-label="Phasors at three frequencies: the wanted filler aligned, the other pairs as a random walk"></svg></div>
+      <p class="cap">In the Fourier domain binding multiplies spectra: at each frequency the phases add and the magnitudes multiply. Unbinding multiplies by the role's conjugate, which takes the role's phase off again. The pair you asked for comes back pointing along its filler's direction at every frequency (blue arrow; each dial is turned so that direction points right). Every other stored pair comes back with a random phase (grey arrows, tip to tail): a random walk that grows like √n. Over d/2 frequencies the signal adds up like d and the noise like √(d·n), so retrieval holds while n stays well below d.</p>
+    </div>
+    <p class="cap">Simulated in your browser: HRR on random vectors, no trained model. Right: retrieval accuracy over 60 random draws per point. Capacity grows with width, which is why EXP-3 measures the role capacity k* at several head widths (B4).</p>
+  </div>
+</section>
+
+<!-- ============ PARADOX ============ -->
+<section id="paradox">
+  <div class="sec-head">
+    <div class="eyebrow">fixedpoint task · Kripke 1975</div>
+    <h2>Paradox as "never grounded", not as oscillation</h2>
+  </div>
+  <div class="brief">
+    <div><span class="bh">Why it matters</span><p>The original bet was a verifier that recognises paradox. That needs labels that do not depend on an update rule, in models that are trained to converge.</p></div>
+    <div><span class="bh">How it is measured</span><p>Accuracy on the four Kripke classes, with semantically equivalent systems held out together. P5 compares arm 4 with arm 2 on paradoxical against underdetermined systems. The contraction ratio of successive latent steps, by class, is reported as an observation only. <code>min_steps</code> is the number of Kripke stages.</p></div>
+    <div><span class="bh">What the result would mean</span><p><b>arm 4 ahead by ≥ 5 points →</b> the consistency signal carries information about groundedness.</p><p><b>no gap →</b> P5 has no kill criterion; claims about latent dynamics stay descriptive.</p></div>
+  </div>
+  <div class="prose">
+    <p>The first design said a looped model would recognise a liar-style system by oscillating. The review pointed out that oscillation depends on the update rule: <span class="m">x = ¬ y ; y = ¬ x</span> has two consistent solutions and still cycles under synchronous update. And looped models are trained to converge, so oscillation there would be a training failure.</p>
+    <p>The task now uses Kripke's theory of truth. Start every variable at ⊥ (undefined) and apply the equations in strong Kleene three-valued logic. Values only move up from ⊥, so the process always reaches a least fixed point in at most n stages. A variable still ⊥ at the end is ungrounded. Combined with a count of the classical solutions, that gives four classes.</p>
+    <p>Put ⊥ at 0 and the two truth values at ±1 and the valuations of n variables become the points of an n-dimensional grid. All-⊥ sits at the centre, the classical valuations sit at the 2ⁿ corners, and "more defined" means further out along the axes. The Kripke operator only ever moves outward, and the grid is n steps from centre to corner, so it stops within n stages. Classical solutions are corners. The synchronous classical update hops from corner to corner, and nothing stops it going round in a loop.</p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">Bench · iterate from ⊥</div>
+    <input type="text" id="kInput" aria-label="Boolean system" value="x = y ∧ 1 ; y = ¬ z ; z = 0" spellcheck="false" autocomplete="off">
+    <div class="row" id="kPresets" aria-label="Example systems"></div>
+    <div class="err" id="kErr" role="status"></div>
+    <div class="two">
+      <div style="display:grid;gap:.6rem;align-content:start">
+        <div class="eyebrow">strong Kleene stages</div>
+        <div class="scroll" id="kStages"></div>
+      </div>
+      <div style="display:grid;gap:.6rem;align-content:start">
+        <div class="eyebrow">result</div>
+        <div class="class-badge" id="kClass">determined</div>
+        <div class="small" id="kWhy"></div>
+        <div class="kv" id="kFps"></div>
+        <div class="small" id="kSync"></div>
+      </div>
+    </div>
+    <div style="display:grid;gap:.4rem">
+      <div class="eyebrow">valuations as points of {0, ⊥, 1}ⁿ · ⊥ at the centre · drag to turn</div>
+      <div class="scroll"><svg id="latSvg" class="v3" tabindex="0" viewBox="0 0 520 380" width="520" height="380" role="img" aria-label="Rotatable lattice of three-valued valuations with the Kripke stages, classical solutions and synchronous update"></svg></div>
+      <div class="legend"><span><i class="sw" style="background:var(--accent)"></i>Kripke stages (climb outward)</span><span><i class="sw" style="background:transparent;border:3px solid var(--ok)"></i>classical solution</span><span><i class="sq" style="background:var(--false)"></i>synchronous classical update</span></div>
+    </div>
+    <p class="cap">Constants <span class="m">0</span> and <span class="m">1</span> are what ground a system: every connective maps all-⊥ to ⊥, so without one nothing ever leaves ⊥. Four classes: <b>determined</b> (everything grounded, one solution), <b>paradoxical</b> (no classical solution), <b>underdetermined</b> (something ungrounded, two or more solutions), <b>unique_ungrounded</b> (something ungrounded, exactly one solution, e.g. <span class="m">x = x ∧ ¬ x</span>).</p>
+  </div>
+</section>
+
+<!-- ============ ROTATIONS ============ -->
+<section id="rotations">
+  <div class="sec-head">
+    <div class="eyebrow">The common thread</div>
+    <h2>Where structure is a rotation, composing is adding angles</h2>
+  </div>
+  <div class="brief">
+    <div><span class="bh">Why it matters</span><p>It links the two tracks through one question: which structures compose by adding angles, cheaply and in parallel, and which do not.</p></div>
+    <div><span class="bh">How it is measured</span><p>EXP-4 fits the number helix (periods 2, 5, 10, 100) layer by layer in pretrained models, swaps the circuit for the closed-form rotation, and measures top-1 agreement (H-a ≥ 95%), compute saved by skipping later layers (H-c ≥ 30% FLOPs, ≥ 10% wall-clock, ≤ 1 point cost), and a predicted null on multiplication (H-e).</p></div>
+    <div><span class="bh">What the result would mean</span><p><b>bypass saves compute at that cost →</b> compiling learned circuits into closed forms is real; the deferred compiler work has a first module.</p><p><b>it narrows to a toy →</b> the idea stays at the level of EXP-5's inventory of recurring structures.</p></div>
+  </div>
+  <div class="prose">
+    <p>Several threads in the repo are the same picture. A Walsh character takes the values ±1: a turn by 0° or 180°, and negation is the 180° turn. The Z5 rung turns a pentagon by multiples of 72°. Holographic binding turns the phase at every frequency. The number helix that EXP-4 targets stores a number n as angles 2πn/T for periods T = 2, 5, 10 and 100, and adds two numbers by adding their angles (the "Clock" algorithm Kantamneni and Tegmark found in language models).</p>
+    <p>Turns about one centre commute, so any number of them collapse into one sum, which a network can do in a single parallel step. The experiments probe where that stops working.</p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">Bench · the clock, four periods</div>
+    <div class="slider"><label for="clkA">a</label><input type="range" id="clkA" min="0" max="99" value="23"><output id="clkAO">23</output></div>
+    <div class="slider"><label for="clkB">b</label><input type="range" id="clkB" min="0" max="99" value="45"><output id="clkBO">45</output></div>
+    <div class="scroll"><svg id="clockSvg" viewBox="0 0 760 210" width="760" height="210" role="img" aria-label="Angle addition on circles of period 2, 5, 10 and 100"></svg></div>
+    <div class="legend"><span><i class="sw" style="background:var(--true)"></i>a</span><span><i class="sq" style="background:var(--accent)"></i>turn by b</span><span><i class="sw" style="background:var(--ink)"></i>a + b</span></div>
+    <div style="display:grid;gap:.4rem">
+      <div class="eyebrow">the helix itself · drag to turn</div>
+      <div class="row" id="helixT" role="group" aria-label="Period"></div>
+      <div class="scroll"><svg id="helixSvg" class="v3" tabindex="0" viewBox="0 0 520 380" width="520" height="380" role="img" aria-label="Rotatable number helix for numbers 0 to 199"></svg></div>
+    </div>
+    <p class="cap">Each circle reads one period: cos(θ<sub>a</sub> + θ<sub>b</sub>) = cos θ<sub>a</sub> cos θ<sub>b</sub> − sin θ<sub>a</sub> sin θ<sub>b</sub>, four multiplies and two adds, which is the closed form EXP-4 tries to compile into a model. The helix stacks the circle along a linear axis for n itself, so the four residues plus the height pin down a + b. Period 2 is the parity of n, a Walsh character; period 5 is the Z5 rung.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Where angles stop adding</th><th>Why</th><th>Tested by</th></tr></thead>
+    <tbody>
+      <tr><td>Composing in S5</td><td>the motions do not commute, so order carries information a sum cannot hold</td><td class="m">EXP-2 H1–H3</td></tr>
+      <tr><td>Many bindings in one vector</td><td>unrelated pairs add as a random walk of phasors</td><td class="m">EXP-3 B4</td></tr>
+      <tr><td>Multiplication on the helix</td><td>it is not a turn of the helix</td><td class="m">EXP-4 H-e (predicted null)</td></tr>
+      <tr><td>Parity at fixed depth</td><td>one sum in principle, yet hard for gradient descent to find</td><td class="m">P7, the Z2 rung</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ SHORTCUTS ============ -->
+<section id="shortcuts">
+  <div class="sec-head">
+    <div class="eyebrow">Tier 0 · the shortcut gate</div>
+    <h2>Every generator leaked the label at least once</h2>
+  </div>
+  <div class="brief">
+    <div><span class="bh">Why it matters</span><p>A model trained on leaky data measures the leak. Zhang et al. (2022) showed exactly that collapse on propositional entailment.</p></div>
+    <div><span class="bh">How it is measured</span><p>Five cheap baselines on every split; normalised gain g ≤ 0.10 over the majority class, two-sided for binary tasks; random splits over three seeds. Every Tier 1 run re-checks its own split on one seed before training and stops if it fails.</p></div>
+    <div><span class="bh">What the result would mean</span><p><b>pass →</b> the cheap baselines cannot explain the accuracy. A pass is required, and it does not rule out a signal only a trained model can read, as <code>compose_x5</code> showed.</p><p><b>fail →</b> the data is fixed, the threshold is never relaxed, and no model result on that split counts.</p></div>
+  </div>
+  <div class="prose">
+    <p>Synthetic data is dangerous because a network will happily learn a surface pattern that happens to predict the label. Zhang et al. (2022) showed BERT reaching near-perfect accuracy on propositional entailment through statistical features and collapsing out of distribution. So nothing trains until five cheap baselines (bag of tokens, nearest neighbour, local window, position-blind bigram, exact match) fail on every split.</p>
+    <p>The rule: normalised gain g = (acc − majority) / (1 − majority) must stay ≤ 0.10. Binary tasks are also failed for systematic anti-prediction below −0.10. Each fix below but the last was found by the baselines, not by the generator's own unit tests; the last took tests on trained models. Splits also keep minimal pairs, formulas, Boolean functions and equivalent systems on one side, so a baseline cannot memorise a partner it has seen.</p>
+  </div>
+  <div class="cards">
+    <div class="leak"><span class="where">evaluate</span><p class="bad">Raw labels were 65% true at depth ≤ 2.</p><p class="fix"><b>FIX</b> Pair every formula with its negation: labels exactly complementary, corpus exactly 50% true.</p></div>
+    <div class="leak"><span class="where">evaluate</span><p class="bad">The count of true atoms crossed with ¬ parity still predicted the label (kNN g = 0.47).</p><p class="fix"><b>FIX</b> Balance labels within every token-multiset cell (D5).</p></div>
+    <div class="leak"><span class="where">chain</span><p class="bad">Atoms were assigned in fixed order, so broken chains had bigrams like <span class="m">→ p</span>. A bigram baseline scored 0.976.</p><p class="fix"><b>FIX</b> Random atom permutation per item, shared by both pair members. Bigram fell to 0.50.</p></div>
+    <div class="leak"><span class="where">compose · Z2</span><p class="bad">Counting ¬ tokens gave the answer; contraposing implications one at a time leaked each link's flip bit.</p><p class="fix"><b>FIX</b> Exactly two ¬ per link, contrapose whole links, random-polarity distractors.</p></div>
+    <div class="leak"><span class="where">fixedpoint</span><p class="bad">Class was partly readable from shape (<span class="m">x = ¬ x</span> is paradoxical on sight) and from variable and ¬ counts.</p><p class="fix"><b>FIX</b> Decorrelate class from surface counts (≤ 0.001 bits), move one-variable systems to a probe set, hold out equivalent systems together.</p></div>
+    <div class="leak"><span class="where">compose · all group rungs</span><p class="bad">The invalid pair member negated the conclusion, so a bag or bigram model split every pair by conclusion polarity (g = +0.166 on one seed at k = 8).</p><p class="fix"><b>FIX</b> Keep the conclusion; break one link instead. Pair members now share token and bigram multisets (T1-D4, found on 30 Oct by the per-run gate).</p></div>
+    <div class="leak" style="grid-column:1/-1"><span class="where">compose_x5 · Z2 · passed the gate</span><p class="bad">A ¬ takes up a token, so each literal's sign moved the tokens after it, and position parity carried each link's flip: 198,628 of 198,628 links on sorted items. The linear baselines cannot see it, with position-aware ones added for this test reaching at most 0.524. On the runs that reached k = 8, removing parity took accuracy to chance (0.487–0.504). The pre-registered reading is partial, leaning towards a cue.</p><p class="fix"><b>FIX</b> A marker before each positive literal, so no position depends on a sign (<code>compose_fixed</code>, T1-D15). Found on 1 Nov by shifting token positions on trained checkpoints. With the cue removed, no run has got past k = 2 so far: <a href="https://claude.ai/artifact/3fJDvX8gzbVADicY6WytG3">Latent Logic Results</a>.</p></div>
+  </div>
+  <div class="bench">
+    <div class="bench-title">Gate result · regenerated 30 Oct 2026 after the compose fix</div>
+    <div class="scroll"><svg id="gateSvg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="Range of shortcut-baseline normalised gain per corpus, all inside the gate"></svg></div>
+    <div class="legend"><span><i class="sq" style="background:var(--accent)"></i>binary task: gated on both sides</span><span><i class="sq" style="background:var(--ink-3)"></i>multi-class: only the upper side can fail</span></div>
+    <p class="cap">Lowest and highest normalised gain g (mean over split seeds) across all gated baseline cells of each corpus, from <code>docs/results/tier0-gate.md</code>. The report counts 564 rows, 497 of them gated, and 0 failing. fixedpoint's −0.23 is anti-learning on held-out equivalence blocks, which the one-sided multi-class rule allows.</p>
+  </div>
+</section>
+
+<!-- ============ PREDICTIONS ============ -->
+<section id="predictions">
+  <div class="sec-head">
+    <div class="eyebrow">Pre-registered</div>
+    <h2>Each claim comes with the result that would kill it</h2>
+  </div>
+  <div class="brief">
+    <div><span class="bh">Why it matters</span><p>Writing the kill criterion down before training stops results being read to fit.</p></div>
+    <div><span class="bh">How it is measured</span><p>Each prediction names one statistic with an interval: Wilson intervals for accuracy, bootstrap over seeds for multipliers, paired Wilcoxon across 5 seeds for arm contrasts. Five seeds detect effects of about d = 1.5; smaller effects need more seeds and are reported as such.</p></div>
+    <div><span class="bh">What the result would mean</span><p><b>each outcome →</b> a change to what gets built next, set out in the cascade below.</p></div>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>ID</th><th>Prediction</th><th>Killed if</th></tr></thead>
+    <tbody>
+      <tr><td class="m">P4</td><td>Looped iterations track formula depth: ρ ≥ 0.6, slope 0.7–1.3 per level</td><td>ρ &lt; 0.3 or slope ≈ 0</td></tr>
+      <tr><td class="m">P7</td><td>Arm 1 falls to chance on flip chains by k ≈ L + 2; arm 2 flat to k = 8</td><td>arm 1 stays flat</td></tr>
+      <tr><td class="m">EXP-2 H1</td><td>Arm 1's critical k orders by algebra: R0 &gt; Z2 ≈ Z5 &gt; F20 &gt; S5</td><td>Z2 flat, or S5 ≥ F20</td></tr>
+      <tr><td class="m">EXP-1 H1</td><td>≥ 90% of logit variance sits on the target's Walsh support</td><td>≤ 70% while accuracy ≥ 95%</td></tr>
+      <tr><td class="m">EXP-1 H3</td><td>Spectra agree across seeds (cosine ≥ 0.90)</td><td>≤ 0.60 at two or more budgets</td></tr>
+      <tr><td class="m">B1</td><td>Slot-only pairs carry ≥ 2× the error of surface-differing pairs</td><td>ratio &lt; 1.3</td></tr>
+      <tr><td class="m">P1</td><td>SAFER ≥ 1.5× parameter efficiency against untied heads</td><td>CI includes 1.0, + = −, untied = SAFER</td></tr>
+      <tr><td class="m">P2</td><td>SAFER's gain vanishes without negation (≤ 1.1×)</td><td>≥ 1.3×: generic capacity</td></tr>
+      <tr><td class="m">P9</td><td>The proof step is linearly decodable from the iteration-t state (≥ 85%)</td><td>&lt; 60%: latent steps are not proof steps</td></tr>
+    </tbody>
+  </table></div>
+  <div class="sec-head" style="margin-top:.6rem"><h3>How the outcomes reshape the build</h3></div>
+  <div class="cascade">
+    <div class="if"><div>EXP-2 shows depth explains the whole ladder, and EXP-3 finds no head beats a plain extra head</div><span class="arrow" aria-hidden="true">→</span><div class="then">The missing primitive is recurrence. Drop arms 3–5; spend the budget on halting and legibility.</div></div>
+    <div class="if"><div>EXP-3's B1–B3 pass</div><span class="arrow" aria-hidden="true">→</span><div class="then">Binding is the paid-for operation. Retire SAFER except as a control; arm 3 becomes looped core + HRR head.</div></div>
+    <div class="if"><div>EXP-1 finds a hybrid basis (characters for parity, point basis for AND/OR)</div><span class="arrow" aria-hidden="true">→</span><div class="then">Stratify spectral probes by connective; build a cheap parity path as a primitive.</div></div>
+    <div class="if"><div>P1 fails, + = −, and untied = SAFER</div><span class="arrow" aria-hidden="true">→</span><div class="then">Kill SAFER as an operation; keep the looped-core work.</div></div>
+  </div>
+</section>
+
+<!-- ============ STATUS ============ -->
+<section id="status">
+  <div class="sec-head">
+    <div class="eyebrow">Where it stands</div>
+    <h2>The pilot has run. Z2 chains are not yet readable for depth.</h2>
+  </div>
+  <div class="brief">
+    <div><span class="bh">Why it matters</span><p>It says which claims can be made today: pilot-scale readings at 2 seeds or fewer, none of which passes or kills a prediction.</p></div>
+    <div><span class="bh">How it is measured</span><p>The Tier 0 gate report, the Tier 1 pilot report, the later reports in <code>docs/results/</code>, and the Tier 1 ledger (decisions T1-D1 to T1-D17).</p></div>
+    <div><span class="bh">What the result would mean</span><p><b>now →</b> the tooling holds. P4, P7 and EXP-2 H1–H3 have no reading yet, and the follow-up runs found a position cue in <code>compose_x5</code>. The readings are on <a href="https://claude.ai/artifact/3fJDvX8gzbVADicY6WytG3">Latent Logic Results</a>.</p></div>
+  </div>
+  <div class="timeline">
+    <div class="tier is-done"><div class="when"><span class="tag done">done</span>closed 25 Oct</div><div class="what"><h3>Tier 0 · CPU data layer and gate</h3><p class="small">Logic substrate, 11 task generators, pair-safe splits, five shortcut baselines, HRR/TPR primitives. Gate: 0 failing rows.</p></div></div>
+    <div class="tier is-done"><div class="when"><span class="tag done">done</span>31 Oct · 28 runs</div><div class="what"><h3>Tier 1 · pilot</h3><p class="small">Arms 1 and 2 only. EXP-1 at 50K and 107K; EXP-2's R0 and Z2 rungs at 107K. The training recipe, the convergence exit and parameter matching hold. Arm 2 answers in 2–3 iterations on held-out sets with almost no depth range, so P4 has no reading. <code>compose</code> ran in a memorisation regime, so P7 has none either.</p></div></div>
+    <div class="tier is-next"><div class="when"><span class="tag next">in progress</span>36 runs so far</div><div class="what"><h3>Tier 1 · a readable Z2 result</h3><p class="small">Decisions T1-D8 to T1-D17: compose re-pilot, curriculum, extrapolation and position tests. Arm 1 and one arm 2 seed reached k = 8 on a corpus with a position cue. With the cue removed, no run has got past k = 2. Four more runs, with four times the pairs, are under way. Detail on <a href="https://claude.ai/artifact/3fJDvX8gzbVADicY6WytG3">Latent Logic Results</a>.</p></div></div>
+    <div class="tier"><div class="when"><span class="tag">planned</span>110–245 GPU-h</div><div class="what"><h3>Tier 2 · the three design experiments</h3><p class="small">EXP-1 and EXP-2 in full, then EXP-3. They decide what the arm grid measures: which basis to probe, whether depth is the whole story, and which head goes into arms 3 and 4.</p></div></div>
+    <div class="tier"><div class="when"><span class="tag">planned</span>150–400 GPU-h</div><div class="what"><h3>Tier 3 · arm grid</h3><p class="small">Arms 1–5 across six budgets and five seeds on evaluate, entail, chain and fixedpoint, with whichever head EXP-3 selects.</p></div></div>
+    <div class="tier"><div class="when"><span class="tag">parallel</span>≈ 290 GPU-h</div><div class="what"><h3>Pretrained track · EXP-4 and EXP-5</h3><p class="small">The same question asked of open 270M–7B language models: compile the number helix into a closed-form bypass (EXP-4), and look for structures that recur across 20 models (EXP-5).</p></div></div>
+  </div>
+  <p class="small">Per-experiment detail, including the number-helix figure, is on the earlier <a href="https://claude.ai/artifact/HKz1x3x1TJPvhuSNrhjjc4">Latent Logic Experiments</a> page.</p>
+</section>
+
+<footer>
+  <span>Sources: design review spec, docs/experiments/*.md, docs/results/tier0-gate.md, docs/plans/2026-10-24-tier0-progress.md, docs/plans/2026-10-26-tier1.md, docs/results/tier1-pilot.md, docs/plans/2026-10-26-tier1-progress.md, docs/results/z2-parity-check.md.</span>
+  <span>Every bench computes its numbers in the page. The P7 chart is a schematic of a prediction, not data. Status as of commit e92dd32.</span>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild);}
+function rng(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+
+/* ---------- formula parsing (shared) ---------- */
+function tokenize(src){
+  src=src.replace(/<->|↔/g,"⇔").replace(/->/g,"→").replace(/[~!]/g,"¬").replace(/&/g,"∧").replace(/\|/g,"∨");
+  const out=[];
+  for(const ch of src){
+    if(/\s/.test(ch))continue;
+    if("¬∧∨→()".includes(ch))out.push(ch);
+    else if(/[a-z]/.test(ch))out.push({atom:ch});
+    else if(ch==="0"||ch==="1")out.push({c:ch==="1"});
+    else throw new Error("“"+ch+"” is not a symbol here. Use atoms, ¬ ∧ ∨ → and brackets (or ~ & | ->).");
+  }
+  return out;
+}
+function parseFormula(src,allowConst){
+  const t=tokenize(src);let i=0;
+  if(!t.length)throw new Error("Type a formula, for example ( p ∧ ¬ q ) → r.");
+  const show=x=>typeof x==="object"?("atom" in x?x.atom:(x.c?"1":"0")):x;
+  function imp(){const a=or();if(t[i]==="→"){i++;return{op:"imp",a,b:imp()};}return a;}
+  function or(){let a=and();while(t[i]==="∨"){i++;a={op:"or",a,b:and()};}return a;}
+  function and(){let a=un();while(t[i]==="∧"){i++;a={op:"and",a,b:un()};}return a;}
+  function un(){
+    const x=t[i];
+    if(x===undefined)throw new Error("The formula ends before an operand.");
+    if(x==="¬"){i++;return{op:"not",a:un()};}
+    if(x==="("){i++;const e=imp();if(t[i]!==")")throw new Error("A “(” is never closed.");i++;return e;}
+    if(typeof x==="object"){i++;if("atom" in x)return{op:"atom",name:x.atom};if(!allowConst)throw new Error("Constants 0 and 1 belong in the fixed-point bench.");return{op:"const",v:x.c};}
+    throw new Error("Unexpected “"+show(x)+"”.");
+  }
+  const e=imp();
+  if(i<t.length)throw new Error("Unexpected “"+show(t[i])+"” after the formula ends.");
+  return e;
+}
+function kids(n){return n.op==="atom"||n.op==="const"?[]:n.op==="not"?[n.a]:[n.a,n.b];}
+function height(n){const k=kids(n);return k.length?1+Math.max(...k.map(height)):0;}
+function size(n){const k=kids(n);return k.length?1+k.reduce((s,c)=>s+size(c),0):0;}
+function atomsOf(n,set){set=set||new Set();if(n.op==="atom")set.add(n.name);kids(n).forEach(c=>atomsOf(c,set));return set;}
+function evalB(n,env){switch(n.op){case"atom":return env[n.name];case"const":return n.v;case"not":return!evalB(n.a,env);case"and":return evalB(n.a,env)&&evalB(n.b,env);case"or":return evalB(n.a,env)||evalB(n.b,env);default:return!evalB(n.a,env)||evalB(n.b,env);}}
+function evalK(n,env){
+  switch(n.op){
+    case"atom":return env[n.name];case"const":return n.v;
+    case"not":{const a=evalK(n.a,env);return a===null?null:!a;}
+    case"and":{const a=evalK(n.a,env),b=evalK(n.b,env);if(a===false||b===false)return false;if(a===true&&b===true)return true;return null;}
+    case"or":{const a=evalK(n.a,env),b=evalK(n.b,env);if(a===true||b===true)return true;if(a===false&&b===false)return false;return null;}
+    default:{const a=evalK(n.a,env),b=evalK(n.b,env);if(a===false||b===true)return true;if(a===true&&b===false)return false;return null;}
+  }
+}
+const SYM={not:"¬",and:"∧",or:"∨",imp:"→"};
+function render(n,top){
+  if(n.op==="atom")return n.name;if(n.op==="const")return n.v?"1":"0";
+  if(n.op==="not")return"¬ "+render(n.a,false);
+  const s=render(n.a,false)+" "+SYM[n.op]+" "+render(n.b,false);return top?s:"( "+s+" )";
+}
+
+/* ---------- bench 1: evaluator ---------- */
+const ATOMS=["p","q","r","s","t"];
+const state={f:null,src:"",env:{p:true,q:false,r:false,s:true,t:false},iter:3};
+const presets=[["depth 1","p ∧ q"],["depth 3","( p ∧ ¬ q ) → r"],["p ↔ q","( p → q ) ∧ ( q → p )"],["depth 4","( ( p ∧ q ) ∨ ¬ r ) → ( s ∨ ¬ ( t ∧ p ) )"],["deep negation","¬ ¬ ( p ∨ ¬ ¬ q )"]];
+const fp=$("#fPresets");
+presets.forEach(([lab,src])=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=lab;b.title=src;b.addEventListener("click",()=>{$("#fInput").value=src;setFormula(src,true);});fp.appendChild(b);});
+const asg=$("#assign");
+ATOMS.forEach(a=>{const b=document.createElement("button");b.type="button";b.id="as-"+a;b.addEventListener("click",()=>{state.env[a]=!state.env[a];drawEval();drawWalsh();});asg.appendChild(b);});
+
+function setFormula(src,fromPreset){
+  try{state.f=parseFormula(src,false);state.src=src;chiS=null;$("#fErr").textContent="";const H=height(state.f);$("#iter").max=H;state.iter=H;$("#iter").value=H;drawEval();drawWalsh();}
+  catch(e){$("#fErr").textContent=e.message;}
+}
+$("#fInput").addEventListener("input",e=>setFormula(e.target.value));
+$("#iter").addEventListener("input",e=>{state.iter=+e.target.value;drawEval();});
+let playTimer=null;
+$("#playBtn").addEventListener("click",()=>{
+  if(!state.f)return;clearInterval(playTimer);const H=height(state.f);state.iter=0;$("#iter").value=0;drawEval();
+  playTimer=setInterval(()=>{state.iter++;$("#iter").value=state.iter;drawEval();if(state.iter>=H)clearInterval(playTimer);},700);
+});
+
+function drawEval(){
+  ATOMS.forEach(a=>{const b=$("#as-"+a);b.dataset.v=state.env[a]?"1":"0";b.textContent=a+" = "+(state.env[a]?1:0);b.setAttribute("aria-pressed",state.env[a]?"true":"false");});
+  const f=state.f;if(!f)return;
+  const H=height(f);
+  // layout: leaves left to right, rows by height (inputs at the bottom)
+  const nodes=[];let leaf=0;
+  (function walk(n){const ks=kids(n);const me={n,h:height(n),ks:[]};nodes.push(me);if(!ks.length)me.x=leaf++;else{me.ks=ks.map(walk);me.x=me.ks.reduce((s,k)=>s+k.x,0)/me.ks.length;}return me;})(f);
+  const colW=54,rowH=64,left=86,top=26;
+  const W=Math.max(left+leaf*colW+20,420),Hh=top+H*rowH+48;
+  const svg=$("#treeSvg");clear(svg);svg.setAttribute("viewBox","0 0 "+W+" "+Hh);svg.setAttribute("width",W);svg.setAttribute("height",Hh);
+  const X=n=>left+n.x*colW+colW/2,Y=h=>top+(H-h)*rowH+18;
+  for(let h=0;h<=H;h++){
+    const done=h<=state.iter;
+    el("rect",{x:0,y:Y(h)-24,width:W,height:48,rx:4,fill:done&&h>0?"var(--accent-bg)":"transparent",opacity:done&&h>0?0.55:1},svg);
+    el("text",{x:8,y:Y(h)+4,"font-size":11,fill:done?"var(--accent)":"var(--ink-3)"},svg,h===0?"inputs":"level "+h);
+  }
+  nodes.forEach(m=>m.ks.forEach(k=>{const lit=k.h<=state.iter;el("line",{x1:X(k),y1:Y(k.h)-16,x2:X(m),y2:Y(m.h)+16,stroke:lit?"var(--ink-3)":"var(--rule)","stroke-width":lit?1.6:1.2},svg);}));
+  nodes.forEach(m=>{
+    const done=m.h<=state.iter,v=evalB(m.n,state.env);
+    const g=el("g",{class:"node"},svg);
+    el("circle",{cx:X(m),cy:Y(m.h),r:16,fill:done?(v?"var(--true)":"var(--false)"):"var(--sunk)",stroke:done?"none":"var(--rule)","stroke-width":1.2},g);
+    const lab=m.n.op==="atom"?m.n.name:SYM[m.n.op];
+    el("text",{x:X(m),y:Y(m.h)+5,"text-anchor":"middle","font-size":14,"font-weight":600,fill:done?"var(--on-tv)":"var(--ink-3)"},g,lab);
+    if(done)el("text",{x:X(m)+20,y:Y(m.h)-10,"font-size":11,fill:"var(--ink-2)"},g,v?"1":"0");
+  });
+  $("#iterOut").textContent=state.iter;
+  $("#sDepth").textContent=H;$("#sSize").textContent=size(f);
+  $("#sPred").textContent=H===0?"0":(Math.round(0.7*H*10)/10)+"–"+(Math.round(1.3*H*10)/10);
+  $("#sTarget").textContent=state.iter>=H?(evalB(f,state.env)?"1":"0"):"…";
+  $("#fTokens").textContent=render(f,true)+" ; "+ATOMS.map(a=>a+" = "+(state.env[a]?1:0)).join(" ");
+  drawStair();
+}
+
+/* ---------- bench: Walsh spectrum ---------- */
+const pop=x=>{let c=0;while(x){c+=x&1;x>>=1;}return c;};
+const SUBSETS=[...Array(32).keys()].sort((a,b)=>pop(a)-pop(b)||a-b);
+function coefs(f){const F=[];for(let x=0;x<32;x++){const env={};ATOMS.forEach((a,i)=>env[a]=!!((x>>i)&1));F.push(evalB(f,env)?1:-1);}const co=new Array(32);for(let S=0;S<32;S++){let s=0;for(let x=0;x<32;x++)s+=F[x]*(pop(S&x)%2?-1:1);co[S]=s/32;}return co;}
+function drawWalsh(){
+  const f=state.f;if(!f)return;const co=coefs(f);
+  drawKmap();drawCube();drawStair();drawFsHeat();
+  const svg=$("#walshSvg");clear(svg);const W=760,top=34,rowH=70;
+  const rows=[0,1,2,3,4,5].map(d=>SUBSETS.filter(S=>pop(S)===d)),pos={};
+  rows.forEach((r,d)=>r.forEach((S,i)=>{pos[S]=[96+(W-116)*(i+0.5)/r.length,top+d*rowH];}));
+  rows.forEach((r,d)=>el("text",{x:6,y:top+d*rowH+4,"font-size":10},svg,d===0?"bias (∅)":d+"-way"));
+  for(let S=0;S<32;S++)for(let i=0;i<5;i++){if((S>>i)&1)continue;const T=S|(1<<i),hi=S===kmS||T===kmS;el("line",{x1:pos[S][0],y1:pos[S][1],x2:pos[T][0],y2:pos[T][1],stroke:hi?"var(--ink-2)":"var(--rule)","stroke-width":hi?1.5:0.7},svg);}
+  SUBSETS.forEach(S=>{const v=co[S],e=v*v,zero=e<1e-12,r=zero?3:Math.max(4,27*Math.sqrt(e)),x=pos[S][0],y=pos[S][1];const g=el("g",{style:"cursor:pointer"},svg);
+    el("circle",{cx:x,cy:y,r,fill:zero?"var(--paper)":v>0?"var(--true)":"var(--false)",stroke:S===kmS?"var(--ink)":zero?"var(--rule)":"none","stroke-width":S===kmS?2.5:1},g);
+    const inside=!zero&&r>=13;el("text",{x,y:inside?y+4:y+r+11,"text-anchor":"middle","font-size":10,"font-weight":inside?600:400,fill:inside?"var(--on-tv)":zero?"var(--ink-3)":"var(--ink)"},g,sName(S));
+    g.appendChild(el("title",{},null,"χ_"+sName(S)+" · "+pop(S)+"-way · f̂ = "+v.toFixed(4)+" · "+(e*100).toFixed(1)+"% of the energy · click to compare in the maps"));
+    g.addEventListener("click",()=>{chiS=S;drawWalsh();});});
+  const E=[0,0,0,0,0,0];SUBSETS.forEach(S=>E[pop(S)]+=co[S]*co[S]);
+  const es=$("#energySvg");clear(es);let x=0;const ew=740;
+  E.forEach((e,d)=>{if(e<1e-9)return;const w=e*ew;el("rect",{x:10+x,y:8,width:Math.max(w-1,1),height:24,fill:"var(--d"+d+")",rx:2},es).appendChild(el("title",{},null,(d===0?"bias":d+"-way")+": "+(e*100).toFixed(1)+"% of energy"));if(w>58)el("text",{x:10+x+6,y:25,"font-size":11,fill:d>=2?"var(--paper)":"var(--ink)"},es,(d===0?"bias":d+"-way")+" · "+Math.round(e*100)+"%");x+=w;});
+  el("text",{x:10,y:52,"font-size":10},es,"energy by row (sums to 100%; the bias row is how unbalanced f is)");
+  const supp=SUBSETS.filter(S=>Math.abs(co[S])>1e-9);
+  $("#wDeg").textContent=Math.max(...supp.map(pop));$("#wSupp").textContent=supp.length;$("#wDepth").textContent=height(f);
+  $("#wFormula").textContent="f = "+render(f,true);
+}
+
+/* ---------- arms diagram ---------- */
+(function(){
+  const s=$("#armsSvg");
+  const box=(x,y,w,h,label,fill,sub)=>{el("rect",{x,y,width:w,height:h,rx:5,fill:fill||"var(--paper)",stroke:"var(--rule)"},s);el("text",{x:x+w/2,y:y+h/2+(sub?-2:4),"text-anchor":"middle","font-size":12,fill:"var(--ink)"},s,label);if(sub)el("text",{x:x+w/2,y:y+h/2+13,"text-anchor":"middle","font-size":10},s,sub);};
+  const arrow=(x1,y1,x2,y2)=>{el("line",{x1,y1,x2,y2,stroke:"var(--ink-3)","stroke-width":1.4,"marker-end":"url(#ah)"},s);};
+  const defs=el("defs",{},s);const mk=el("marker",{id:"ah",viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"},defs);el("path",{d:"M0 0L10 5L0 10z",fill:"var(--ink-3)"},mk);
+  el("text",{x:40,y:22,"font-size":12,"font-weight":600,fill:"var(--accent)"},s,"ARM 1 · fixed depth");
+  box(40,250,200,30,"<bos> input <sep>","var(--sunk)");
+  ["layer 1","layer 2","layer 3","layer 4"].forEach((l,i)=>{box(40,196-i*44,200,32,l,"var(--card)","own weights");arrow(140,i===0?250:196-(i-1)*44,140,196-i*44+32);});
+  el("text",{x:252,y:120,"font-size":11},s,"L = 4 distinct");
+  el("text",{x:252,y:134,"font-size":11},s,"layers at ≥ 50K");
+  el("text",{x:252,y:148,"font-size":11},s,"(d shrinks to fit)");
+  arrow(140,64,140,46);el("text",{x:140,y:40,"text-anchor":"middle","font-size":11,fill:"var(--ink)"},s,"answer at <sep>");
+  el("line",{x1:380,y1:14,x2:380,y2:290,stroke:"var(--rule)","stroke-dasharray":"3 4"},s);
+  el("text",{x:420,y:22,"font-size":12,"font-weight":600,fill:"var(--accent)"},s,"ARM 2 · looped core");
+  box(420,250,200,30,"e = token + position","var(--sunk)");
+  el("rect",{x:420,y:140,width:200,height:48,rx:5,fill:"var(--accent-bg)",stroke:"var(--accent)"},s);
+  el("text",{x:520,y:160,"text-anchor":"middle","font-size":12,fill:"var(--ink)"},s,"hₜ₊₁ = core(hₜ + e)");
+  el("text",{x:520,y:176,"text-anchor":"middle","font-size":10},s,"same 1–2 blocks every step");
+  arrow(520,250,520,188);
+  el("path",{d:"M620 158 C 680 158, 680 120, 640 120 L 600 120 C 560 120, 560 130, 560 138",fill:"none",stroke:"var(--accent)","stroke-width":1.5,"marker-end":"url(#ah)"},s);
+  el("text",{x:666,y:112,"font-size":11,fill:"var(--accent)"},s,"t ← t + 1");
+  el("rect",{x:440,y:66,width:160,height:32,rx:16,fill:"var(--card)",stroke:"var(--rule)"},s);
+  el("text",{x:520,y:86,"text-anchor":"middle","font-size":11,fill:"var(--ink)"},s,"KL(pₜ ‖ pₜ₋₁) < τ ?");
+  arrow(520,140,520,99);arrow(520,66,520,46);
+  el("text",{x:520,y:40,"text-anchor":"middle","font-size":11,fill:"var(--ink)"},s,"exit: answer");
+  el("text",{x:610,y:84,"font-size":10},s,"no → loop");
+  el("text",{x:610,y:98,"font-size":10},s,"cap T_max = 16");
+})();
+
+/* ---------- P7 schematic ---------- */
+(function(){
+  const s=$("#p7Svg");const L=56,R=150,T=18,B=40,W=620,H=260,pw=W-L-R,ph=H-T-B;
+  const x=k=>L+(k-1)/7*pw,y=a=>T+(1-(a-0.4)/0.6)*ph;
+  [0.5,0.6,0.7,0.8,0.9,1].forEach(a=>{el("line",{x1:L,x2:L+pw,y1:y(a),y2:y(a),stroke:"var(--rule)","stroke-width":0.8},s);el("text",{x:L-8,y:y(a)+4,"text-anchor":"end","font-size":10},s,Math.round(a*100)+"%");});
+  for(let k=1;k<=8;k++)el("text",{x:x(k),y:H-B+16,"text-anchor":"middle","font-size":10},s,k);
+  el("text",{x:L+pw/2,y:H-4,"text-anchor":"middle","font-size":11},s,"chain length k (polarity flips)");
+  el("text",{x:14,y:T+ph/2,"text-anchor":"middle","font-size":11,transform:"rotate(-90 14 "+(T+ph/2)+")"},s,"accuracy");
+  el("line",{x1:L,x2:L+pw,y1:y(0.5),y2:y(0.5),stroke:"var(--ink-3)","stroke-dasharray":"2 3"},s);
+  el("text",{x:L+pw+6,y:y(0.5)+4,"font-size":10},s,"chance");
+  el("line",{x1:x(6),x2:x(6),y1:T,y2:T+ph,stroke:"var(--ink-3)","stroke-dasharray":"4 4"},s);
+  el("text",{x:x(6)+4,y:T+10,"font-size":10},s,"k ≈ L + 2");
+  let d1="",d2="";for(let i=0;i<=70;i++){const k=1+i/10;const a1=0.5+0.48/(1+Math.exp(1.9*(k-4.9)));d1+=(i?"L":"M")+x(k).toFixed(1)+" "+y(a1).toFixed(1);d2+=(i?"L":"M")+x(k).toFixed(1)+" "+y(0.975).toFixed(1);}
+  el("path",{d:d2,fill:"none",stroke:"var(--accent)","stroke-width":2.4,"stroke-dasharray":"7 4"},s);
+  el("path",{d:d1,fill:"none",stroke:"var(--false)","stroke-width":2.4,"stroke-dasharray":"7 4"},s);
+  el("text",{x:L+pw+6,y:y(0.975)+4,"font-size":11,fill:"var(--accent)"},s,"arm 2 (looped)");
+  el("text",{x:L+pw+6,y:y(0.5)-10,"font-size":11,fill:"var(--false)"},s,"arm 1 (L = 4)");
+  el("text",{x:L+8,y:y(0.42)+2,"font-size":10,fill:"var(--ink-3)"},s,"schematic of a prediction · not data");
+})();
+
+/* ---------- group composer ---------- */
+const LET=["v","w","x","y","z"];
+const comp={rung:"Z2",k:6,seed:7};
+const RUNGS=["Z2","Z5","F20","S5"];
+const rb=$("#rungBtns");
+RUNGS.forEach(r=>{const b=document.createElement("button");b.type="button";b.textContent=r;b.dataset.r=r;b.addEventListener("click",()=>{comp.rung=r;drawComp();});rb.appendChild(b);});
+$("#kSlider").addEventListener("input",e=>{comp.k=+e.target.value;drawComp();});
+$("#redraw").addEventListener("click",()=>{comp.seed++;drawComp();});
+function permCompose(after,before){return before.map(i=>after[i]);} // apply before, then after
+function sampleEl(r,R){
+  if(r==="Z2")return R()<0.5?[0,1]:[1,0];
+  if(r==="Z5"){const b=1+Math.floor(R()*4);return[0,1,2,3,4].map(i=>(i+b)%5);}
+  if(r==="F20"){let a,b;do{a=1+Math.floor(R()*4);b=Math.floor(R()*5);}while(a===1&&b===0);return[0,1,2,3,4].map(i=>(a*i+b)%5);}
+  let p;do{p=[0,1,2,3,4];for(let i=4;i>0;i--){const j=Math.floor(R()*(i+1));[p[i],p[j]]=[p[j],p[i]];}}while(p.every((v,i)=>v===i));return p;
+}
+function elName(r,p){
+  if(r==="Z2")return p[0]===0?"keep":"flip";
+  const b=p[0];
+  if(r==="Z5")return b===0?"+0":"+"+b;
+  if(r==="F20"){const a=(p[1]-b+5)%5;return(a===1?"":a)+"x"+(b?" + "+b:"");}
+  const seen=new Set(),cyc=[];for(let i=0;i<5;i++){if(seen.has(i))continue;let c=[i],j=p[i];seen.add(i);while(j!==i){c.push(j);seen.add(j);j=p[j];}if(c.length>1)cyc.push("("+c.map(q=>LET[q]).join(" ")+")");}
+  return cyc.length?cyc.join(""):"id";
+}
+function tracked(r,p){if(r==="Z2")return p[0]===0?"x":"¬x";return LET[p[2]];}
+function drawComp(){
+  document.querySelectorAll("#rungBtns button").forEach(b=>{b.classList.toggle("on",b.dataset.r===comp.rung);b.setAttribute("aria-pressed",b.dataset.r===comp.rung?"true":"false");});
+  $("#kOut").textContent=comp.k;
+  const R=rng(comp.seed*977+RUNGS.indexOf(comp.rung)*31);const r=comp.rung,k=comp.k;
+  const els=[];for(let i=0;i<k;i++)els.push(sampleEl(r,R));
+  // sequential
+  const sv=$("#seqView");sv.innerHTML="";
+  const mkRow=(label,items,cls)=>{const row=document.createElement("div");row.className="chain-row";const l=document.createElement("span");l.className="lvl";l.textContent=label;row.appendChild(l);items.forEach((t,i)=>{const s=document.createElement("span");s.className="el"+(cls?(" "+(typeof cls==="function"?cls(i):cls)):"");s.textContent=t;row.appendChild(s);});return row;};
+  sv.appendChild(mkRow("links",els.map(p=>elName(r,p))));
+  let acc=r==="Z2"?[0,1]:[0,1,2,3,4];const pref=[];els.forEach(p=>{acc=permCompose(p,acc);pref.push(tracked(r,acc));});
+  sv.appendChild(mkRow("after t links",pref,i=>i===k-1?"final":"prod"));
+  // tree
+  const tv=$("#treeView");tv.innerHTML="";
+  const head=document.createElement("div");head.className="eyebrow";head.textContent="balanced tree of partial products";tv.appendChild(head);
+  let level=els.slice(),lv=0;tv.appendChild(mkRow("level 0",level.map(p=>elName(r,p))));
+  while(level.length>1){const nx=[];for(let i=0;i<level.length;i+=2)nx.push(i+1<level.length?permCompose(level[i+1],level[i]):level[i]);level=nx;lv++;tv.appendChild(mkRow("level "+lv,level.map(p=>elName(r,p)),level.length===1?"final":"prod"));}
+  const fin=level[0];
+  const lastRow=mkRow("read off",["x ↦ "+tracked(r,fin)],"final");tv.appendChild(lastRow);
+  $("#cSeq").textContent=k;$("#cTree").textContent=Math.ceil(Math.log2(k))+1;
+  const nfl=els.filter(p=>p[0]===1).length,sb=els.reduce((s,p)=>s+p[0],0)%5;
+  $("#cShort").textContent=r==="Z2"?nfl+" flips → parity "+(nfl%2):r==="Z5"?"Σb mod 5 = "+sb:r==="F20"?"solvable: multiply a's, then count":"none known (NC¹)";
+  // Z2 surface tokens
+  const zs=$("#z2Surface");zs.hidden=r!=="Z2";
+  if(r==="Z2"){const parts=["x 0"];els.forEach((p,i)=>{parts.push(p[0]===0?"x "+i+" → x "+(i+1)+" , ¬ x "+i+" → ¬ x "+(i+1):"x "+i+" → ¬ x "+(i+1)+" , ¬ x "+i+" → x "+(i+1));});$("#z2Tokens").textContent=parts.join(" ; ")+" ⊢ "+(acc[0]===0?"x ":"¬ x ")+k+"    target: valid";}
+  pentData={els,r};pentView.render();$("#commPct").textContent=(Math.round(commShare(r)*1000)/10)+"%";
+  $("#ordPct").textContent=Math.round(orderShare(els,r)*100)+"%";$("#ordWhy").textContent=ORD_WHY[r];
+}
+
+/* ---------- binding tokens ---------- */
+(function(){
+  const mk=(id,toks,slots)=>{const c=$(id);toks.forEach((t,i)=>{const s=document.createElement("span");s.textContent=t;s.style.padding="0 .18rem";if(slots.includes(i)){s.style.background="var(--accent-bg)";s.style.color="var(--accent)";s.style.borderRadius="3px";s.style.fontWeight="600";}c.appendChild(s);c.appendChild(document.createTextNode(" "));});};
+  mk("#mpTok",["p","→","q",",","p","⊢","q"],[4,6]);
+  mk("#acTok",["p","→","q",",","q","⊢","p"],[4,6]);
+})();
+
+/* ---------- HRR simulation (frequency domain; Parseval for dot products) ---------- */
+function randSpec(d,R){
+  const re=new Float64Array(d),im=new Float64Array(d);
+  const g=()=>{let u=0,v=0;while(u===0)u=R();v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+  re[0]=g();re[d/2]=g();
+  for(let k=1;k<d/2;k++){const a=g()/Math.SQRT2,b=g()/Math.SQRT2;re[k]=a;im[k]=b;re[d-k]=a;im[d-k]=-b;}
+  return[re,im];
+}
+function dotS(A,B){let s=0;for(let k=0;k<A[0].length;k++)s+=A[0][k]*B[0][k]+A[1][k]*B[1][k];return s;}
+function trial(d,n,R){
+  const roles=[],fills=[];for(let i=0;i<n;i++){roles.push(randSpec(d,R));fills.push(randSpec(d,R));}
+  const Mr=new Float64Array(d),Mi=new Float64Array(d);
+  for(let i=0;i<n;i++){const[a,b]=roles[i],[c,e]=fills[i];for(let k=0;k<d;k++){Mr[k]+=a[k]*c[k]-b[k]*e[k];Mi[k]+=a[k]*e[k]+b[k]*c[k];}}
+  // unbind role 0: conj(R0) * M
+  const[a,b]=roles[0];const Er=new Float64Array(d),Ei=new Float64Array(d);
+  for(let k=0;k<d;k++){Er[k]=a[k]*Mr[k]+b[k]*Mi[k];Ei[k]=a[k]*Mi[k]-b[k]*Mr[k];}
+  const E=[Er,Ei],nE=Math.sqrt(dotS(E,E));
+  return fills.map(F=>dotS(E,F)/(nE*Math.sqrt(dotS(F,F))));
+}
+const hrr={d:256,n:8,seed:3};const curves={};
+function curveFor(d){
+  if(curves[d])return curves[d];const R=rng(1000+d);const out=[];
+  for(let n=1;n<=32;n++){let ok=0;const N=60;for(let t=0;t<N;t++){const c=trial(d,n,R);let best=0;for(let i=1;i<n;i++)if(c[i]>c[best])best=i;if(best===0)ok++;}out.push(ok/N);}
+  return curves[d]=out;
+}
+// curves are filled in one width at a time after first paint, so the page never blocks
+function fillCurves(){const todo=[64,256,1024].find(d=>!curves[d]);if(todo===undefined)return;setTimeout(()=>{curveFor(todo);drawHRR();fillCurves();},40);}
+function drawHRR(){
+  $("#nOut").textContent=hrr.n;drawPhasor();
+  const c=trial(hrr.d,hrr.n,rng(hrr.seed*131+hrr.n*7+hrr.d));
+  const s=$("#hrrBars");clear(s);const L=40,T=14,B=30,W=400,H=200,pw=W-L-10,ph=H-T-B;
+  const y=v=>T+(1-(v+0.4)/1.4)*ph;
+  [-0.4,0,0.5,1].forEach(v=>{el("line",{x1:L,x2:W-10,y1:y(v),y2:y(v),stroke:v===0?"var(--ink-3)":"var(--rule)","stroke-width":0.8},s);el("text",{x:L-6,y:y(v)+4,"text-anchor":"end","font-size":10},s,v);});
+  const bw=pw/c.length;let best=0;c.forEach((v,i)=>{if(v>c[best])best=i;});
+  c.forEach((v,i)=>{const r=el("rect",{x:L+i*bw+1,width:Math.max(bw-2,1),y:Math.min(y(v),y(0)),height:Math.max(1,Math.abs(y(v)-y(0))),fill:i===0?"var(--accent)":"var(--ink-3)",opacity:i===0?1:0.55,rx:1},s);r.appendChild(el("title",{},null,(i===0?"correct filler":"filler "+(i+1))+": cosine "+v.toFixed(3)));});
+  el("text",{x:L,y:H-8,"font-size":10},s,best===0?"retrieved correctly · margin "+(c[0]-Math.max(-1,...c.slice(1))).toFixed(2):"wrong filler wins");
+  el("text",{x:W-10,y:H-8,"text-anchor":"end","font-size":10},s,"cosine to each stored filler");
+  // curves
+  const s2=$("#hrrCurve");clear(s2);const L2=40,T2=14,B2=30,pw2=W-L2-58,ph2=H-T2-B2;
+  const x2=n=>L2+(n-1)/31*pw2,y2=a=>T2+(1-a)*ph2;
+  [0,0.5,1].forEach(a=>{el("line",{x1:L2,x2:L2+pw2,y1:y2(a),y2:y2(a),stroke:"var(--rule)","stroke-width":0.8},s2);el("text",{x:L2-6,y:y2(a)+4,"text-anchor":"end","font-size":10},s2,Math.round(a*100)+"%");});
+  [1,8,16,24,32].forEach(n=>el("text",{x:x2(n),y:H-B2+14,"text-anchor":"middle","font-size":10},s2,n));
+  el("text",{x:L2+pw2/2,y:H-2,"text-anchor":"middle","font-size":10},s2,"pairs stored");
+  const cols={64:"var(--d2)",256:"var(--d3)",1024:"var(--d5)"};
+  if(!curves[hrr.d]){el("text",{x:L2+pw2/2,y:T2+ph2/2,"text-anchor":"middle","font-size":11},s2,"simulating retrieval accuracy…");return;}
+  [64,256,1024].filter(d=>curves[d]).forEach(d=>{const cv=curves[d];let p="";cv.forEach((a,i)=>p+=(i?"L":"M")+x2(i+1).toFixed(1)+" "+y2(a).toFixed(1));el("path",{d:p,fill:"none",stroke:cols[d],"stroke-width":d===hrr.d?2.6:1.4,opacity:d===hrr.d?1:0.7},s2);el("text",{x:L2+pw2+6,y:y2(cv[31])+4,"font-size":10,fill:cols[d]},s2,"d="+d);});
+  const cur=curves[hrr.d][hrr.n-1];el("circle",{cx:x2(hrr.n),cy:y2(cur),r:4.5,fill:"var(--accent)",stroke:"var(--card)","stroke-width":1.5},s2);
+}
+$("#nSlider").addEventListener("input",e=>{hrr.n=+e.target.value;drawHRR();});
+$("#dSel").addEventListener("change",e=>{hrr.d=+e.target.value;drawHRR();});
+$("#hrrRedraw").addEventListener("click",()=>{hrr.seed++;drawHRR();});
+
+/* ---------- Kripke ---------- */
+const kPresets=[["grounded chain","x = y ∧ 1 ; y = ¬ z ; z = 0"],["liar","x = ¬ x"],["liar pair","x = ¬ y ; y = x"],["truth-teller pair","x = ¬ y ; y = ¬ x"],["x = x ∧ ¬ x","x = x ∧ ¬ x"],["half grounded","x = y ∨ 1 ; y = ¬ x ; z = z"],["x = ¬ 0","x = ¬ 0"]];
+const kp=$("#kPresets");
+kPresets.forEach(([lab,src])=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=lab;b.title=src;b.addEventListener("click",()=>{$("#kInput").value=src;runK(src);});kp.appendChild(b);});
+const tvSpan=v=>"<span class=\"tv "+(v===null?"U\">⊥":v?"T\">1":"F\">0")+"</span>";
+function runK(src){
+  let eqs;
+  try{
+    const parts=src.split(";").map(s=>s.trim()).filter(Boolean);if(!parts.length)throw new Error("Type a system, for example x = ¬ y ; y = x.");
+    eqs=parts.map(p=>{const m=p.match(/^([a-z])\s*=\s*(.+)$/);if(!m)throw new Error("Write each equation as “x = formula”, separated by ;.");return[m[1],parseFormula(m[2],true)];});
+    const vars=eqs.map(e=>e[0]);if(new Set(vars).size!==vars.length)throw new Error("Each variable may be defined once.");
+    if(vars.length>4)throw new Error("Keep it to four variables or fewer.");
+    eqs.forEach(([v,f])=>atomsOf(f).forEach(a=>{if(!vars.includes(a))throw new Error("“"+a+"” is used but never defined.");}));
+  }catch(e){$("#kErr").textContent=e.message;return;}
+  $("#kErr").textContent="";
+  const vars=eqs.map(e=>e[0]);
+  let v=Object.fromEntries(vars.map(x=>[x,null]));const rows=[{...v}];
+  for(let t=0;t<=vars.length+1;t++){const nv={};eqs.forEach(([x,f])=>nv[x]=evalK(f,v));if(vars.every(x=>nv[x]===v[x]))break;v=nv;rows.push({...v});}
+  let h="<table><thead><tr><th class=\"m\">stage</th>"+vars.map(x=>"<th class=\"m\">"+x+"</th>").join("")+"</tr></thead><tbody>";
+  rows.forEach((r,i)=>{h+="<tr><td class=\"m\">"+i+"</td>"+vars.map(x=>"<td>"+tvSpan(r[x])+"</td>").join("")+"</tr>";});
+  $("#kStages").innerHTML=h+"</tbody></table>";
+  const fps=[];for(let m=0;m<(1<<vars.length);m++){const env={};vars.forEach((x,i)=>env[x]=!!((m>>i)&1));if(eqs.every(([x,f])=>evalB(f,env)===env[x]))fps.push(env);}
+  const grounded=vars.every(x=>v[x]!==null);const stages=rows.length-1;
+  const cls=grounded?"determined":fps.length===0?"paradoxical":fps.length===1?"unique_ungrounded":"underdetermined";
+  $("#kClass").textContent=cls;
+  const ung=vars.filter(x=>v[x]===null);
+  $("#kWhy").textContent=(grounded?"Every variable grounded":"Ungrounded: "+ung.join(", "))+" · least fixed point after "+stages+" stage"+(stages===1?"":"s")+" (min_steps = "+stages+").";
+  $("#kFps").innerHTML="classical solutions: "+fps.length+(fps.length?"<br>"+fps.map(e=>"{ "+vars.map(x=>x+" = "+(e[x]?1:0)).join(", ")+" }").join("<br>"):"");
+  // synchronous classical update from all-0, for contrast
+  let st=Object.fromEntries(vars.map(x=>[x,false]));const seen=new Map();const key=s=>vars.map(x=>s[x]?1:0).join("");let i=0;const traj=[];
+  while(!seen.has(key(st))){seen.set(key(st),i++);traj.push(st);const ns={};eqs.forEach(([x,f])=>ns[x]=evalB(f,st));st=ns;}
+  traj.push(st);latData={vars,rows,fps,traj};latView.render();
+  const cyc=i-seen.get(key(st));
+  $("#kSync").textContent="Old framing, for contrast: synchronous classical update from all-0 "+(cyc===1?"settles on a fixed point.":"enters a cycle of period "+cyc+".")+(cyc>1&&fps.length>0?" It cycles even though solutions exist, so oscillation measures the update rule.":"");
+}
+$("#kInput").addEventListener("input",e=>runK(e.target.value));
+
+/* ---------- gate chart (values from docs/results/tier0-gate.md) ---------- */
+(function(){
+  const rows=[["evaluate",-0.04,0.01,1],["evaluate_pos",-0.02,0.00,1],["entail",-0.09,0.00,1],["entail_pos",-0.10,0.01,1],["chain",-0.03,0.03,1],["chain_contra_m",0.00,0.02,1],["chain_flip",-0.05,0.00,1],["compose",-0.03,0.02,1],["fixedpoint",-0.23,0.05,0],["bind",-0.11,0.00,0]];
+  const s=$("#gateSvg");const L=130,R=20,T=34,rowH=27,W=760;const lo=-0.25,hi=0.2;const pw=W-L-R;
+  const x=g=>L+(g-lo)/(hi-lo)*pw;const H=T+rows.length*rowH+30;
+  el("rect",{x:x(0.10),y:T-8,width:x(hi)-x(0.10),height:rows.length*rowH+8,fill:"var(--warn-bg)"},s);
+  el("rect",{x:x(lo),y:T-8,width:x(-0.10)-x(lo),height:rows.length*rowH+8,fill:"var(--warn-bg)",opacity:0.45},s);
+  el("text",{x:x(0.10)+6,y:T-14,"font-size":10,fill:"var(--false)"},s,"FAIL · g > 0.10");
+  el("text",{x:x(lo)+4,y:T-14,"font-size":10,fill:"var(--false)"},s,"binary FAIL (inverted) · g < −0.10");
+  [-0.2,-0.1,0,0.1,0.2].forEach(g=>{el("line",{x1:x(g),x2:x(g),y1:T-8,y2:T+rows.length*rowH,stroke:g===0?"var(--ink-3)":"var(--rule)","stroke-width":g===0?1:0.8},s);el("text",{x:x(g),y:T+rows.length*rowH+16,"text-anchor":"middle","font-size":10},s,(g>0?"+":"")+g.toFixed(2));});
+  el("text",{x:L+pw/2,y:H-2,"text-anchor":"middle","font-size":11},s,"normalised gain g of the best shortcut baseline");
+  rows.forEach(([n,a,b,bin],i)=>{const yy=T+i*rowH+rowH/2-4;el("text",{x:L-10,y:yy+4,"text-anchor":"end","font-size":11,fill:"var(--ink)"},s,n);
+    const c=bin?"var(--accent)":"var(--ink-3)";el("line",{x1:x(a),x2:x(b),y1:yy,y2:yy,stroke:c,"stroke-width":6,"stroke-linecap":"round"},s);
+    el("circle",{cx:x(a),cy:yy,r:4,fill:c},s);el("circle",{cx:x(b),cy:yy,r:4,fill:c},s).appendChild(el("title",{},null,n+": g from "+a.toFixed(2)+" to "+b.toFixed(2)));});
+})();
+
+/* ---------- 3D view helper: drag or arrow keys to turn; painter's order by depth ---------- */
+const RM=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function view3d(svg,o){
+  const v={yaw:o.yaw,pitch:o.pitch,W:o.w,H:o.h,s:o.scale,dist:o.dist||7};
+  v.P=p=>{const cy=Math.cos(v.yaw),sy=Math.sin(v.yaw),cp=Math.cos(v.pitch),sp=Math.sin(v.pitch);
+    const x1=p[0]*cy+p[2]*sy,z1=-p[0]*sy+p[2]*cy,y2=p[1]*cp-z1*sp,z2=p[1]*sp+z1*cp,f=v.dist/(v.dist-z2);
+    return[v.W/2+x1*v.s*f,v.H/2-y2*v.s*f,z2];};
+  v.render=()=>{clear(svg);o.draw(v,svg);};
+  let drag=null;const clampP=x=>Math.max(-1.45,Math.min(1.45,x));
+  svg.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];try{svg.setPointerCapture(e.pointerId);}catch(_){}});
+  svg.addEventListener("pointermove",e=>{if(!drag)return;v.yaw+=(e.clientX-drag[0])*0.011;v.pitch=clampP(v.pitch+(e.clientY-drag[1])*0.011);drag=[e.clientX,e.clientY];v.render();});
+  const end=()=>{drag=null;};svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);
+  svg.addEventListener("keydown",e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!k)return;e.preventDefault();v.yaw+=k[0];v.pitch=clampP(v.pitch+k[1]);v.render();});
+  return v;
+}
+const paint=items=>items.sort((a,b)=>a.z-b.z).forEach(it=>it.d());
+function arrowDef(s,id,color){const defs=el("defs",{},s);const mk=el("marker",{id,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:6,markerHeight:6,orient:"auto-start-reverse"},defs);el("path",{d:"M0 0L10 5L0 10z",fill:color},mk);}
+const lbl=x=>x===null?"⊥":x?"1":"0";
+
+/* ---------- Basis: Karnaugh maps and the 5-cube ---------- */
+const GRAY2=[0,1,3,2],GRAY3=[0,1,3,2,6,7,5,4];
+let chiS=null,kmS=1;
+const sName=S=>S===0?"∅":ATOMS.filter((a,i)=>(S>>i)&1).join("");
+const chiSel=$("#chiSel");
+SUBSETS.forEach(S=>{const o=document.createElement("option");o.value=S;o.textContent="χ_"+sName(S)+"  (degree "+pop(S)+")";chiSel.appendChild(o);});
+chiSel.addEventListener("change",e=>{chiS=+e.target.value;drawWalsh();});
+function fVec(){const F=[];for(let x=0;x<32;x++){const env={};ATOMS.forEach((a,i)=>env[a]=!!((x>>i)&1));F.push(evalB(state.f,env)?1:-1);}return F;}
+function drawKmap(){
+  if(!state.f)return;const F=fVec();
+  const coef=S=>{let s=0;for(let x=0;x<32;x++)s+=F[x]*(pop(S&x)%2?-1:1);return s/32;};
+  let S=chiS;
+  if(S===null){let best=-1;S=1;for(let T=1;T<32;T++){const c=Math.abs(coef(T));if(c>best+1e-9){best=c;S=T;}}}
+  kmS=S;chiSel.value=S;
+  const chi=x=>pop(S&x)%2?-1:1;
+  const draw=(svg,val,fade)=>{clear(svg);const L=44,T=40,c=32;
+    el("text",{x:4,y:13,"font-size":10},svg,"rows p q · columns r s t");
+    GRAY3.forEach((g,j)=>el("text",{x:L+j*c+c/2,y:T-6,"text-anchor":"middle","font-size":9},svg,[0,1,2].map(i=>(g>>i)&1).join("")));
+    GRAY2.forEach((g,i)=>{el("text",{x:L-6,y:T+i*c+c/2+4,"text-anchor":"end","font-size":9},svg,[0,1].map(b=>(g>>b)&1).join(""));
+      GRAY3.forEach((h,j)=>{const x=g|(h<<2),v=val(x);const r=el("rect",{x:L+j*c+1,y:T+i*c+1,width:c-2,height:c-2,rx:2,fill:v>0?"var(--true)":"var(--false)",opacity:fade&&fade(x)?0.25:1},svg);r.appendChild(el("title",{},null,ATOMS.map((a,k)=>a+"="+((x>>k)&1)).join(" ")+" → "+(v>0?"+1":"−1")));});});
+  };
+  draw($("#kmapF"),x=>F[x]);
+  draw($("#kmapChi"),chi,x=>chi(x)!==F[x]);
+  let agree=0;for(let x=0;x<32;x++)if(chi(x)===F[x])agree++;
+  const cs=(2*agree-32)/32;
+  $("#chiLab").textContent="χ_"+sName(S)+" · faded where it disagrees with f";
+  $("#kAgree").textContent=agree+" / 32";$("#kCos").textContent=(cs>=0?"+":"")+cs.toFixed(3);
+  $("#kAngle").textContent=(Math.acos(Math.max(-1,Math.min(1,cs)))*180/Math.PI).toFixed(1)+"°";
+}
+
+/* ---------- Basis: the 3-cube and its separating plane ---------- */
+const cubeFns=[["slice of your formula",null],["p ∧ q ∧ r",(p,q,r)=>p&&q&&r],["majority",(p,q,r)=>p+q+r>=2],["p ∨ q",(p,q,r)=>p||q],["p ↔ q",(p,q,r)=>p===q],["parity p ⊕ q ⊕ r",(p,q,r)=>(p+q+r)%2===1]];
+let cubeIdx=0,cubeData=null;
+cubeFns.forEach(([lab],i)=>{const b=document.createElement("button");b.type="button";b.textContent=lab;b.dataset.i=i;b.addEventListener("click",()=>{cubeIdx=i;drawCube();});$("#cubePresets").appendChild(b);});
+const C3=x=>[(x&1)?1:-1,(x&4)?1:-1,(x&2)?1:-1]; // p → right, r → up, q → depth
+const cubeView=view3d($("#cubeSvg"),{w:340,h:300,scale:76,yaw:-0.55,pitch:0.38,draw:(v,s)=>{
+  if(!cubeData)return;const{f,best}=cubeData;const items=[];
+  for(let x=0;x<8;x++)for(let i=0;i<3;i++){if((x>>i)&1)continue;const y=x|(1<<i),a=v.P(C3(x)),b=v.P(C3(y)),cut=f[x]!==f[y];
+    items.push({z:(a[2]+b[2])/2-0.01,d:()=>el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:cut?"var(--accent)":"var(--rule)","stroke-width":cut?3:1.6,"stroke-linecap":"round"},s)});}
+  if(best){const pts=[];const val=m=>best.w[0]*(m&1)+best.w[1]*((m>>1)&1)+best.w[2]*((m>>2)&1)-best.t;
+    for(let x=0;x<8;x++)for(let i=0;i<3;i++){if((x>>i)&1)continue;const y=x|(1<<i),s0=val(x),s1=val(y);if(s0*s1<0){const l=s0/(s0-s1),A=C3(x),B=C3(y);pts.push(A.map((c,k)=>c+l*(B[k]-c)));}}
+    if(pts.length>=3){const pr=pts.map(v.P);const mx=pr.reduce((t,p)=>t+p[0],0)/pr.length,my=pr.reduce((t,p)=>t+p[1],0)/pr.length;pr.sort((a,b)=>Math.atan2(a[1]-my,a[0]-mx)-Math.atan2(b[1]-my,b[0]-mx));
+      items.push({z:pr.reduce((t,p)=>t+p[2],0)/pr.length,d:()=>el("polygon",{points:pr.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" "),fill:"var(--accent)","fill-opacity":0.16,stroke:"var(--accent)","stroke-width":1.2},s)});}}
+  for(let x=0;x<8;x++){const a=v.P(C3(x));items.push({z:a[2]+0.02,d:()=>{el("circle",{cx:a[0],cy:a[1],r:11,fill:f[x]?"var(--true)":"var(--false)",stroke:"var(--card)","stroke-width":2},s);el("text",{x:a[0]+13,y:a[1]-9,"font-size":10},s,[x&1,(x>>1)&1,(x>>2)&1].join(""));}});}
+  paint(items);
+  [["p",[1.55,-1,-1]],["q",[-1,-1,1.55]],["r",[-1,1.55,-1]]].forEach(([n,p])=>{const a=v.P(p);el("text",{x:a[0],y:a[1]+4,"text-anchor":"middle","font-size":13,"font-weight":600,fill:"var(--ink)"},s,n);});
+  el("text",{x:8,y:292,"font-size":10},s,"corner label = p q r · drag to turn");
+}});
+const linStr=(w,names)=>w.map((c,i)=>c?((c<0?" − ":" + ")+(Math.abs(c)===1?"":Math.abs(c))+names[i]):"").join("").replace(/^ \+ /,"").replace(/^ − /,"−");
+function drawCube(){
+  if(!state.f)return;
+  document.querySelectorAll("#cubePresets button").forEach(b=>{b.classList.toggle("on",+b.dataset.i===cubeIdx);b.setAttribute("aria-pressed",+b.dataset.i===cubeIdx?"true":"false");});
+  const fn=cubeFns[cubeIdx][1];
+  const f=[...Array(8).keys()].map(x=>{const p=!!(x&1),q=!!(x&2),r=!!(x&4);return fn?!!fn(p,q,r):evalB(state.f,{p,q,r,s:state.env.s,t:state.env.t});});
+  let best=null;
+  for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++)for(let c=-3;c<=3;c++){if(!a&&!b&&!c)continue;const nrm=Math.hypot(a,b,c);
+    for(let t=-5.5;t<=5.5;t+=1){let ok=true,m=1e9;for(let x=0;x<8;x++){const sv=a*(x&1)+b*((x>>1)&1)+c*((x>>2)&1)-t;if((sv>0)!==f[x]){ok=false;break;}m=Math.min(m,Math.abs(sv)/nrm);}if(ok&&(!best||m>best.m+1e-9))best={w:[a,b,c],t,m};}}
+  const constant=f.every(b=>b===f[0]);
+  cubeData={f,best:constant?null:best};cubeView.render();
+  let cut=0;for(let x=0;x<8;x++)for(let i=0;i<3;i++)if(!((x>>i)&1)&&f[x]!==f[x|(1<<i)])cut++;
+  const F=f.map(b=>b?1:-1);let w1=0;for(let S=0;S<8;S++){if(pop(S)>1)continue;let c=0;for(let x=0;x<8;x++)c+=F[x]*(pop(S&x)%2?-1:1);c/=8;w1+=c*c;}
+  const gcd=(a,b)=>b?gcd(b,a%b):a;const g=best?best.w.reduce((a,c)=>gcd(a,Math.abs(c)),0)||1:1;
+  const thr=best?best.t/g:0;
+  $("#cSep").textContent=constant?"yes (constant)":best?"yes: "+linStr(best.w.map(c=>c/g),["p","q","r"])+" > "+(thr<0?"−"+(-thr):thr):"no plane works";
+  $("#cCut").textContent=cut;$("#cInf").textContent=(cut/4).toFixed(2);$("#cW1").textContent=Math.round(w1*100)+"%";
+}
+
+/* ---------- Depth ladder: pentagon path, commuting share, order test ---------- */
+let pentData=null;
+const pentView=view3d($("#pentSvg"),{w:320,h:300,scale:96,yaw:0.4,pitch:0.25,dist:7,draw:(v,s)=>{
+  if(!pentData)return;const{els,r}=pentData;arrowDef(s,"ah2","var(--accent)");
+  const names=r==="Z2"?["x","¬x"]:LET,start=r==="Z2"?0:2;let pos;
+  if(r==="Z2"){pos=[[80,140],[240,140]];el("line",{x1:80,y1:140,x2:240,y2:140,stroke:"var(--rule)","stroke-width":2},s);}
+  else{pos=LET.map((_,i)=>{const a=(-90+72*i)*Math.PI/180;return[160+108*Math.cos(a),148+108*Math.sin(a)];});
+    el("polygon",{points:pos.map(p=>p.join(",")).join(" "),fill:"none",stroke:"var(--rule)","stroke-width":1.5},s);
+    if(r==="F20")el("polygon",{points:[0,2,4,1,3].map(i=>pos[i].join(",")).join(" "),fill:"none",stroke:"var(--rule)","stroke-dasharray":"3 4"},s);}
+  let cur=start;
+  els.forEach((p,i)=>{const nx=p[cur],a=pos[cur],b=pos[nx];
+    if(nx===cur){el("circle",{cx:a[0],cy:a[1]-25,r:8,fill:"none",stroke:"var(--accent)","stroke-width":1.4},s);el("text",{x:a[0]+12,y:a[1]-31,"font-size":10,"font-weight":600,fill:"var(--accent)"},s,String(i+1));}
+    else{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,off=(i%2?1:-1)*(12+5*i);const qx=(a[0]+b[0])/2-dy/L*off,qy=(a[1]+b[1])/2+dx/L*off;
+      const sh=(P0,d)=>{const ux=qx-P0[0],uy=qy-P0[1],l=Math.hypot(ux,uy)||1;return[P0[0]+ux/l*d,P0[1]+uy/l*d];};const A=sh(a,17),B=sh(b,19);
+      el("path",{d:"M"+A[0].toFixed(1)+" "+A[1].toFixed(1)+" Q"+qx.toFixed(1)+" "+qy.toFixed(1)+" "+B[0].toFixed(1)+" "+B[1].toFixed(1),fill:"none",stroke:"var(--accent)","stroke-width":1.6,opacity:(0.35+0.65*(i+1)/els.length).toFixed(2),"marker-end":"url(#ah2)"},s);
+      el("text",{x:0.25*a[0]+0.5*qx+0.25*b[0],y:0.25*a[1]+0.5*qy+0.25*b[1]+4,"text-anchor":"middle","font-size":10,"font-weight":600,fill:"var(--accent)"},s,String(i+1));}
+    cur=nx;});
+  pos.forEach((p,i)=>{const end=i===cur;el("circle",{cx:p[0],cy:p[1],r:15,fill:end?"var(--accent)":"var(--card)",stroke:i===start?"var(--ink)":"var(--rule)","stroke-width":i===start?2:1.2},s);el("text",{x:p[0],y:p[1]+4,"text-anchor":"middle","font-size":12,"font-weight":600,fill:end?"var(--on-accent)":"var(--ink)"},s,names[i]);});
+  el("text",{x:6,y:292,"font-size":10},s,r==="S5"?"S5 allows any permutation; most are not symmetries of this pentagon":r==="F20"?"dashed: the pentagram that x ↦ 2x maps the pentagon onto":"ring = start, filled = after all "+els.length+" links");
+}});
+const COMM={};
+function commShare(r){if(COMM[r]!==undefined)return COMM[r];let G=[];
+  if(r==="Z2")G=[[0,1],[1,0]];else if(r==="Z5")for(let b=0;b<5;b++)G.push([0,1,2,3,4].map(i=>(i+b)%5));
+  else if(r==="F20")for(let a=1;a<5;a++)for(let b=0;b<5;b++)G.push([0,1,2,3,4].map(i=>(a*i+b)%5));
+  else{const perm=(arr,l)=>{if(!arr.length){G.push(l);return;}arr.forEach((x,i)=>perm(arr.filter((_,j)=>j!==i),l.concat([x])));};perm([0,1,2,3,4],[]);}
+  let c=0;G.forEach(g=>G.forEach(h=>{if(permCompose(g,h).join()===permCompose(h,g).join())c++;}));return COMM[r]=c/(G.length*G.length);}
+const ORD_WHY={
+  Z2:"A flip reflects the line x ↔ ¬x. Reflections of one line commute, so only the number of flips matters: the answer is a parity, one sum.",
+  Z5:"Each link turns the pentagon by a multiple of 72°. Turns about one centre commute, so the product is the total angle, Σb × 72°: one sum.",
+  F20:"F20 adds maps such as x ↦ 2x, which carry the pentagon onto the pentagram. These do not commute, but their multipliers do, so the product is a product of the a's followed by a weighted sum of the b's: two rounds of counting, because F20 is solvable.",
+  S5:"S5 moves the five corners of the 4-simplex in every possible way. Its motions rarely commute and there is no commuting layer to count in, so the links have to be followed in order (NC¹-complete)."};
+function orderShare(els,r){
+  const prod=list=>{let a=r==="Z2"?[0,1]:[0,1,2,3,4];list.forEach(p=>{a=permCompose(p,a);});return a.join("");};
+  const base=prod(els),R=rng(comp.seed*13+els.length*7+RUNGS.indexOf(r));let changed=0;const N=300;
+  for(let t=0;t<N;t++){const sh=els.slice();for(let i=sh.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[sh[i],sh[j]]=[sh[j],sh[i]];}if(prod(sh)!==base)changed++;}
+  return changed/N;
+}
+
+/* ---------- SAFER: hull geometry ---------- */
+const VALS=[[1.7,0.5],[1.0,1.6],[-0.2,1.3],[0.4,0.25],[1.35,-0.55]];
+function convexHull(pts){const p=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+  p.forEach(q=>{while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q);});
+  for(let i=p.length-1;i>=0;i--){const q=p[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q);}
+  up.pop();lo.pop();return lo.concat(up);}
+const hs={phi:40,sharp:3,theta:0};
+function drawHull(){
+  const s=$("#hullSvg");clear(s);arrowDef(s,"ahH","var(--ink-2)");const u=40,cx=210,cy=170,X=p=>cx+p[0]*u,Y=p=>cy-p[1]*u;
+  const pts=a=>a.map(p=>X(p).toFixed(1)+","+Y(p).toFixed(1)).join(" ");
+  const rot=(p,t)=>[p[0]*Math.cos(t)-p[1]*Math.sin(t),p[0]*Math.sin(t)+p[1]*Math.cos(t)];
+  const negS=VALS.map(p=>{const r=rot(p,hs.theta*Math.PI/180);return[-r[0],-r[1]];});
+  const nz=p=>{const l=Math.hypot(p[0],p[1]);return[p[0]/l,p[1]/l];};const kp=VALS.map(nz),km=VALS.map(p=>nz(rot(p,2*Math.PI/3)));
+  const ph=hs.phi*Math.PI/180,q=[Math.cos(ph)*hs.sharp,Math.sin(ph)*hs.sharp];
+  const sm=xs=>{const m=Math.max(...xs),e=xs.map(x=>Math.exp(x-m)),z=e.reduce((a,b)=>a+b,0);return e.map(x=>x/z);};
+  const al=sm(kp.map(k=>q[0]*k[0]+q[1]*k[1])),be=sm(km.map(k=>q[0]*k[0]+q[1]*k[1]));
+  const op=[0,0],om=[0,0];VALS.forEach((p,i)=>{op[0]+=al[i]*p[0];op[1]+=al[i]*p[1];});negS.forEach((p,i)=>{om[0]+=be[i]*p[0];om[1]+=be[i]*p[1];});
+  const res=[op[0]+om[0],op[1]+om[1]];const mink=[];VALS.forEach(a=>negS.forEach(b=>mink.push([a[0]+b[0],a[1]+b[1]])));
+  el("line",{x1:10,x2:410,y1:cy,y2:cy,stroke:"var(--rule)"},s);el("line",{x1:cx,x2:cx,y1:8,y2:332,stroke:"var(--rule)"},s);
+  const MH=convexHull(mink),H1=convexHull(VALS),H2=convexHull(negS);
+  el("polygon",{points:pts(MH),fill:"var(--sunk)","fill-opacity":0.55,stroke:"var(--ink-3)","stroke-dasharray":"5 4"},s);
+  el("polygon",{points:pts(H1),fill:"var(--true)","fill-opacity":0.18,stroke:"var(--true)"},s);
+  el("polygon",{points:pts(H2),fill:"var(--false)","fill-opacity":0.18,stroke:"var(--false)"},s);
+  VALS.forEach((p,i)=>el("circle",{cx:X(p),cy:Y(p),r:2.5+al[i]*6,fill:"var(--true)"},s));
+  negS.forEach((p,i)=>el("circle",{cx:X(p),cy:Y(p),r:2.5+be[i]*6,fill:"var(--false)"},s));
+  el("line",{x1:X([0,0]),y1:Y([0,0]),x2:X(op),y2:Y(op),stroke:"var(--true)","stroke-width":2,"marker-end":"url(#ahH)"},s);
+  el("line",{x1:X(op),y1:Y(op),x2:X(res),y2:Y(res),stroke:"var(--false)","stroke-width":2,"stroke-dasharray":"5 3","marker-end":"url(#ahH)"},s);
+  el("circle",{cx:X(res),cy:Y(res),r:5.5,fill:"var(--ink)"},s);
+  const qd=nz(q[0]||q[1]?q:[1,0]);el("line",{x1:X([0,0]),y1:Y([0,0]),x2:X([qd[0]*0.9,qd[1]*0.9]),y2:Y([qd[0]*0.9,qd[1]*0.9]),stroke:"var(--accent)","stroke-width":2.5,"marker-end":"url(#ahH)"},s);
+  const cen=a=>[a.reduce((t,p)=>t+p[0],0)/a.length,a.reduce((t,p)=>t+p[1],0)/a.length];
+  [[H1,"H","var(--true)"],[H2,"−S·H","var(--false)"]].forEach(([h,t,c])=>{const m=cen(h);el("text",{x:X(m),y:Y(m)+4,"text-anchor":"middle","font-size":12,"font-weight":600,fill:c},s,t);});
+  el("text",{x:12,y:22,"font-size":10},s,"dot size = attention weight · accent arrow = query");
+  el("text",{x:12,y:332,"font-size":10},s,"dashed outline: every output the pair can reach");
+}
+[["hPhi","phi","°"],["hSharp","sharp",""],["hTheta","theta","°"]].forEach(([id,k,u])=>$("#"+id).addEventListener("input",e=>{hs[k]=+e.target.value;$("#"+id+"O").textContent=e.target.value+u;drawHull();}));
+
+/* ---------- Binding: tip-to-tail sums ---------- */
+const EMB={"p":[1.0,0.25],"q":[0.2,1.0],"→":[0.65,-0.45],",":[-0.45,0.3],"⊢":[0.55,0.55]};
+const MPT=["p","→","q",",","p","⊢","q"],ACT=["p","→","q",",","q","⊢","p"];
+let sumTh=0;
+const sumPath=(toks,deg)=>{const t=deg*Math.PI/180,pts=[[0,0]];toks.forEach((k,i)=>{const v=EMB[k],a=t*i,l=pts[pts.length-1];pts.push([l[0]+v[0]*Math.cos(a)-v[1]*Math.sin(a),l[1]+v[0]*Math.sin(a)+v[1]*Math.cos(a)]);});return pts;};
+const SUMB=(()=>{let b=[0,0,0,0];for(let d=0;d<=60;d+=2)[MPT,ACT].forEach(T=>sumPath(T,d).forEach(p=>{b=[Math.min(b[0],p[0]),Math.max(b[1],p[0]),Math.min(b[2],p[1]),Math.max(b[3],p[1])];}));return b;})();
+function drawSums(){
+  const s=$("#sumSvg");clear(s);const W=520,H=300,pad=26;const sc=Math.min((W-2*pad)/(SUMB[1]-SUMB[0]),(H-2*pad)/(SUMB[3]-SUMB[2]));
+  const ox=(W-(SUMB[1]-SUMB[0])*sc)/2,oy=(H-(SUMB[3]-SUMB[2])*sc)/2;const X=p=>ox+(p[0]-SUMB[0])*sc,Y=p=>H-oy-(p[1]-SUMB[2])*sc;
+  const A=sumPath(MPT,sumTh),B=sumPath(ACT,sumTh);
+  [[A,MPT,"var(--true)",null,1],[B,ACT,"var(--false)","6 4",-1]].forEach(([P,T,c,dash,side])=>{
+    for(let i=0;i<T.length;i++){const a=P[i],b=P[i+1];el("line",{x1:X(a),y1:Y(a),x2:X(b),y2:Y(b),stroke:c,"stroke-width":2.4,"stroke-dasharray":dash||"none","stroke-linecap":"round"},s);
+      const dx=X(b)-X(a),dy=Y(b)-Y(a),L=Math.hypot(dx,dy)||1;el("text",{x:(X(a)+X(b))/2-dy/L*12*side,y:(Y(a)+Y(b))/2+dx/L*12*side+4,"text-anchor":"middle","font-size":12,"font-weight":600,fill:c},s,T[i]);}
+    const e=P[P.length-1];el("circle",{cx:X(e),cy:Y(e),r:6,fill:c},s);});
+  el("circle",{cx:X([0,0]),cy:Y([0,0]),r:4,fill:"var(--ink)"},s);el("text",{x:X([0,0])+8,y:Y([0,0])+14,"font-size":10},s,"start");
+  const ea=A[A.length-1],eb=B[B.length-1],gap=Math.hypot(ea[0]-eb[0],ea[1]-eb[1]);
+  if(gap<1e-9)el("text",{x:X(ea)+10,y:Y(ea)-10,"font-size":11,fill:"var(--ink)"},s,"same endpoint");
+  $("#sumGap").textContent=gap.toFixed(3);
+}
+$("#sumTh").addEventListener("input",e=>{sumTh=+e.target.value;$("#sumThO").textContent=sumTh+"°";drawSums();});
+
+/* ---------- HRR: phasors at three frequencies ---------- */
+function drawPhasor(){
+  const d=hrr.d,n=hrr.n,R=rng(hrr.seed*7919+n*31+d);const roles=[],fills=[];for(let i=0;i<n;i++){roles.push(randSpec(d,R));fills.push(randSpec(d,R));}
+  const mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],conj=a=>[a[0],-a[1]],at=(z,k)=>[z[0][k],z[1][k]];
+  const dials=[1,2,3].map(k=>{const r0=at(roles[0],k),f0=at(fills[0],k),m=Math.hypot(...f0)||1,turn=[f0[0]/m,-f0[1]/m];
+    return roles.map((ri,i)=>mul(mul(mul(conj(r0),at(ri,k)),at(fills[i],k)),turn));});
+  let ext=0.5;dials.forEach(t=>{let p=[0,0];t.forEach(z=>{p=[p[0]+z[0],p[1]+z[1]];ext=Math.max(ext,Math.hypot(...p),Math.hypot(...z));});});
+  const s=$("#phasorSvg");clear(s);arrowDef(s,"ahP","var(--ink-3)");arrowDef(s,"ahT","var(--true)");
+  dials.forEach((t,j)=>{const cx=110+210*j,cy=110,Rr=88,u=Rr/ext;const X=p=>cx+p[0]*u,Y=p=>cy-p[1]*u;
+    el("circle",{cx,cy,r:Rr,fill:"none",stroke:"var(--rule)"},s);el("line",{x1:cx-Rr,x2:cx+Rr,y1:cy,y2:cy,stroke:"var(--rule)"},s);el("line",{x1:cx,x2:cx,y1:cy-Rr,y2:cy+Rr,stroke:"var(--rule)"},s);
+    let p=[0,0];t.forEach((z,i)=>{const q=[p[0]+z[0],p[1]+z[1]];el("line",{x1:X(p),y1:Y(p),x2:X(q),y2:Y(q),stroke:i===0?"var(--true)":"var(--ink-3)","stroke-width":i===0?3:1.3,"marker-end":i===0?"url(#ahT)":"url(#ahP)"},s);p=q;});
+    el("line",{x1:X([0,0]),y1:Y([0,0]),x2:X(p),y2:Y(p),stroke:"var(--ink)","stroke-dasharray":"3 3"},s);el("circle",{cx:X(p),cy:Y(p),r:4,fill:"var(--ink)"},s);
+    el("text",{x:cx,y:cy+Rr+18,"text-anchor":"middle","font-size":11},s,"frequency "+(j+1)+(n>1?" · "+(n-1)+" other pair"+(n>2?"s":""):""));});
+}
+
+/* ---------- Paradox: valuations as a grid in {0, ⊥, 1}ⁿ ---------- */
+let latData=null;
+const latView=view3d($("#latSvg"),{w:520,h:380,scale:108,yaw:-0.6,pitch:0.42,dist:7,draw:(v,s)=>{
+  if(!latData)return;const{vars,rows,fps,traj}=latData,n=vars.length;
+  if(n>3){el("text",{x:260,y:190,"text-anchor":"middle","font-size":12},s,"the grid is drawn for up to three variables");return;}
+  arrowDef(s,"ahF","var(--false)");
+  const tup=o=>vars.map(x=>o[x]),key=t=>t.map(lbl).join(""),co=t=>{const c=[0,0,0];t.forEach((x,i)=>c[i]=x===null?0:x?1:-1);return c;};
+  const all=[];(function gen(pre){if(pre.length===n){all.push(pre);return;}[null,false,true].forEach(x=>gen(pre.concat([x])));})([]);
+  const items=[];
+  all.forEach(t=>t.forEach((x,i)=>{if(x!==null)return;[false,true].forEach(b=>{const u=t.slice();u[i]=b;const a=v.P(co(t)),c=v.P(co(u));items.push({z:(a[2]+c[2])/2-0.02,d:()=>el("line",{x1:a[0],y1:a[1],x2:c[0],y2:c[1],stroke:"var(--rule)","stroke-width":1.3},s)});});}));
+  for(let i=1;i<rows.length;i++){const a=v.P(co(tup(rows[i-1]))),c=v.P(co(tup(rows[i])));items.push({z:Math.max(a[2],c[2])+0.05,d:()=>el("line",{x1:a[0],y1:a[1],x2:c[0],y2:c[1],stroke:"var(--accent)","stroke-width":4,"stroke-linecap":"round",opacity:0.85},s)});}
+  for(let i=0;i+1<traj.length;i++){const A=co(tup(traj[i])),B=co(tup(traj[i+1]));
+    if(key(tup(traj[i]))===key(tup(traj[i+1]))){const a=v.P(A.map(c=>c*1.3));items.push({z:a[2]+0.1,d:()=>el("circle",{cx:a[0],cy:a[1],r:9,fill:"none",stroke:"var(--false)","stroke-width":1.6,"stroke-dasharray":"4 3"},s)});continue;}
+    const M=A.map((c,k)=>(c+B[k])/2),ml=Math.hypot(...M);let C;
+    if(ml>0.3)C=M.map(c=>c*1.75);else{const D=B.map((c,k)=>c-A[k]),w=[D[1]*0.2-D[2]*1,D[2]*0.3-D[0]*0.2,D[0]*1-D[1]*0.3],wl=Math.hypot(...w)||1;C=M.map((c,k)=>c+1.1*w[k]/wl);}
+    const pts=[];for(let j=0;j<=12;j++){const t=j/12*0.9,q=A.map((a,k)=>(1-t)*(1-t)*a+2*(1-t)*t*C[k]+t*t*B[k]);pts.push(v.P(q));}
+    items.push({z:Math.max(...pts.map(p=>p[2]))+0.08,d:()=>el("polyline",{points:pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" "),fill:"none",stroke:"var(--false)","stroke-width":1.7,"stroke-dasharray":"5 3","marker-end":"url(#ahF)"},s)});}
+  const stageK=new Set(rows.map(r=>key(tup(r)))),lfpK=key(tup(rows[rows.length-1])),fpK=new Set(fps.map(e=>key(tup(e)))),trajK=new Set(traj.map(e=>key(tup(e))));
+  all.forEach(t=>{const k=key(t),a=v.P(co(t)),corner=t.every(x=>x!==null),st=stageK.has(k),show=st||fpK.has(k)||trajK.has(k)||t.every(x=>x===null);
+    items.push({z:a[2]+0.03,d:()=>{
+      if(fpK.has(k))el("circle",{cx:a[0],cy:a[1],r:13,fill:"none",stroke:"var(--ok)","stroke-width":3},s);
+      if(k===lfpK)el("circle",{cx:a[0],cy:a[1],r:17,fill:"none",stroke:"var(--accent)","stroke-width":2},s);
+      const c=el("circle",{cx:a[0],cy:a[1],r:st?8:corner?6:4.5,fill:st?"var(--accent)":corner?"var(--card)":"var(--ink-3)",stroke:corner&&!st?"var(--ink-3)":"none","stroke-width":1.2},s);c.appendChild(el("title",{},null,vars.map((x,i)=>x+" = "+lbl(t[i])).join(", ")));
+      if(show)el("text",{x:a[0]+10,y:a[1]-10,"font-size":11,"font-weight":600,fill:"var(--ink)"},s,k);}});});
+  paint(items);
+  vars.forEach((x,i)=>{[[1,x+"=1"],[-1,x+"=0"]].forEach(([sg,t])=>{const c=[0,0,0];c[i]=sg*1.45;const a=v.P(c);el("text",{x:a[0],y:a[1]+4,"text-anchor":"middle","font-size":11,fill:"var(--ink-3)"},s,t);});});
+  el("text",{x:8,y:18,"font-size":10},s,"labels list "+vars.join(" ")+" · centre = all ⊥ · corners = classical valuations");
+}});
+
+/* ---------- Rotations: clocks and helix ---------- */
+const clk={a:23,b:45},hx={T:10};
+function drawClock(){
+  const s=$("#clockSvg");clear(s);arrowDef(s,"ahC","var(--accent)");
+  const SUF={2:" · parity",5:" · the Z5 rung",10:" · last digit",100:" · last two digits"};
+  [2,5,10,100].forEach((T,j)=>{const cx=95+190*j,cy=86,R=62,ang=n=>2*Math.PI*(n%T)/T,pt=(n,r)=>[cx+r*Math.sin(ang(n)),cy-r*Math.cos(ang(n))];
+    el("circle",{cx,cy,r:R,fill:"none",stroke:"var(--rule)","stroke-width":1.5},s);
+    if(T<=10)for(let m=0;m<T;m++){const p=pt(m,R);el("circle",{cx:p[0],cy:p[1],r:2.4,fill:"var(--ink-3)"},s);}
+    else for(let m=0;m<100;m+=10){const p=pt(m,R),p2=pt(m,R-6);el("line",{x1:p[0],y1:p[1],x2:p2[0],y2:p2[1],stroke:"var(--ink-3)"},s);}
+    const d=2*Math.PI*(clk.b%T)/T,a0=ang(clk.a),r=R-15;
+    if(d>1e-9){const p0=[cx+r*Math.sin(a0),cy-r*Math.cos(a0)],p1=[cx+r*Math.sin(a0+d),cy-r*Math.cos(a0+d)];el("path",{d:"M"+p0[0].toFixed(1)+" "+p0[1].toFixed(1)+" A"+r+" "+r+" 0 "+(d>Math.PI?1:0)+" 1 "+p1[0].toFixed(1)+" "+p1[1].toFixed(1),fill:"none",stroke:"var(--accent)","stroke-width":3,"marker-end":"url(#ahC)"},s);}
+    const pa=pt(clk.a,R),ps=pt(clk.a+clk.b,R);
+    el("line",{x1:cx,y1:cy,x2:pa[0],y2:pa[1],stroke:"var(--true)","stroke-width":1.5},s);el("line",{x1:cx,y1:cy,x2:ps[0],y2:ps[1],stroke:"var(--ink)","stroke-width":1.5},s);
+    el("circle",{cx:pa[0],cy:pa[1],r:6,fill:"var(--true)"},s);el("circle",{cx:ps[0],cy:ps[1],r:5,fill:"var(--ink)"},s);
+    el("text",{x:cx,y:cy+R+22,"text-anchor":"middle","font-size":11,"font-weight":600,fill:"var(--ink)"},s,"T = "+T+SUF[T]);
+    el("text",{x:cx,y:cy+R+38,"text-anchor":"middle","font-size":10},s,(clk.a%T)+" + "+(clk.b%T)+" ≡ "+((clk.a+clk.b)%T)+" (mod "+T+")");});
+}
+[["clkA","a"],["clkB","b"]].forEach(([id,k])=>$("#"+id).addEventListener("input",e=>{clk[k]=+e.target.value;$("#"+id+"O").textContent=clk[k];drawClock();helixView.render();}));
+[2,5,10,100].forEach(T=>{const b=document.createElement("button");b.type="button";b.textContent="T = "+T;b.dataset.t=T;b.addEventListener("click",()=>{hx.T=T;helixView.render();});$("#helixT").appendChild(b);});
+const helixView=view3d($("#helixSvg"),{w:520,h:380,scale:86,yaw:0.5,pitch:0.28,dist:8,draw:(v,s)=>{
+  document.querySelectorAll("#helixT button").forEach(b=>{b.classList.toggle("on",+b.dataset.t===hx.T);b.setAttribute("aria-pressed",+b.dataset.t===hx.T?"true":"false");});
+  const T=hx.T,N=200,P3=n=>{const t=2*Math.PI*n/T;return[Math.sin(t),(n-100)/58,Math.cos(t)];},pts=[];for(let n=0;n<N;n++)pts.push(v.P(P3(n)));
+  const items=[];const ax0=v.P([0,-100/58,0]),ax1=v.P([0,99/58,0]);
+  items.push({z:0,d:()=>el("line",{x1:ax0[0],y1:ax0[1],x2:ax1[0],y2:ax1[1],stroke:"var(--rule)","stroke-dasharray":"4 4"},s)});
+  for(let n=0;n+1<N;n++){const a=pts[n],b=pts[n+1];items.push({z:(a[2]+b[2])/2,d:()=>el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"var(--ink-3)","stroke-width":1,"stroke-opacity":0.5},s)});}
+  for(let n=0;n<N;n++){const a=pts[n];items.push({z:a[2]+0.01,d:()=>el("circle",{cx:a[0],cy:a[1],r:n%10===0?2.8:1.6,fill:"var(--ink-3)"},s)});}
+  paint(items);
+  [[clk.a,"a = "+clk.a,"var(--true)"],[clk.b,"b = "+clk.b,"var(--accent)"],[clk.a+clk.b,"a + b = "+(clk.a+clk.b),"var(--ink)"]].forEach(([n,t,c],i)=>{const a=pts[n];el("circle",{cx:a[0],cy:a[1],r:7,fill:c,stroke:"var(--card)","stroke-width":2},s);el("text",{x:a[0]+11,y:a[1]+4+(i===1?12:0),"font-size":12,"font-weight":600,fill:c},s,t);});
+  el("text",{x:8,y:372,"font-size":10},s,"n = 0 … 199 · height = n · angle = 2πn / "+T+" · drag to turn");
+}});
+
+/* ---------- Basis: the degree staircase H4 expects ---------- */
+function drawStair(){
+  const f=state.f,svg=$("#stairSvg");if(!f||!svg)return;clear(svg);
+  const subs=[];(function w(n){subs.push(n);kids(n).forEach(w);})(f);
+  const H=height(f),W=580,Ht=290,L=56,R=170,T=16,B=46,pw=W-L-R,ph=Ht-T-B,X=h=>L+(H?h/H:0.5)*pw,Y=v=>T+ph-(v/5)*ph;
+  for(let k=0;k<=5;k++){el("line",{x1:L,x2:L+pw,y1:Y(k),y2:Y(k),stroke:"var(--rule)","stroke-width":0.7},svg);el("text",{x:L-8,y:Y(k)+4,"text-anchor":"end","font-size":10},svg,k);}
+  for(let h=0;h<=H;h++)el("text",{x:X(h),y:Ht-B+16,"text-anchor":"middle","font-size":10,fill:h<=state.iter?"var(--accent)":"var(--ink-3)"},svg,h===0?"inputs":"level "+h);
+  el("text",{x:L+pw/2,y:Ht-6,"text-anchor":"middle","font-size":11},svg,"height of the subformula (= iteration that resolves it)");
+  el("text",{x:14,y:T+ph/2,"text-anchor":"middle","font-size":11,transform:"rotate(-90 14 "+(T+ph/2)+")"},svg,"degree");
+  const pts=subs.map(n=>{const co=coefs(n);let deg=0,cent=0;co.forEach((c,S)=>{if(Math.abs(c)>1e-9)deg=Math.max(deg,pop(S));cent+=pop(S)*c*c;});return{h:height(n),deg,cent,root:n===f,s:render(n,true)};});
+  const lv=[...Array(H+1).keys()].map(h=>{const a=pts.filter(p=>p.h===h);return{deg:Math.max(...a.map(p=>p.deg)),cent:Math.max(...a.map(p=>p.cent))};});
+  const line=(k,dash)=>el("polyline",{points:lv.map((v,h)=>(X(h)+(k==="deg"?-5:5)).toFixed(1)+","+Y(v[k]).toFixed(1)).join(" "),fill:"none",stroke:"var(--accent)","stroke-width":1.6,"stroke-dasharray":dash},svg);
+  line("deg","none");line("cent","5 4");
+  pts.forEach(p=>{const op=p.h<=state.iter?1:0.25;
+    const a=el("circle",{cx:X(p.h)-5,cy:Y(p.deg),r:p.root?6.5:4.5,fill:p.root?"var(--accent)":"var(--ink-2)",opacity:op},svg);a.appendChild(el("title",{},null,p.s+" · degree "+p.deg));
+    const b=el("circle",{cx:X(p.h)+5,cy:Y(p.cent),r:p.root?6.5:4.5,fill:"var(--card)",stroke:p.root?"var(--accent)":"var(--ink-2)","stroke-width":1.6,opacity:op},svg);b.appendChild(el("title",{},null,p.s+" · centroid "+p.cent.toFixed(2)));});
+  const lx=L+pw+18;el("circle",{cx:lx,cy:T+10,r:4.5,fill:"var(--ink-2)"},svg);el("text",{x:lx+10,y:T+14,"font-size":10},svg,"Fourier degree");
+  el("circle",{cx:lx,cy:T+30,r:4.5,fill:"var(--card)",stroke:"var(--ink-2)","stroke-width":1.6},svg);el("text",{x:lx+10,y:T+34,"font-size":10},svg,"centroid Σk·Wᵏ");
+  el("circle",{cx:lx,cy:T+50,r:6,fill:"var(--accent)"},svg);el("text",{x:lx+10,y:T+54,"font-size":10},svg,"the whole formula");
+  el("text",{x:lx,y:T+78,"font-size":10},svg,"lines: highest value");el("text",{x:lx,y:T+92,"font-size":10},svg,"reached at each level");
+  const rt=pts.find(p=>p.root);el("text",{x:lx,y:T+124,"font-size":11,fill:"var(--ink)"},svg,"degree "+rt.deg+" · centroid "+rt.cent.toFixed(2));
+}
+
+/* ---------- Basis: depth, atoms and degree over many formulas ---------- */
+const mixTo=(c,pct,to)=>"color-mix(in srgb, "+c+" "+pct+"%, "+to+")";
+function fdeg(f){const co=coefs(f);let d=0;co.forEach((c,S)=>{if(Math.abs(c)>1e-9)d=Math.max(d,pop(S));});return d;}
+function genF(d,R){if(d===0)return{op:"atom",name:ATOMS[Math.floor(R()*5)]};const u=R();if(u<0.22)return{op:"not",a:genF(d-1,R)};
+  const op=u<0.48?"and":u<0.74?"or":"imp",big=genF(d-1,R),small=genF(Math.floor(R()*d),R);return R()<0.5?{op,a:big,b:small}:{op,a:small,b:big};}
+const FS=(()=>{const R=rng(2026),seen=new Set(),out=[];for(let d=1;d<=4;d++){let c=0,tries=0;while(c<160&&tries<5000){tries++;const f=genF(d,R),s=render(f,true);if(seen.has(s))continue;seen.add(s);out.push({s,depth:d,degree:fdeg(f),atoms:atomsOf(f).size});c++;}}return out;})();
+const heatPick={};
+function drawFsHeat(){
+  const svg=$("#heatSvg");if(!svg)return;clear(svg);const c=40,T=30,degs=[5,4,3,2,1,0];
+  const cur=state.f?{depth:height(state.f),degree:fdeg(state.f),atoms:atomsOf(state.f).size}:null;
+  const panels=[{k:"depth",vals:[1,2,3,4],lab:"depth",x0:70,bound:v=>Math.min(5,2**v)},{k:"atoms",vals:[1,2,3,4,5],lab:"atoms used",x0:70+4*c+120,bound:v=>v}];
+  panels.forEach(P=>{const cnt={};FS.forEach(f=>{const key=f[P.k]+","+f.degree;cnt[key]=(cnt[key]||0)+1;});const mx=Math.max(...Object.values(cnt));
+    degs.forEach((d,i)=>el("text",{x:P.x0-8,y:T+i*c+c/2+4,"text-anchor":"end","font-size":10},svg,d));
+    el("text",{x:P.x0-34,y:T+3*c,"text-anchor":"middle","font-size":11,transform:"rotate(-90 "+(P.x0-34)+" "+(T+3*c)+")"},svg,"Fourier degree");
+    P.vals.forEach((v,j)=>{el("text",{x:P.x0+j*c+c/2,y:T+6*c+16,"text-anchor":"middle","font-size":10},svg,v);
+      degs.forEach((d,i)=>{const n=cnt[v+","+d]||0,pct=n?Math.round(14+86*n/mx):0,x=P.x0+j*c,y=T+i*c;
+        const r=el("rect",{x:x+1,y:y+1,width:c-2,height:c-2,rx:2,style:"fill:"+(n?mixTo("var(--accent)",pct,"var(--paper)"):"var(--paper)"),stroke:"var(--rule)","stroke-width":0.8},svg);
+        if(n){el("text",{x:x+c/2,y:y+c/2+4,"text-anchor":"middle","font-size":11,"font-weight":600,fill:pct>55?"var(--on-accent)":"var(--ink)",style:"pointer-events:none"},svg,n);
+          r.style.cursor="pointer";r.appendChild(el("title",{},null,n+" formulas · "+P.lab+" "+v+", degree "+d+" · click to load one"));
+          r.addEventListener("click",()=>{const list=FS.filter(q=>q[P.k]===v&&q.degree===d),key=P.k+v+","+d;heatPick[key]=((heatPick[key]===undefined?-1:heatPick[key])+1)%list.length;const q=list[heatPick[key]];$("#fInput").value=q.s;setFormula(q.s);$("#fsStatus").textContent="Loaded into the first bench ("+P.lab+" "+v+", degree "+d+"): "+q.s;});}
+        if(cur&&cur[P.k]===v&&cur.degree===d)el("rect",{x:x+1,y:y+1,width:c-2,height:c-2,rx:2,fill:"none",stroke:"var(--ink)","stroke-width":2.5,style:"pointer-events:none"},svg);});});
+    let pth="";P.vals.forEach((v,j)=>{const yb=T+(5-P.bound(v))*c;pth+=(j?"L":"M")+(P.x0+j*c)+" "+yb+"L"+(P.x0+(j+1)*c)+" "+yb;});
+    el("path",{d:pth,fill:"none",stroke:"var(--ink)","stroke-width":1.6,"stroke-dasharray":"5 4",style:"pointer-events:none"},svg);
+    el("text",{x:P.x0+P.vals.length*c/2,y:T+6*c+34,"text-anchor":"middle","font-size":11},svg,P.lab);
+    el("text",{x:P.x0,y:T-12,"font-size":10},svg,P.k==="depth"?"dashed: degree ≤ 2^depth":"dashed: degree ≤ atoms used");});
+}
+
+/* ---------- boot ---------- */
+setFormula($("#fInput").value);
+drawComp();
+runK($("#kInput").value);
+drawHRR();
+fillCurves();
+drawHull();drawSums();drawClock();helixView.render();
+})();
+</script>

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "latent-logic"
+version = "0.1.0"
+description = "Latent reasoning, subversion attention (SAFER) and compute-grounded logic grammars for small models"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Gareth" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+train = ["torch>=2.3", "numpy>=1.26", "pyyaml>=6"]
+pretrained = ["torch>=2.3", "transformers>=5", "accelerate>=1", "bitsandbytes>=0.45", "huggingface_hub>=1"]
+
+[project.scripts]
+latent-logic = "latent_logic.data.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["gpu: needs a CUDA device (CUDA-only tests skip without one)"]

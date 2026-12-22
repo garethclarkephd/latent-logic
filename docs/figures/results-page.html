@@ -1,0 +1,311 @@
+<title>Latent Logic Results</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the Field Guide's reading column and tokens; one run ledger, then one measured chart per finding */
+:root{
+  --paper:#f1f4f2;--card:#ffffff;--sunk:#e4e9e6;--ink:#15191c;--ink-2:#465057;--ink-3:#6a747d;--rule:#d0d8d4;
+  --accent:#3a3eae;--accent-bg:#e3e4f6;--on-accent:#ffffff;
+  --arm1:#3a3eae;--arm2:#b5610f;
+  --display:"Schibsted Grotesk",ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101416;--card:#171c1f;--sunk:#20272b;--ink:#e8ecee;--ink-2:#b2bcc2;--ink-3:#919ca5;--rule:#2c353a;
+  --accent:#9ea3f5;--accent-bg:#252848;--on-accent:#101416;
+  --arm1:#7c82ea;--arm2:#c47f28;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101416;--card:#171c1f;--sunk:#20272b;--ink:#e8ecee;--ink-2:#b2bcc2;--ink-3:#919ca5;--rule:#2c353a;
+  --accent:#9ea3f5;--accent-bg:#252848;--on-accent:#101416;
+  --arm1:#7c82ea;--arm2:#c47f28;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.62 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 3rem}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.12}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(1.55rem,3.4vw,2rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0;max-width:66ch}
+a{color:var(--accent);text-underline-offset:2px}
+code,.m{font-family:var(--mono);font-size:.86em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .72rem/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+header{padding-block:3.2rem 2rem;display:grid;gap:1.1rem}
+.lede{font-size:1.2rem;color:var(--ink-2);max-width:60ch}
+.status{font-family:var(--display);font-weight:500;font-size:1.02rem;line-height:1.4;background:var(--accent-bg);border-radius:6px;padding:.75rem .95rem;max-width:66ch}
+nav.toc{display:flex;flex-wrap:wrap;gap:.4rem;padding-top:.4rem}
+nav.toc a{font:500 .78rem/1 var(--mono);padding:.45rem .6rem;border:1px solid var(--rule);border-radius:4px;text-decoration:none;color:var(--ink-2);background:var(--card)}
+nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+section{padding-block:2.8rem;border-top:1px solid var(--rule);display:grid;gap:1.2rem}
+section>*,.bench>*{min-width:0}
+.sec-head{display:grid;gap:.45rem}
+.prose{display:grid;gap:.85rem}
+.bench{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:1.1rem;display:grid;gap:1rem}
+.bench-title{font:600 .78rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.cap{font-size:.86rem;color:var(--ink-3);max-width:70ch}
+.scroll{overflow-x:auto;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 .74rem/1.3 var(--mono);letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase}
+td.m,th.m{font-family:var(--mono);font-size:.8rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font:600 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.28rem .4rem;border-radius:3px;background:var(--sunk);color:var(--ink-2);white-space:nowrap}
+.tag.live{background:var(--accent);color:var(--on-accent)}
+tr.live td{background:var(--accent-bg)}
+ul.facts{margin:0;padding-left:1.15rem;display:grid;gap:.6rem;max-width:66ch}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:640px){.panels{grid-template-columns:minmax(0,1fr)}}
+.panel{display:grid;gap:.35rem;position:relative;min-width:0}
+.panel h3{font-size:.95rem}
+.panel .sub{font:.74rem/1.3 var(--mono);color:var(--ink-3)}
+svg.chart{display:block;width:100%;height:auto;touch-action:pan-y}
+svg.chart text{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+svg.chart text.lab{fill:var(--ink);font-weight:500}
+svg.chart .grid{stroke:var(--rule);stroke-width:1}
+svg.chart .base{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 4}
+svg.chart .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+svg.chart .hair{stroke:var(--ink-3);stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:.4rem .55rem;font:.74rem/1.45 var(--mono);color:var(--ink);box-shadow:0 2px 8px rgb(0 0 0 / .15);white-space:nowrap;z-index:2}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font:.76rem/1.3 var(--mono);color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.key{width:22px;height:0;border-top:2px solid var(--c)}
+.key.dash{border-top-style:dashed}
+.pips{display:inline-grid;grid-template-columns:repeat(8,7px);gap:2px;vertical-align:middle;margin-right:.45rem}
+.pips i{height:12px;border-radius:2px;background:var(--sunk)}
+.pips i.on{background:var(--c)}
+.n{font:500 .85rem var(--mono);font-variant-numeric:tabular-nums}
+.note{white-space:nowrap}
+details{font-size:.9rem}
+summary{font:500 .78rem/1.4 var(--mono);color:var(--accent);cursor:pointer}
+details .scroll{margin-top:.6rem}
+footer{padding-block:2rem 0;border-top:1px solid var(--rule);font-size:.88rem;color:var(--ink-3);display:grid;gap:.4rem}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Small-model experiments on latent reasoning · status at 2 November 2026</div>
+  <h1>Latent Logic Results</h1>
+  <p class="lede">The pilot has run, and 36 more training runs have followed it. Arm 1 and one arm 2 seed solved Z2 chains out to k = 8 on one corpus, and the tests since then point to a position cue in that corpus. With the cue removed, no run has got past k = 2.</p>
+  <p class="status">Every figure here is a pilot-scale reading at 2 seeds or fewer. The specs ask for 5 seeds with paired tests, so nothing on this page passes or kills a prediction.</p>
+  <nav class="toc" aria-label="Sections">
+    <a href="#pilot">Pilot</a><a href="#ledger">Run ledger</a><a href="#chains">Z2 chains</a><a href="#cue">The cue</a><a href="#gap">Without it</a><a href="#next">Running now</a>
+  </nav>
+  <p class="small cap">This continues the <a href="https://claude.ai/artifact/UGAi6JGXCi3RpQbEUh7jGL">Latent Logic Field Guide</a>, which explains the arms, the rungs and the predictions, and was written before the pilot ran, apart from its status section. Arm 1 is the fixed-depth transformer (L = 4). Arm 2 reuses one block in a loop and stops when its answer settles. All chain runs are at 107K parameters.</p>
+</header>
+
+<section id="pilot">
+  <div class="sec-head">
+    <div class="eyebrow">Tier 1 pilot · 28 runs · 31 October</div>
+    <h2>The tooling works. The pilot could not read the depth question.</h2>
+  </div>
+  <ul class="facts">
+    <li><b>The tooling holds.</b> All eight model sizes are within −0.21% to +0.10% of target, all 28 runs passed the shortcut gate, and a fresh clone reproduces a run to within 0.0004.</li>
+    <li><b>Inside the training distribution both arms are near perfect on <code>evaluate</code>.</b> Test accuracy is 0.9981–0.9998 for arm 1 and 0.9912–0.9977 for arm 2. Held-out functions score about as well as held-out formulas.</li>
+    <li><b>Neither arm extrapolates in depth.</b> Depth 3–4 scores 0.493–0.517 on all 16 <code>evaluate</code> runs.</li>
+    <li><b>Arm 2 answers early.</b> Its mean exit is 2.59–3.07 iterations on test, and the held-out sets have almost no depth range, so iterations against depth cannot be read from them.</li>
+    <li><b>Trained spectra share structure across seeds.</b> Matched minus mismatched cosine is 0.358–0.477 for trained pairs and about 0 for random-init pairs. EXP-1 H1 and H2 were not measured.</li>
+    <li><b><code>compose</code> ran in a memorisation regime,</b> so P7 and EXP-2 H1 and H2 could not be read, and at pilot scale arm 2 showed no advantage over arm 1 on any measure. The work since then has been about getting a readable chain result.</li>
+  </ul>
+</section>
+
+<section id="ledger">
+  <div class="sec-head">
+    <div class="eyebrow">31 October to 2 November</div>
+    <h2>What ran, in order</h2>
+    <p>Each step's reading rule was fixed in its plan before the runs started. Each next step was the owner's choice from that reading.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Step</th><th>What it asked</th><th class="m">Runs</th><th>Reading</th></tr></thead>
+      <tbody>
+        <tr><td class="m">T1-D8</td><td>With five times the pairs and longer training, does <code>compose</code> leave memorisation?</td><td class="m">8</td><td>R0 yes: arm 1 is at least 0.998 at every k. Z2 no: no run fits, train loss 0.6932 where chance is 0.6931.</td></tr>
+        <tr><td class="m">T1-D11</td><td>Does a curriculum over k get Z2 started?</td><td class="m">4</td><td>Yes. Stages reached 8, 8 on arm 1 and 1, 8 on arm 2. Arm 1 is flat to k = 8, where P7 expects it to fail from about k = 6.</td></tr>
+        <tr><td class="m">Exit by k</td><td>Does arm 2 use more iterations for longer chains?</td><td class="m">none</td><td>Barely. On the arm 2 run that reached 8, T = 2 already scores 0.981 or better at every k. Slope 0.254 per <code>depth_parallel</code> level, against 0.7–1.3 expected.</td></tr>
+        <tr><td class="m">T1-D12</td><td>Extrapolation: train k ≤ 4, test k = 5–8, random position offsets.</td><td class="m">8</td><td>Not readable. The R0 control fails at 0.40–0.46: test items hold stage tokens that training never shows.</td></tr>
+        <tr><td class="m">T1-D13</td><td>The same, with a random stage shift and length padding.</td><td class="m">8</td><td>The control holds at 0.997–1.000. All 4 Z2 runs stop in stage 1: unseen k = 1 scores 0.757–0.784, with sorted items solved and shuffled ones at 0.553–0.603.</td></tr>
+        <tr><td class="m">Layout, T1-D14</td><td>Do the k = 8 solutions read token position?</td><td class="m">none</td><td>Partial, leaning towards yes. See <a href="#cue">the cue</a>.</td></tr>
+        <tr><td class="m">T1-D15</td><td>Does Z2 learn with the cue removed by fixed-width literals?</td><td class="m">4</td><td>Mixed. Stages reached 0, 0 on arm 1 and 1, 2 on arm 2. The below-chance pattern is gone.</td></tr>
+        <tr><td class="m">T1-D16</td><td>Were early stops hiding progress?</td><td class="m">4</td><td>Mixed. Stages reached 2, 1 on both arms. Replaying the patience rule on these runs costs no stage, so the stops were not the limit.</td></tr>
+        <tr><td class="m">T1-D17</td><td>Does the gap close with four times the pairs?</td><td class="m">4</td><td>Not tested. No run left chance at k = 1 in 200,000 steps, so no run reached k = 3. See <a href="#next">four times the pairs</a>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">Smoke runs are not counted. Reports: <code>docs/results/compose-repilot.md</code>, <code>z2-curriculum.md</code>, <code>z2-exit-by-k.md</code>, <code>z2-extrapolation.md</code>, <code>z2-ex-shift.md</code>, <code>z2-stage1-breakdown.md</code>, <code>z2-fixed.md</code>, <code>z2-fixed-full.md</code>.</p>
+</section>
+
+<section id="chains">
+  <div class="sec-head">
+    <div class="eyebrow">Accuracy against chain length</div>
+    <h2>Z2 went flat to k = 8, then fell back once the cue was gone</h2>
+    <p>A Z2 item is a chain of k links, and each link keeps or flips a polarity, so the answer turns on the parity of the flips. Under the curriculum a run trains on k ≤ s and opens the next stage when validation reaches 0.95. Every run is tested at all k, so accuracy past a run's last stage includes chains it never trained on.</p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">Z2 test accuracy by chain length k</div>
+    <div class="legend" id="legend-k"></div>
+    <div class="panels">
+      <div class="panel"><h3>With the cue</h3><div class="sub">compose_x5 · patience 20,000</div><svg class="chart" id="chart-x5" role="img" aria-label="On compose_x5, arm 1 and one arm 2 seed stay at 0.98 or above out to k = 8. The other arm 2 seed falls to chance by k = 4."></svg></div>
+      <div class="panel"><h3>Without the cue</h3><div class="sub">compose_fixed · no early stop</div><svg class="chart" id="chart-fixed" role="img" aria-label="On compose_fixed, both arms start near 0.99 at k = 1, reach about 0.89 at k = 2 and 0.66 at k = 3, and are at chance from k = 4."></svg></div>
+    </div>
+    <p class="cap">Dashed grey is chance. Arm 1 on the left and both arms on the right pool 2 seeds. Arm 2 on the left is shown per seed because the seeds differ so much. Same-seed runs do not pair across corpora.</p>
+    <details><summary>Show the numbers</summary><div class="scroll"><table id="table-k"></table></div></details>
+  </div>
+  <div class="bench">
+    <div class="bench-title">Curriculum stages passed, of 8</div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Corpus and stopping</th><th class="m">Arm 1 s0</th><th class="m">Arm 1 s1</th><th class="m">Arm 2 s0</th><th class="m">Arm 2 s1</th></tr></thead>
+        <tbody id="stages"></tbody>
+      </table>
+    </div>
+    <p class="cap">A stage passes at validation ≥ 0.95, so a difference of one stage can be hundredths of accuracy. Arm 2 s0 peaked at 0.942 in stage 3 on the last row, just under the bar.</p>
+  </div>
+</section>
+
+<section id="cue">
+  <div class="sec-head">
+    <div class="eyebrow">Layout and parity tests · no training</div>
+    <h2>In <code>compose_x5</code>, token position carried each link's flip</h2>
+  </div>
+  <div class="prose">
+    <p>A <code>¬</code> takes up a token, so a literal's sign moves everything after it. On 44,102 sorted Z2 items, the <code>¬</code> parity of a link's first-listed implication equals its flip on 198,628 of 198,628 links.</p>
+    <p>The test moves every token along by d positions and changes nothing else. A solution that read the structure would not care. On the runs that reached k = 8, odd shifts score below chance. Inference: position still steers the answer, with the sign reversed.</p>
+  </div>
+  <div class="bench">
+    <div class="bench-title">Arm 1 s0 at k = 2: accuracy when every token shifts by d</div>
+    <div class="legend" id="legend-d"></div>
+    <div class="panel"><svg class="chart" id="chart-shift" role="img" aria-label="On compose_x5 accuracy swings by shift, falling to 0.134 at d = 3. On compose_fixed every shift from 1 to 7 is at chance. Both rise to about 0.63 at d = 8."></svg></div>
+    <p class="cap">Runs <code>500db4f54bc1</code> and <code>4dc99222e3e1</code>. Shifts 3, 5, 6 and 7 on <code>compose_x5</code> are diagnostic offsets, added after the pre-registered test. The d = 8 rise appears on both corpora, and no reading explains it yet.</p>
+    <details><summary>Show the numbers</summary><div class="scroll"><table id="table-d"></table></div></details>
+  </div>
+  <div class="prose">
+    <p><b>The parity test is the sharper one.</b> Moving tokens so that parity is removed takes all three k = 8 runs to chance at k = 1–4 (0.487–0.504). Moving them further with parity kept scores 0.543–0.941. By its pre-registered rule the reading is partial: of 12 cells, 8 read cue used, 2 partial and 2 not readable.</p>
+    <p><b>The shortcut gate did not catch it.</b> <code>compose_x5</code> passed the gate, and two position-aware linear baselines added for this test reach at most 0.524. A passing gate is still required, and it does not show that a chain result is composition.</p>
+    <p><b>That changes how T1-D11 reads.</b> Arm 1 flat to k = 8 no longer speaks against P7, and arm 2's two iterations no longer speak about depth. Inference: both are most simply explained by the cue. The Walsh probes on these runs, still to come, are the direct test.</p>
+  </div>
+</section>
+
+<section id="gap">
+  <div class="sec-head">
+    <div class="eyebrow">T1-D15 and T1-D16 · compose_fixed</div>
+    <h2>Without the cue the runs memorise, and the arms read the same</h2>
+  </div>
+  <ul class="facts">
+    <li><b>k = 1 is solved.</b> With a marker before each positive literal, no position depends on a sign. Arm 1 now passes stage 1 on both seeds and scores 1.000 and 0.989 on unseen k = 1 items, including shuffled ones. The earlier 0.75 plateau under patience 20,000 is not a limit of the arm.</li>
+    <li><b>They fit and do not generalise.</b> Final train loss is at most 0.006 on all four runs, while test accuracy at k = 3 stays at 0.82–0.86 on the two runs that trained on it.</li>
+    <li><b>The stops were not the limit.</b> The patience rule replayed on each run's own metrics costs no stage.</li>
+    <li><b>The solutions still read absolute position.</b> Any shift of 1–7 takes them to chance. A shift of 8 gives 0.59–0.68 on all four runs, and d = 16 at k = 1 goes below chance on arm 1 s0 (0.319).</li>
+    <li><b>The same config and seed do not repeat on GPU.</b> Train loss differs by at most 8.5e-07 over the first 1,000 steps and the gap grows from there. Stage validation differs by up to 0.438 between same-seed runs. Two seeds cannot rank the arms, and the arm reversal in T1-D15 did not repeat in T1-D16.</li>
+  </ul>
+</section>
+
+<section id="next">
+  <div class="sec-head">
+    <div class="eyebrow">T1-D17 · compose_fixed_x4</div>
+    <h2>Four times the pairs: the runs do not train</h2>
+    <p>The same four cells with 12,000 pairs per cell instead of 3,000, no early stop, 200,000 steps. The corpus passed the gate. All four runs stayed at chance from the start, with train loss at ln 2 from step 4,000 and test accuracy 0.498–0.502 at every k. Short arm 1 runs put the cause at size: the labels decode and check out on both corpora, and the config differs only in corpus and name. The mechanism is not established, and the k = 3 gap was not tested. Sources: <code>z2-fixed-x4.md</code>, <code>z2-fixed-x4-size-check.md</code>.</p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Training set, arm 1, 5,000 steps</th><th>Runs leaving chance</th></tr></thead>
+      <tbody>
+        <tr><td><code>compose_fixed</code>, 3,000 pairs per cell</td><td class="m">3 of 3</td></tr>
+        <tr><td>Quarter of x4 (first, last or random pairs)</td><td class="m">6 of 6</td></tr>
+        <tr><td>Half of x4, 6,000 pairs per cell</td><td class="m">0 of 2</td></tr>
+        <tr><td>All of x4, 12,000 pairs per cell</td><td class="m">0 of 5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <h3>Also on the roadmap</h3>
+    <ul class="facts">
+      <li><b>Walsh probes on the curriculum runs.</b> Does the residual stream carry a running parity, or a count of negations read once? No training needed.</li>
+      <li><b>Longer chains.</b> k = 16, then 32. This needs new stage tokens, a larger token limit for k = 32, and a new gate run.</li>
+      <li><b>More arm 2 seeds.</b> Seeds 2–4 on the curriculum ID cell, once the GPU is free.</li>
+      <li><b>Waiting on a Z2 corpus.</b> EXP-2's extrapolation wording (spec issue 10), by the owner's decision. T1-D9 and T1-D10, the <code>evaluate</code> split changes, have no plan yet.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <span>Sources: <code>docs/results/</code> reports named above, <code>tier1-pilot.md</code>, <code>tier1-observations.md</code>, <code>z2-layout-check.md</code>, <code>z2-layout-parity.md</code>, <code>z2-parity-check.md</code>, <code>z2-fixed-full-layout-parity.md</code>; <code>docs/plans/2026-10-26-tier1-progress.md</code>; <code>docs/plans/2026-11-02-more-data.md</code>; <code>docs/roadmap.md</code>.</span>
+  <span>Status as of the T1-D17 reading. Earlier pages: <a href="https://claude.ai/artifact/UGAi6JGXCi3RpQbEUh7jGL">Field Guide</a>, <a href="https://claude.ai/artifact/HKz1x3x1TJPvhuSNrhjjc4">Experiments</a>.</span>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+const KS=[1,2,3,4,5,6,7,8];
+const X5=[
+  {name:"Arm 1",color:"var(--arm1)",v:[1.000,1.000,1.000,1.000,0.999,0.999,0.999,0.999],label:{at:5,dy:-7}},
+  {name:"Arm 2 s1",color:"var(--arm2)",v:[0.997,0.999,0.998,0.997,0.995,0.998,0.995,0.980],label:{at:5,dy:15}},
+  {name:"Arm 2 s0",color:"var(--arm2)",dash:true,v:[0.968,0.897,0.525,0.500,0.506,0.502,0.503,0.497],label:{at:3,dy:-8,dx:10,anchor:"start"}}
+];
+const FIXED=[
+  {name:"Arm 1",color:"var(--arm1)",v:[0.995,0.900,0.653,0.496,0.494,0.496,0.499,0.496],label:{at:3,dy:17,dx:-8,anchor:"end"}},
+  {name:"Arm 2",color:"var(--arm2)",v:[0.989,0.889,0.681,0.497,0.505,0.509,0.494,0.503],label:{at:3,dy:-7,dx:8,anchor:"start"}}
+];
+const DS=[0,1,2,3,4,5,6,7,8];
+const SHIFT=[
+  {name:"compose_x5",color:"var(--arm1)",v:[1.000,0.410,0.692,0.134,0.712,0.394,0.677,0.316,0.631]},
+  {name:"compose_fixed",color:"var(--arm1)",dash:true,v:[0.947,0.506,0.501,0.501,0.519,0.507,0.494,0.495,0.638]}
+];
+const STAGES=[
+  ["compose_x5, patience 20,000 (T1-D11)",[8,8,1,8]],
+  ["compose_fixed, patience 20,000 (T1-D15)",[0,0,1,2]],
+  ["compose_fixed, no early stop (T1-D16)",[2,1,2,1]],
+  ["compose_fixed_x4, no early stop (T1-D17)",[0,0,0,0]]
+];
+
+function chart(id,xs,series,o){
+  const svg=document.getElementById(id),W=o.w,H=o.h,m={l:34,r:12,t:12,b:32};
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const xr=[xs[0],xs[xs.length-1]],x=v=>m.l+(v-xr[0])/(xr[1]-xr[0])*(W-m.l-m.r),y=v=>m.t+(o.ymax-v)/(o.ymax-o.ymin)*(H-m.t-m.b);
+  for(const t of o.ticks){el("line",{class:"grid",x1:m.l,x2:W-m.r,y1:y(t),y2:y(t)},svg);el("text",{x:m.l-6,y:y(t)+3.5,"text-anchor":"end"},svg,t.toFixed(1));}
+  el("line",{class:"base",x1:m.l,x2:W-m.r,y1:y(.5),y2:y(.5)},svg);
+  for(const k of xs)el("text",{x:x(k),y:H-m.b+15,"text-anchor":"middle"},svg,k);
+  el("text",{x:(m.l+W-m.r)/2,y:H-3,"text-anchor":"middle"},svg,o.xlabel);
+  for(const s of series){
+    el("path",{class:"line",d:s.v.map((v,i)=>(i?"L":"M")+x(xs[i]).toFixed(1)+" "+y(v).toFixed(1)).join(""),stroke:s.color,"stroke-dasharray":s.dash?"6 4":"none"},svg);
+    s.v.forEach((v,i)=>el("circle",{cx:x(xs[i]),cy:y(v),r:s.dash?2.6:3,fill:s.color,stroke:"var(--card)","stroke-width":1},svg));
+    if(s.label){const l=s.label,i=xs.indexOf(l.at);el("text",{class:"lab",x:x(l.at)+(l.dx||0),y:y(s.v[i])+l.dy,"text-anchor":l.anchor||"middle"},svg,s.name);}
+  }
+  const panel=svg.parentNode,hair=el("line",{class:"hair",y1:m.t,y2:H-m.b,visibility:"hidden"},svg),tip=document.createElement("div");
+  tip.className="tip";tip.hidden=true;panel.appendChild(tip);
+  function show(ev){
+    const r=svg.getBoundingClientRect(),sx=(ev.clientX-r.left)/r.width*W;
+    let i=0,best=Infinity;xs.forEach((k,j)=>{const d=Math.abs(x(k)-sx);if(d<best){best=d;i=j;}});
+    hair.setAttribute("x1",x(xs[i]));hair.setAttribute("x2",x(xs[i]));hair.setAttribute("visibility","visible");
+    tip.textContent="";const h=document.createElement("div");h.textContent=o.xname+" = "+xs[i];tip.appendChild(h);
+    for(const s of series){const d=document.createElement("div");d.textContent=s.name+": "+s.v[i].toFixed(3);tip.appendChild(d);}
+    tip.hidden=false;
+    const pr=panel.getBoundingClientRect(),px=x(xs[i])/W*r.width+(r.left-pr.left),tw=tip.offsetWidth;
+    tip.style.left=Math.max(0,Math.min(pr.width-tw,px+10>pr.width-tw?px-tw-10:px+10))+"px";
+    tip.style.top=(r.top-pr.top+8)+"px";
+  }
+  svg.addEventListener("pointermove",show);svg.addEventListener("pointerdown",show);
+  svg.addEventListener("pointerleave",()=>{tip.hidden=true;hair.setAttribute("visibility","hidden");});
+}
+function legend(id,items){const n=document.getElementById(id);for(const s of items){const sp=document.createElement("span"),k=document.createElement("i");k.className="key"+(s.dash?" dash":"");k.style.setProperty("--c",s.color);sp.appendChild(k);sp.appendChild(document.createTextNode(s.name));n.appendChild(sp);}}
+function table(id,head,rows){const t=document.getElementById(id),th=t.createTHead().insertRow(),b=t.createTBody();head.forEach(h=>{const c=document.createElement("th");c.className="m";c.textContent=h;th.appendChild(c);});rows.forEach(r=>{const tr=b.insertRow();r.forEach(v=>{const c=tr.insertCell();c.className="m";c.textContent=v;});});}
+
+const KO={w:360,h:230,ymin:.4,ymax:1.02,ticks:[.4,.6,.8,1],xlabel:"chain length k",xname:"k"};
+chart("chart-x5",KS,X5,KO);chart("chart-fixed",KS,FIXED,KO);
+legend("legend-k",[{name:"Arm 1",color:"var(--arm1)"},{name:"Arm 2",color:"var(--arm2)"},{name:"Arm 2 s0",color:"var(--arm2)",dash:true}]);
+const f=a=>a.map(v=>v.toFixed(3));
+table("table-k",["Corpus","Run",...KS.map(k=>"k="+k)],[...X5.map(s=>["compose_x5",s.name,...f(s.v)]),...FIXED.map(s=>["compose_fixed",s.name,...f(s.v)])]);
+
+chart("chart-shift",DS,SHIFT,{w:innerWidth<640?360:720,h:250,ymin:0,ymax:1.02,ticks:[0,.2,.4,.6,.8,1],xlabel:"shift d (tokens)",xname:"d"});
+legend("legend-d",SHIFT);
+table("table-d",["Corpus",...DS.map(d=>"d="+d)],SHIFT.map(s=>[s.name,...f(s.v)]));
+
+const body=document.getElementById("stages"),ARM=["--arm1","--arm1","--arm2","--arm2"];
+for(const [name,vals] of STAGES){
+  const tr=body.insertRow(),c=tr.insertCell();c.textContent=name;
+  if(!vals){const r=tr.insertCell();r.colSpan=4;r.innerHTML='<span class="tag live">Running</span>';continue;}
+  vals.forEach((v,i)=>{const td=tr.insertCell();td.className="note";const p=document.createElement("span");p.className="pips";p.setAttribute("aria-hidden","true");for(let j=0;j<8;j++){const q=document.createElement("i");if(j<v){q.className="on";q.style.setProperty("--c","var("+ARM[i]+")");}p.appendChild(q);}td.appendChild(p);const n=document.createElement("span");n.className="n";n.textContent=v;td.appendChild(n);});
+}
+})();
+</script>

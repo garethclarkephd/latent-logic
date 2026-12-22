@@ -1,0 +1,422 @@
+{
+ "name": "z2-ex-shift",
+ "report_stage": "ex",
+ "commit": "8409b9162773de3e5e8aaab70d4da649b03d8ca9",
+ "code_fingerprint": "e62f0cc3e776770c",
+ "lr": null,
+ "schedule": {
+  "max_steps": 200000,
+  "patience": 20000,
+  "jobs": 1,
+  "curriculum": {
+   "key": "k",
+   "start": 1,
+   "stop": 4,
+   "threshold": 0.95
+  },
+  "pos_offset": null,
+  "corpus": "compose_shift"
+ },
+ "runs": {
+  "583605373032": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "Z2",
+    "corpus": "compose_shift",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "8bf2e34f8ba6": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "R0",
+    "corpus": "compose_shift",
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "933f85c544ac": {
+   "stage": "smoke",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "Z2",
+    "corpus": "compose_shift",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 2000,
+    "patience": 0,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "967ef2fe2baf": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "Z2",
+    "corpus": "compose_shift",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "ab571ac058a9": {
+   "stage": "smoke",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "Z2",
+    "corpus": "compose_shift",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 2000,
+    "patience": 0,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "aeb17a734b1d": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "R0",
+    "corpus": "compose_shift",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "b1e9a1c152a5": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "Z2",
+    "corpus": "compose_shift",
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "e8d2c2a06681": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "Z2",
+    "corpus": "compose_shift",
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "f70d8ca38df2": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "R0",
+    "corpus": "compose_shift",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "f9abf14ad5b0": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "R0",
+    "corpus": "compose_shift",
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  }
+ }
+}

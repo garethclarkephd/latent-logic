@@ -1,0 +1,11 @@
+# Tier 1 pilot cell (repilot), written by scripts/tier1_pilot.py. Seeds: 0, 1 (pass --seed).
+task: compose
+split: id
+rung: R0
+corpus: compose_x5
+arm: looped
+budget: 107K
+lr: 0.001
+max_steps: 200000
+patience: 20000
+name: repilot-repilot

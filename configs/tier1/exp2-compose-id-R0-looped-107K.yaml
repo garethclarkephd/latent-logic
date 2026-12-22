@@ -1,0 +1,10 @@
+# Tier 1 pilot cell (exp2), written by scripts/tier1_pilot.py. Seeds: 0, 1 (pass --seed).
+task: compose
+split: id
+arm: looped
+budget: 107K
+rung: R0
+lr: 0.001
+max_steps: 44000
+patience: 11000
+name: tier1-exp2

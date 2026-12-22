@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Generated corpora and run outputs (regenerate from seeds; keep off the repo)
+data/*
+!data/.gitkeep
+runs/
+checkpoints/
+wandb/
+*.pt
+*.ckpt
+
+.claude/worktrees/
+
+# Claude Code per-user settings: never commit (can reference secrets)
+settings.local.json

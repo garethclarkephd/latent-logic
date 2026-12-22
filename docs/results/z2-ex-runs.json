@@ -1,0 +1,431 @@
+{
+ "name": "z2-ex",
+ "report_stage": "ex",
+ "commit": "44e565d6a3f36ecc87d5067e22de1a7ecd1557b2",
+ "code_fingerprint": "e62f0cc3e776770c",
+ "lr": null,
+ "schedule": {
+  "max_steps": 200000,
+  "patience": 20000,
+  "jobs": 1,
+  "curriculum": {
+   "key": "k",
+   "start": 1,
+   "stop": 4,
+   "threshold": 0.95
+  },
+  "pos_offset": "random"
+ },
+ "runs": {
+  "38e579c73387": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "Z2",
+    "corpus": "compose_x5",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "pos_offset": "random",
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "44a22d24c8a6": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "Z2",
+    "corpus": "compose_x5",
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "pos_offset": "random",
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "5b9e9d187246": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "Z2",
+    "corpus": "compose_x5",
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "pos_offset": "random",
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "5f22d9561d19": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "R0",
+    "corpus": "compose_x5",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "pos_offset": "random",
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "8153e15c422c": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "R0",
+    "corpus": "compose_x5",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "pos_offset": "random",
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "8367f16eba4d": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "R0",
+    "corpus": "compose_x5",
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "pos_offset": "random",
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "908c45481372": {
+   "stage": "smoke",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "Z2",
+    "corpus": "compose_x5",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 2000,
+    "patience": 0,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "pos_offset": "random",
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "e31e6a44b560": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "Z2",
+    "corpus": "compose_x5",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "pos_offset": "random",
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "f67ab1209939": {
+   "stage": "ex",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "R0",
+    "corpus": "compose_x5",
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "pos_offset": "random",
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "fae5a043a39b": {
+   "stage": "smoke",
+   "status": "done",
+   "config": {
+    "task": "compose",
+    "split": "ex",
+    "rung": "Z2",
+    "corpus": "compose_x5",
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 2000,
+    "patience": 0,
+    "eval_every": 1000,
+    "curriculum": {
+     "key": "k",
+     "start": 1,
+     "stop": 4,
+     "threshold": 0.95
+    },
+    "pos_offset": "random",
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  }
+ }
+}

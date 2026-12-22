@@ -1,0 +1,16 @@
+# Tier 1 pilot cell (ex), written by scripts/tier1_pilot.py. Seeds: 0, 1 (pass --seed).
+task: compose
+split: ex
+rung: Z2
+corpus: compose_shift
+arm: looped
+budget: 107K
+lr: 0.001
+curriculum:
+  key: k
+  start: 1
+  stop: 4
+  threshold: 0.95
+max_steps: 200000
+patience: 20000
+name: ex-shift-ex

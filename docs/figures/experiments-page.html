@@ -1,0 +1,348 @@
+<title>Latent Logic Experiments</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; each experiment is a band with its question, predictions, and a live figure */
+:root{
+  --bg:#f6f7f9;--surface:#ffffff;--sunk:#eceff3;--ink:#14171c;--ink-2:#4a515c;--ink-3:#7c8390;--rule:#d9dde3;
+  --accent:#1d5d8f;--accent-bg:#e3edf6;
+  --pos:#2a6fd6;--neg:#d4473f;--teal:#13906a;--teal-bg:#dff3ea;--coral:#c4512b;--coral-bg:#fbe9e2;--amber:#b57b12;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#d99500;--s5:#d55181;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1216;--surface:#171b21;--sunk:#1e232b;--ink:#e9ecf0;--ink-2:#b4bbc6;--ink-3:#838b98;--rule:#2b313b;
+  --accent:#7db4e3;--accent-bg:#1a2a3a;
+  --pos:#5c9bef;--neg:#ec6d66;--teal:#3cc596;--teal-bg:#14302a;--coral:#ef8a62;--coral-bg:#3a2119;--amber:#e3a73c;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1216;--surface:#171b21;--sunk:#1e232b;--ink:#e9ecf0;--ink-2:#b4bbc6;--ink-3:#838b98;--rule:#2b313b;
+  --accent:#7db4e3;--accent-bg:#1a2a3a;
+  --pos:#5c9bef;--neg:#ec6d66;--teal:#3cc596;--teal-bg:#14302a;--coral:#ef8a62;--coral-bg:#3a2119;--amber:#e3a73c;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+.wrap{max-width:880px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.6rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:500}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{padding-block:3rem 1.5rem;display:grid;gap:1rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font:500 .75rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.lede{font-size:1.15rem;color:var(--ink-2)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;padding-top:.5rem}
+nav a{font:500 .8rem/1 var(--mono);padding:.45rem .65rem;border:1px solid var(--rule);border-radius:6px;text-decoration:none;color:var(--ink-2);background:var(--surface)}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+section{padding-block:3rem;border-bottom:1px solid var(--rule);display:grid;gap:1.25rem}
+.head{display:grid;gap:.5rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;font:400 .8rem/1.4 var(--mono);color:var(--ink-3)}
+.meta span{background:var(--sunk);padding:.2rem .5rem;border-radius:4px}
+.preds{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem}
+.pred{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:.8rem 1rem;display:grid;gap:.3rem;min-width:0}
+.pred b{font:500 .75rem/1.2 var(--mono);color:var(--accent);letter-spacing:.04em}
+.pred p{font-size:.92rem;color:var(--ink-2)}
+.fig{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1.1rem;display:grid;gap:.9rem;min-width:0}
+.cap{font-size:.85rem;color:var(--ink-3)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.8rem;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem}
+.stat{background:var(--sunk);border-radius:6px;padding:.6rem .8rem}
+.stat .l{font-size:.78rem;color:var(--ink-3)}
+.stat .v{font:500 1.3rem/1.3 var(--mono);font-variant-numeric:tabular-nums}
+input[type=text]{font:inherit;font-family:var(--mono);flex:1;min-width:0;padding:.5rem .7rem;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+button{font:500 .85rem/1 var(--body);padding:.5rem .8rem;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.slider{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) 3.5rem;gap:.75rem;align-items:center;font-size:.9rem;color:var(--ink-2)}
+.slider output{font:500 .9rem var(--mono);text-align:right;color:var(--ink)}
+@media (max-width:560px){.slider{grid-template-columns:minmax(0,1fr) 3.5rem}.slider input{grid-column:1/-1;grid-row:2}}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.err{font-size:.85rem;color:var(--neg);min-height:1.2em}
+.scroll{overflow-x:auto}
+svg text{font-family:var(--body)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.chart{position:relative;height:260px}
+/* roadmap */
+.road{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1rem}
+@media (max-width:640px){.road{grid-template-columns:1fr}}
+.track{border:1px dashed var(--rule);border-radius:12px;padding:1rem;display:grid;gap:.5rem;align-content:start}
+.track h3{font-size:.95rem;color:var(--ink-2)}
+.step{border-radius:8px;padding:.7rem .9rem;display:grid;gap:.15rem;border:1px solid var(--rule);background:var(--surface)}
+.step .t{font-weight:500;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.step .s{font-size:.88rem;color:var(--ink-2)}
+.step.done{background:var(--sunk)}
+.step.next{border:2px solid var(--accent);background:var(--accent-bg)}
+.badge{font:500 .7rem/1 var(--mono);padding:.25rem .45rem;border-radius:4px;background:var(--sunk);color:var(--ink-2);align-self:center}
+.next .badge{background:var(--accent);color:var(--bg)}
+.down{justify-self:center;color:var(--ink-3);font-size:.9rem;line-height:1}
+.cascade{display:grid;gap:.5rem;padding-left:1.1rem;margin:0;color:var(--ink-2);font-size:.95rem;max-width:70ch}
+/* svg node styles for the EXP-5 diagram */
+.n rect{fill:var(--surface);stroke:var(--rule)}
+.n.c rect{fill:var(--coral-bg);stroke:var(--coral)}
+.n.t rect{fill:var(--teal-bg);stroke:var(--teal)}
+.n text.h{fill:var(--ink);font-weight:500;font-size:14px}
+.n text.s{fill:var(--ink-2);font-size:12px}
+.slab{fill:var(--sunk);stroke:var(--rule)}
+.lead{fill:none;stroke:var(--ink-3);stroke-width:.8}
+.helix img{width:100%;height:auto;border-radius:6px;background:#fff;display:block}
+.helix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:center}
+@media (max-width:640px){.helix{grid-template-columns:1fr}}
+.steps{margin:0;padding-left:1.1rem;display:grid;gap:.4rem;font-size:.92rem;color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">latent-logic · experiment map · Oct 2026</div>
+  <h1>Latent Logic Experiments</h1>
+  <p class="lede">Which algebraic structures does gradient descent represent linearly, in what basis, and at what cost in width or depth? Five experiments ask that question on two tracks: tiny logic models trained from scratch, and open pretrained language models.</p>
+  <nav aria-label="Sections"><a href="#roadmap">Roadmap</a><a href="#exp1">EXP-1 Walsh</a><a href="#exp2">EXP-2 Groups</a><a href="#exp3">EXP-3 Binding</a><a href="#exp4">EXP-4 Helix</a><a href="#exp5">EXP-5 Constants</a></nav>
+</header>
+
+<section id="roadmap">
+  <div class="head"><div class="eyebrow">Roadmap</div><h2>Ordered by information per GPU-hour</h2>
+  <p>The data layer is built and tested. Tier 0 is next: CPU-only generators and a shortcut baseline that must score at most 55% on every split before any model result counts.</p></div>
+  <div class="road">
+    <div class="track"><h3>Small-model track · 3K to 1.5M parameters · one consumer GPU</h3>
+      <div class="step done"><div class="t">Data substrate <span class="badge">done</span></div><div class="s">Propositional logic, 5 task generators, 3 split types, CLI, 41 tests</div></div>
+      <div class="down" aria-hidden="true">↓</div>
+      <div class="step next"><div class="t">Tier 0 · CPU, no training <span class="badge">next</span></div><div class="s">Kripke labelling, 5-atom evaluate, binding tasks, group ladder, Walsh tools, shortcut baseline ≤ 55%</div></div>
+      <div class="down" aria-hidden="true">↓</div>
+      <div class="step"><div class="t">Tier 1 · pilot <span class="badge">≈ 15 GPU-h</span></div><div class="s">EXP-1 at 50K and 107K; EXP-2 Boolean and Z2 rungs; arms 1 and 2 only</div></div>
+      <div class="down" aria-hidden="true">↓</div>
+      <div class="step"><div class="t">Tier 2 · EXP-1, 2, 3 <span class="badge">110–245 GPU-h</span></div><div class="s">Decide the basis, whether depth is the whole story, and which head goes into arms 3 and 4</div></div>
+      <div class="down" aria-hidden="true">↓</div>
+      <div class="step"><div class="t">Tier 3 · arm grid <span class="badge">150–400 GPU-h</span></div><div class="s">Arms 1–5 and SAFER ablations; tests predictions P1–P9, prunable by the cascade below</div></div>
+    </div>
+    <div class="track"><h3>Pretrained track · 270M to 7B · in parallel</h3>
+      <div class="step"><div class="t">EXP-4 · compile <span class="badge">≈ 50 GPU-h</span></div><div class="s">Addition as a rotation on the number helix, then skip layers</div></div>
+      <div class="down" aria-hidden="true">↓</div>
+      <div class="step"><div class="t">EXP-5 · constants <span class="badge">≈ 240 GPU-h</span></div><div class="s">Five candidate universal constants across six model families; wants 48 GB</div></div>
+    </div>
+  </div>
+  <div class="head"><h3>Decision cascade</h3></div>
+  <ul class="cascade">
+    <li>If depth alone explains the group ladder and no head beats a plain extra head, the primitive is recurrence: drop arms 3–5 and spend the budget on halting and legibility.</li>
+    <li>If the HRR binding head passes B1–B3, binding is the operation worth paying for: SAFER is kept only as a control and arm 3 becomes looped core plus HRR head.</li>
+    <li>If EXP-1 finds a hybrid basis (characters for parity, point basis for AND and OR), the arm-grid probes are stratified by connective.</li>
+    <li>If EXP-4's bypass saves at least 30% of FLOPs and 10% of wall-clock at no more than 1 point of accuracy, compiled circuits become a programme. If EXP-5 finds fewer than two learned universal constants, the systematic hunt stops.</li>
+  </ul>
+</section>
+
+<section id="exp1">
+  <div class="head"><div class="eyebrow">EXP-1 · small-model track · 25–35 GPU-h</div><h2>Walsh characters in logic transformers</h2>
+  <p>Every Boolean function on five atoms is a unique sum of 32 Walsh characters χ<sub>S</sub>(x) = (−1)<sup>Σ<sub>i∈S</sub> x<sub>i</sub></sup>. Parity-like functions use one character; AND and OR spread energy across many. Do models trained on <code>evaluate</code> represent formulas in this basis, and the same way across seeds and sizes?</p>
+  <div class="meta"><span>arms 1 and 2</span><span>5 atoms → 32 characters</span><span>decides the probe basis</span></div></div>
+  <div class="preds">
+    <div class="pred"><b>H1 · readout</b><p>At least 90% of logit variance falls on the target's own Walsh support, at 50K parameters and up.</p></div>
+    <div class="pred"><b>H3 · universality</b><p>Spectra agree across seeds with cosine ≥ 0.90; random-init pairs stay ≤ 0.40.</p></div>
+    <div class="pred"><b>H4 · looped models</b><p>Represented Fourier degree rises one level per iteration, slope 0.7–1.3 per depth level.</p></div>
+  </div>
+  <div class="fig">
+    <div class="row"><input type="text" id="f1" value="( p → q ) ∧ ( q → p )" aria-label="Formula over atoms p q r s t"><button id="go1">Transform</button></div>
+    <div class="err" id="err1" role="alert"></div>
+    <div class="row" id="pre1"></div>
+    <div class="stats">
+      <div class="stat"><div class="l">Fourier degree</div><div class="v" id="deg1">–</div></div>
+      <div class="stat"><div class="l">Support size k</div><div class="v" id="sup1">–</div></div>
+      <div class="stat"><div class="l">Spectral entropy</div><div class="v" id="ent1">–</div></div>
+      <div class="stat"><div class="l">True on</div><div class="v" id="tru1">–</div></div>
+    </div>
+    <div class="scroll"><svg id="ch1" viewBox="0 0 680 290" width="100%" style="min-width:520px" role="img" aria-label="Walsh coefficients of the formula, grouped by degree"></svg></div>
+    <div class="legend"><span><i class="sw" style="background:var(--pos)"></i>positive coefficient</span><span><i class="sw" style="background:var(--neg)"></i>negative coefficient</span><span class="mono" id="top1"></span></div>
+    <p class="cap">Exact transform of the target (true = +1). Type any formula with ¬ ∧ ∨ → over p q r s t, or ASCII ~ &amp; | ->. H2 tests whether projecting a trained model's residual onto just these k characters keeps its accuracy.</p>
+  </div>
+</section>
+
+<section id="exp2">
+  <div class="head"><div class="eyebrow">EXP-2 · small-model track · 60–90 GPU-h</div><h2>Does required depth track algebraic complexity?</h2>
+  <p>A k-link chain composes k maps, and the group the maps live in fixes the serial depth needed. Abelian and solvable groups compose by counting (TC⁰); S5 composition is NC¹-complete, so no constant-depth shortcut exists. Five rungs share the same surface: track one of five letters through k explicit permutations, 29 tokens per link.</p>
+  <div class="meta"><span>R0 Boolean monoid</span><span>Z2 polarity</span><span>Z5 translations</span><span>F20 affine</span><span>S5 all permutations</span></div></div>
+  <div class="preds">
+    <div class="pred"><b>H1 · fixed depth</b><p>Arm 1 (L = 4) critical length orders as R0 = 8 &gt; Z2 ≈ Z5 &gt; F20 &gt; S5, with S5 k* ≤ 4.</p></div>
+    <div class="pred"><b>H2 · looped</b><p>Arm 2 stays at ≥ 95% on every rung up to k = 8.</p></div>
+    <div class="pred"><b>H3 · iteration slopes</b><p>R0 ≤ 0.2 iterations per link; Z2 0.5–1.0; S5 at least 0.3 above Z2.</p></div>
+  </div>
+  <div class="fig">
+    <div class="legend" id="lg2"></div>
+    <div class="charts">
+      <div><div class="cap">Arm 1, fixed depth L = 4: accuracy against chain length</div><div class="chart"><canvas id="c2a" role="img" aria-label="Predicted fixed-depth accuracy against chain length for five rungs">R0 flat near 99%; Z2 and Z5 cross 90% near k = 6; F20 near 4.5; S5 near 3.</canvas></div></div>
+      <div><div class="cap">Arm 2, looped: iterations to halt against chain length</div><div class="chart"><canvas id="c2b" role="img" aria-label="Predicted looped iterations against chain length">R0 slope 0.15, Z2 0.75, Z5 0.8, S5 1.1 iterations per link.</canvas></div></div>
+    </div>
+    <p class="cap">Illustrative curves drawn through the pre-registered values, not data. The dotted line is the 90% threshold that defines k*.</p>
+  </div>
+</section>
+
+<section id="exp3">
+  <div class="head"><div class="eyebrow">EXP-3 · small-model track · ≤ 120 GPU-h</div><h2>Binding, not negation</h2>
+  <p>Seven of the eleven rule and fallacy pairs use the same tokens in different slots: modus ponens and affirming the consequent both hold <code>A → B</code> plus one atom, and only the role that atom fills decides validity. EXP-3 tests whether role–filler binding is what small transformers pay for, and whether a binding head (HRR or TPR) beats a plain head and SAFER at matched parameters.</p>
+  <div class="meta"><span>V1 extra head</span><span>V2 SAFER</span><span>V3 HRR</span><span>V4 TPR</span><span>±2% parameters</span></div></div>
+  <div class="preds">
+    <div class="pred"><b>B1 · where errors fall</b><p>Slot-only pairs carry at least 2× the error of pairs whose tokens differ.</p></div>
+    <div class="pred"><b>B2 · HRR head</b><p>≥ 1.5× parameter efficiency on binding-heavy items, ≤ 1.1× on binding-light ones.</p></div>
+    <div class="pred"><b>B3 · SAFER</b><p>No advantage on binding-heavy items: multiplier between 0.9 and 1.1.</p></div>
+  </div>
+  <div class="fig">
+    <div class="slider"><label for="L3">Bound pairs in superposition, L</label><input type="range" id="L3" min="1" max="16" step="1" value="6"><output id="L3o" for="L3">6</output></div>
+    <div class="slider"><label for="D3">Head width d<sub>h</sub></label><input type="range" id="D3" min="4" max="8" step="1" value="5"><output id="D3o" for="D3">32</output></div>
+    <div class="slider"><label for="A3">Attention focus on the target pair</label><input type="range" id="A3" min="0" max="100" step="5" value="0"><output id="A3o" for="A3">0%</output></div>
+    <div class="stats">
+      <div class="stat"><div class="l">Cosine to true filler</div><div class="v" id="ct3">–</div></div>
+      <div class="stat"><div class="l">Best wrong filler</div><div class="v" id="cw3">–</div></div>
+      <div class="stat"><div class="l">Retrieval, 200 trials</div><div class="v" id="acc3">–</div></div>
+      <div class="stat"><div class="l">Crosstalk (L−1)/d<sub>h</sub></div><div class="v" id="th3">–</div></div>
+    </div>
+    <div class="scroll"><svg id="ch3" viewBox="0 0 680 200" width="100%" style="min-width:480px" role="img" aria-label="Cosine of the unbound vector to each of 20 fillers"></svg></div>
+    <div class="row" style="justify-content:space-between"><div class="legend"><span><i class="sw" style="background:var(--teal)"></i>true filler for the queried role</span><span><i class="sw" style="background:var(--ink-3)"></i>other fillers in a pool of 20</span></div><button id="rs3">Resample</button></div>
+    <p class="cap">Real HRR arithmetic: unitary roles, binding by circular convolution, superposition by addition, unbinding by circular correlation. Crosstalk grows with L and shrinks with width; attention that focuses on one pair keeps the effective L near 1, which is the B4 prediction.</p>
+  </div>
+</section>
+
+<section id="exp4">
+  <div class="head"><div class="eyebrow">EXP-4 · pretrained track · ≈ 50 GPU-h</div><h2>Compiling the number helix</h2>
+  <p>Small LLMs store integers on a helix: a linear term plus circles of period 2, 5, 10 and 100. Adding b to a is then a rotation by 2π·b/T in each circle. Can that closed form, plus a small learned corrector, stand in for the layers after the point where the sum is formed, and save real compute?</p>
+  <div class="meta"><span>Pythia, Gemma-3, Llama-3.2 · 270M–1.4B</span><span>in-place replacement counts as zero savings</span></div></div>
+  <div class="preds">
+    <div class="pred"><b>H-a · closed form</b><p>Rotation alone matches the model's own answer on ≥ 95% of a + b prompts.</p></div>
+    <div class="pred"><b>H-c · bypass</b><p>Skipping later layers saves ≥ 30% of FLOPs and ≥ 10% wall-clock at ≤ 1 point of accuracy.</p></div>
+    <div class="pred"><b>H-e · null</b><p>Multiplication does not compile: under 40% agreement alone, under 70% with corrector.</p></div>
+  </div>
+  <div class="fig helix">
+    <img src="exp4-number-helix.png" alt="Numbers 0 to 99 on a helix of period 10; the path from 23 to 68 is highlighted, winding four and a half turns upward." width="1400" height="1500">
+    <div style="display:grid;gap:.8rem;min-width:0">
+      <h3>23 + 45 = 68 as a walk on the helix</h3>
+      <ol class="steps">
+        <li>Decode the angle of a and b from the residual stream, per period T.</li>
+        <li>Rotate: θ<sub>T</sub>(a+b) = θ<sub>T</sub>(a) + θ<sub>T</sub>(b) mod 2π. Four multiplies and two adds per period.</li>
+        <li>Re-encode the helix point for a + b and read out the answer directly.</li>
+        <li>A low-rank corrector with ≤ 1% of the skipped parameters closes the gap.</li>
+      </ol>
+      <p class="cap">Rendered in Blender from <code>docs/figures/render_exp4_helix.py</code>. Shows three of the nine basis functions: the linear term and the period-10 circle.</p>
+    </div>
+  </div>
+</section>
+
+<section id="exp5">
+  <div class="head"><div class="eyebrow">EXP-5 · pretrained track · ≈ 240 GPU-h</div><h2>Universal constants</h2>
+  <p>The RoPE base, attention sinks and SmoothQuant's α were each found by someone noticing a regularity shared across models, then exploited. EXP-5 looks for such regularities on purpose: five candidate constants, measured across six model families, seed replicates and training checkpoints.</p>
+  <div class="meta"><span>Pythia · GPT-2 · Gemma 3 · Qwen3 · Llama 3.2 · OLMo 2</span><span>20 models, ≤ 7B</span><span>kill bar: fewer than two learned constants</span></div></div>
+  <div class="fig">
+    <div class="scroll"><svg viewBox="0 0 680 548" width="100%" style="min-width:560px" role="img" aria-labelledby="t5 d5"><title id="t5">Five candidate constants by depth</title><desc id="d5">A layer stack from embeddings to unembedding, with each candidate constant pinned to the depth where it is expected, and the universality test below.</desc>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+      <g class="n"><rect x="60" y="28" width="200" height="32" rx="4"/><text class="s" x="160" y="44" text-anchor="middle" dominant-baseline="central">Unembedding W_U</text></g>
+      <g class="n"><rect x="60" y="420" width="200" height="32" rx="4"/><text class="s" x="160" y="436" text-anchor="middle" dominant-baseline="central">Embeddings, depth 0</text></g>
+      <g id="slabs"></g>
+      <line x1="56" y1="153" x2="264" y2="153" stroke="var(--coral)" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <path class="lead" d="M264 153 L292 153 L292 68 L318 68" style="stroke:var(--coral)" marker-end="url(#ar)"/>
+      <path class="lead" d="M252 189 L300 189 L300 152 L318 152" marker-end="url(#ar)"/>
+      <path class="lead" d="M252 240 L318 240" marker-end="url(#ar)"/>
+      <path class="lead" d="M252 274 L300 274 L300 320 L318 320" marker-end="url(#ar)"/>
+      <path class="lead" d="M252 308 L290 308 L290 404 L318 404" marker-end="url(#ar)"/>
+      <g class="n c"><rect x="320" y="40" width="320" height="56" rx="8"/><text class="h" x="340" y="60" dominant-baseline="central">Commitment depth</text><text class="s" x="340" y="78" dominant-baseline="central">Answer fixed by about 0.75 of depth</text></g>
+      <g class="n t"><rect x="320" y="124" width="320" height="56" rx="8"/><text class="h" x="340" y="144" dominant-baseline="central">Superposition density</text><text class="s" x="340" y="162" dominant-baseline="central">20 to 60 features per dimension</text></g>
+      <g class="n t"><rect x="320" y="208" width="320" height="56" rx="8"/><text class="h" x="340" y="228" dominant-baseline="central">Residual null space</text><text class="s" x="340" y="246" dominant-baseline="central">Never-read subspace peaks mid-depth</text></g>
+      <g class="n t"><rect x="320" y="292" width="320" height="56" rx="8"/><text class="h" x="340" y="312" dominant-baseline="central">Attention regimes</text><text class="s" x="340" y="330" dominant-baseline="central">Sink, sharp, previous-token, diffuse</text></g>
+      <g class="n t"><rect x="320" y="376" width="320" height="56" rx="8"/><text class="h" x="340" y="396" dominant-baseline="central">Periodic features</text><text class="s" x="340" y="414" dominant-baseline="central">Periods 2, 5, 10, 100; days 7; months 12</text></g>
+      <g class="n"><rect x="60" y="472" width="580" height="56" rx="8"/><text class="h" x="350" y="492" text-anchor="middle" dominant-baseline="central">Universal if CV across families ≤ 0.15 and ≤ 2 × CV across seeds</text><text class="s" x="350" y="510" text-anchor="middle" dominant-baseline="central">Same value at random init means architectural, not learned</text></g>
+    </svg></div>
+    <p class="cap">Depth positions are the predicted values. Each constant has a use if it holds: early exit from commitment depth, width compression from the null space, per-head attention kernels from the regimes, and EXP-4's period set from the inventory.</p>
+  </div>
+</section>
+
+<p class="cap" style="padding-top:1.5rem">Source: <code>docs/experiments/</code> and <code>design review spec</code> in the latent-logic repository. All predictions are pre-registered; no model has been trained yet.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const tok=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+function svgSet(svg,html){svg.innerHTML=html}
+
+/* EXP-5 slabs */
+(function(){let h='';for(let i=0;i<12;i++)h+=`<rect class="slab" x="70" y="${72+28*i}" width="180" height="22" rx="3"/>`;$('slabs').innerHTML=h})();
+
+/* EXP-1 Walsh */
+const AT=['p','q','r','s','t'];
+const PRE=[['XNOR','( p → q ) ∧ ( q → p )'],['XOR','( p ∧ ¬ q ) ∨ ( ¬ p ∧ q )'],['p ∧ q','p ∧ q'],['p ∨ q','p ∨ q'],['p → q','p → q'],['AND of 5','p ∧ q ∧ r ∧ s ∧ t'],['(p∧q) ∨ (r∧s)','( p ∧ q ) ∨ ( r ∧ s )']];
+function lex(s){s=s.replace(/->/g,'→').replace(/[~!]/g,'¬').replace(/&/g,'∧').replace(/\|/g,'∨');const t=[];for(const c of s){if(/\s/.test(c))continue;if('pqrst¬∧∨→()'.includes(c))t.push(c);else throw Error('Unknown symbol "'+c+'". Use atoms p q r s t with ¬ ∧ ∨ → and brackets.')}return t}
+function parse(s){const t=lex(s);let i=0;const pk=()=>t[i];
+ function imp(){const l=dis();if(pk()==='→'){i++;const r=imp();return x=>!l(x)||r(x)}return l}
+ function dis(){let l=con();while(pk()==='∨'){i++;const a=l,b=con();l=x=>a(x)||b(x)}return l}
+ function con(){let l=un();while(pk()==='∧'){i++;const a=l,b=un();l=x=>a(x)&&b(x)}return l}
+ function un(){const c=pk();if(c==='¬'){i++;const a=un();return x=>!a(x)}if(c==='('){i++;const e=imp();if(pk()!==')')throw Error('Add the missing closing bracket.');i++;return e}if(c&&AT.includes(c)){i++;const k=AT.indexOf(c);return x=>!!(x>>k&1)}throw Error(c?'Unexpected "'+c+'".':'The formula ends too early.')}
+ if(!t.length)throw Error('Enter a formula first.');const e=imp();if(i<t.length)throw Error('Unexpected "'+t[i]+'".');return e}
+const pc=m=>{let c=0;while(m){c+=m&1;m>>=1}return c};
+const ORDER=[...Array(32).keys()].sort((a,b)=>pc(a)-pc(b)||a-b);
+const nm=S=>S?AT.filter((_,k)=>S>>k&1).join(''):'∅';
+function walsh(){let f;try{f=parse($('f1').value)}catch(e){$('err1').textContent=e.message;return}$('err1').textContent='';
+ const v=[...Array(32)].map((_,x)=>f(x)?1:-1);
+ const c=ORDER.map(S=>{let s=0;for(let x=0;x<32;x++)s+=v[x]*(pc(x&S)%2?-1:1);return s/32});
+ const nz=c.map((a,i)=>[a,ORDER[i]]).filter(([a])=>Math.abs(a)>1e-9);
+ $('deg1').textContent=nz.length?Math.max(...nz.map(([,S])=>pc(S))):0;
+ $('sup1').textContent=nz.filter(([,S])=>S).length;
+ $('ent1').textContent=(-nz.reduce((h,[a])=>h+a*a*Math.log2(a*a),0)).toFixed(2)+' bits';
+ $('tru1').textContent=v.filter(a=>a>0).length+' / 32';
+ $('top1').textContent='largest: '+nz.slice().sort((a,b)=>Math.abs(b[0])-Math.abs(a[0])).slice(0,4).map(([a,S])=>'χ_'+nm(S)+' '+(a>0?'+':'')+a.toFixed(3)).join(', ');
+ const x0=48,w=592/32,y0=136,sc=106;let h='',start=0;
+ for(let d=0;d<=5;d++){const n=ORDER.filter(S=>pc(S)===d).length,xa=x0+start*w,xb=x0+(start+n)*w;
+  h+=`<rect x="${xa+1}" y="22" width="${xb-xa-2}" height="230" rx="4" fill="${d%2?'var(--sunk)':'none'}"/><text x="${(xa+xb)/2}" y="274" text-anchor="middle" font-size="12" fill="var(--ink-3)">deg ${d}</text>`;start+=n}
+ h+=`<line x1="${x0}" x2="640" y1="${y0}" y2="${y0}" stroke="var(--rule)"/>`;
+ [[1,'+1'],[0,'0'],[-1,'−1']].forEach(([val,l])=>h+=`<text x="40" y="${y0-val*sc+4}" text-anchor="end" font-size="12" fill="var(--ink-3)">${l}</text>`);
+ c.forEach((a,i)=>{const S=ORDER[i],bh=Math.abs(a)*sc,x=x0+i*w+w/2-6;
+  h+=bh>.3?`<rect x="${x}" y="${a>=0?y0-bh:y0}" width="12" height="${bh}" rx="2" fill="${a>=0?'var(--pos)':'var(--neg)'}"><title>χ_${nm(S)} = ${a.toFixed(4)}</title></rect>`:`<circle cx="${x+6}" cy="${y0}" r="1.6" fill="var(--ink-3)"><title>χ_${nm(S)} = 0</title></circle>`});
+ svgSet($('ch1'),h)}
+PRE.forEach(([l,s])=>{const b=document.createElement('button');b.textContent=l;b.type='button';b.onclick=()=>{$('f1').value=s;walsh()};$('pre1').appendChild(b)});
+$('go1').onclick=walsh;$('f1').addEventListener('keydown',e=>{if(e.key==='Enter')walsh()});$('f1').addEventListener('input',()=>{$('err1').textContent=''});
+walsh();
+
+/* EXP-2 charts */
+const RUNGS=[{n:'R0 Boolean monoid',v:'--s1',d:[],ks:null,sl:.15,p:'circle'},{n:'Z2 polarity',v:'--s2',d:[6,4],ks:6,sl:.75,p:'rect'},{n:'Z5 translations',v:'--s3',d:[2,3],ks:5.6,sl:.8,p:'triangle'},{n:'F20 affine',v:'--s4',d:[10,3,2,3],ks:4.5,sl:null,p:'rectRot'},{n:'S5 permutations',v:'--s5',d:[],ks:3,sl:1.1,p:'star'}];
+const K=[1,2,3,4,5,6,7,8];
+const acc=(ks,k)=>ks==null?99:100*(.5+.5/(1+Math.exp((k-(ks+1.386*.6))/.6)));
+let charts=[];
+function drawCharts(){if(!window.Chart)return;charts.forEach(c=>c.destroy());
+ const muted=tok('--ink-3'),grid=tok('--rule'),col=r=>tok(r.v);
+ $('lg2').innerHTML=RUNGS.map(r=>`<span><svg width="24" height="10" aria-hidden="true"><line x1="1" y1="5" x2="23" y2="5" stroke="${col(r)}" stroke-width="2" stroke-dasharray="${r.d.join(' ')}"/></svg>${r.n}</span>`).join('');
+ const ax=(t,min,max,step)=>({title:{display:true,text:t,color:muted,font:{size:11}},min,max,ticks:{color:muted,font:{size:11},stepSize:step},grid:{color:grid},border:{color:grid}});
+ const base={responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},interaction:{mode:'index',intersect:false}};
+ charts=[new Chart($('c2a'),{type:'line',data:{labels:K,datasets:[...RUNGS.map(r=>({label:r.n,data:K.map(k=>+acc(r.ks,k).toFixed(1)),borderColor:col(r),backgroundColor:col(r),borderDash:r.d,borderWidth:2,pointRadius:3,pointStyle:r.p,tension:.3})),{label:'90% threshold',data:K.map(()=>90),borderColor:muted,borderWidth:1,borderDash:[2,2],pointRadius:0}]},options:{...base,scales:{x:ax('chain length k'),y:ax('accuracy %',45,100,10)}}}),
+ new Chart($('c2b'),{type:'line',data:{labels:K,datasets:RUNGS.filter(r=>r.sl!=null).map(r=>({label:r.n+' ('+r.sl+' per link)',data:K.map(k=>+(1+r.sl*k).toFixed(2)),borderColor:col(r),backgroundColor:col(r),borderDash:r.d,borderWidth:2,pointRadius:3,pointStyle:r.p}))},options:{...base,scales:{x:ax('chain length k'),y:ax('iterations',0,11,2)}}})]}
+drawCharts();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawCharts);
+new MutationObserver(drawCharts).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* EXP-3 HRR */
+function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let k=0;k<len/2;k++){const h=i+k+len/2,ur=re[i+k],ui=im[i+k],vr=re[h]*cr-im[h]*ci,vi=re[h]*ci+im[h]*cr;re[i+k]=ur+vr;im[i+k]=ui+vi;re[h]=ur-vr;im[h]=ui-vi;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const gauss=()=>Math.sqrt(-2*Math.log(rnd()+1e-12))*Math.cos(2*Math.PI*rnd());
+const vec=d=>Array.from({length:d},()=>gauss()/Math.sqrt(d));
+const F=v=>{const re=v.slice(),im=new Array(v.length).fill(0);fft(re,im,false);return[re,im]};
+const unit=([re,im])=>{const m=re.map((r,i)=>Math.hypot(r,im[i])||1);return[re.map((r,i)=>r/m[i]),im.map((x,i)=>x/m[i])]};
+const cosv=(a,b)=>{let s=0,na=0,nb=0;for(let i=0;i<a.length;i++){s+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i]}return s/Math.sqrt(na*nb)};
+function trial(d,L,focus){const pool=Array.from({length:20},()=>vec(d));const idx=[...Array(20).keys()].sort(()=>rnd()-.5).slice(0,L);
+ const roles=Array.from({length:L},()=>unit(F(vec(d))));const a1=focus+(1-focus)/L,ao=(1-focus)/L;
+ const Mr=new Array(d).fill(0),Mi=new Array(d).fill(0);
+ idx.forEach((fi,i)=>{const[fr,fim]=F(pool[fi]),[rr,ri]=roles[i],w=i===0?a1:ao;for(let k=0;k<d;k++){Mr[k]+=w*(rr[k]*fr[k]-ri[k]*fim[k]);Mi[k]+=w*(rr[k]*fim[k]+ri[k]*fr[k])}});
+ const[qr,qi]=roles[0],Or=new Array(d),Oi=new Array(d);for(let k=0;k<d;k++){Or[k]=qr[k]*Mr[k]+qi[k]*Mi[k];Oi[k]=qr[k]*Mi[k]-qi[k]*Mr[k]}
+ fft(Or,Oi,true);return{sims:pool.map(p=>cosv(Or,p)),target:idx[0]}}
+function hrr(){const L=+$('L3').value,d=2**+$('D3').value,f=+$('A3').value/100;$('L3o').textContent=L;$('D3o').textContent=d;$('A3o').textContent=Math.round(f*100)+'%';
+ const s0=seed,t=trial(d,L,f),wrong=Math.max(...t.sims.filter((_,i)=>i!==t.target));
+ $('ct3').textContent=t.sims[t.target].toFixed(2);$('cw3').textContent=wrong.toFixed(2);
+ let ok=0;for(let n=0;n<200;n++){const r=trial(d,L,f);if(r.sims.indexOf(Math.max(...r.sims))===r.target)ok++}seed=s0;
+ $('acc3').textContent=Math.round(ok/2)+'%';$('th3').textContent=((L-1)/d).toFixed(2);
+ const x0=48,w=592/20,y0=100,sc=85;let h=`<line x1="${x0}" x2="640" y1="${y0}" y2="${y0}" stroke="var(--rule)"/>`;
+ [[1,'1'],[0,'0'],[-1,'−1']].forEach(([v,l])=>h+=`<text x="40" y="${y0-v*sc+4}" text-anchor="end" font-size="12" fill="var(--ink-3)">${l}</text>`);
+ t.sims.forEach((s,i)=>{const bh=Math.max(Math.abs(s)*sc,.5),x=x0+i*w+w/2-7;h+=`<rect x="${x}" y="${s>=0?y0-bh:y0}" width="14" height="${bh}" rx="2" fill="${i===t.target?'var(--teal)':'var(--ink-3)'}"><title>filler ${i+1}: ${s.toFixed(3)}</title></rect>`});
+ svgSet($('ch3'),h)}
+['L3','D3','A3'].forEach(id=>$(id).addEventListener('input',hrr));$('rs3').onclick=()=>{seed=(seed*48271)%2147483647||7;hrr()};hrr();
+</script>

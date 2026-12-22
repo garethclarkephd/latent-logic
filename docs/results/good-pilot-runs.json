@@ -1,0 +1,278 @@
+{
+ "name": "good-pilot",
+ "report_stage": "pilot",
+ "commit": "9212ade562ac6942861aed2688d7017a6b7b992a",
+ "code_fingerprint": "db6c3389cdd68d7d",
+ "lr": null,
+ "schedule": {
+  "max_steps": 200000,
+  "patience": 20000,
+  "jobs": 2
+ },
+ "runs": {
+  "2c0b24389f14": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "good",
+    "split": "id",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "627caf3a8fe2": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "good",
+    "split": "ex",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "9602984a2f2b": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "good",
+    "split": "id",
+    "rung": null,
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "b7ad0662c03c": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "good",
+    "split": "ex",
+    "rung": null,
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "c61161ebe23a": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "good",
+    "split": "ex",
+    "rung": null,
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "c968b532e7a5": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "good",
+    "split": "ex",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "ed3b2d0bb0ed": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "good",
+    "split": "id",
+    "rung": null,
+    "quick": false,
+    "seed": 1,
+    "split_seed": 1,
+    "arm": "fixed",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  },
+  "f392e29b7945": {
+   "stage": "pilot",
+   "status": "done",
+   "config": {
+    "task": "good",
+    "split": "id",
+    "rung": null,
+    "quick": false,
+    "seed": 0,
+    "split_seed": 0,
+    "arm": "looped",
+    "budget": "107K",
+    "T_max": 16,
+    "model": {},
+    "lr": 0.001,
+    "betas": [
+     0.9,
+     0.98
+    ],
+    "weight_decay": 0.1,
+    "warmup": 1000,
+    "min_lr_frac": 0.1,
+    "batch_size": 256,
+    "max_steps": 200000,
+    "patience": 20000,
+    "eval_every": 1000,
+    "val_max": 20000,
+    "grad_clip": null,
+    "tf32": true,
+    "skip_gate": false,
+    "extra_tests": []
+   }
+  }
+ }
+}

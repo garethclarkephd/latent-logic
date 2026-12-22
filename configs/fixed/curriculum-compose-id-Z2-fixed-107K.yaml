@@ -1,0 +1,16 @@
+# Tier 1 pilot cell (curriculum), written by scripts/tier1_pilot.py. Seeds: 0, 1 (pass --seed).
+task: compose
+split: id
+rung: Z2
+corpus: compose_fixed
+arm: fixed
+budget: 107K
+lr: 0.001
+curriculum:
+  key: k
+  start: 1
+  stop: 8
+  threshold: 0.95
+max_steps: 200000
+patience: 20000
+name: z2fixed-curriculum

@@ -1,0 +1,9 @@
+# Tier 1 pilot cell (throughput), written by scripts/tier1_pilot.py. Seeds: 0 (pass --seed).
+task: compose
+split: id
+arm: looped
+budget: 107K
+rung: Z2
+max_steps: 2000
+patience: 0
+name: tier1-throughput

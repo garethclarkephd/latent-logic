@@ -1,0 +1,11 @@
+# Tier 1 pilot cell (throughputpair), written by scripts/tier1_pilot.py. Seeds: 1 (pass --seed).
+task: compose
+split: id
+rung: Z2
+corpus: compose_x5
+arm: fixed
+budget: 107K
+lr: 0.001
+max_steps: 2000
+patience: 0
+name: repilot-throughputpair

@@ -1,0 +1,9 @@
+# Tier 1 pilot cell (seeds), written by scripts/tier1_pilot.py. Seeds: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 (pass --seed).
+task: good
+split: ex
+arm: fixed
+budget: 107K
+lr: 0.001
+max_steps: 200000
+patience: 0
+name: good-full
