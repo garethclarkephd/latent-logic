@@ -22,7 +22,10 @@ This repo restarts the MiniLang v2 and SAFER work. The design rationale is in [`
 [re-pilot](docs/results/compose-repilot.md), the fixed-depth model solved the no-flip control rung (R0) at every chain
 length from 1 to 8 (at least 0.998 on both seeds) and stayed at chance on the first flip rung (Z2). With
 [four times the data](docs/results/z2-fixed-x4.md) and a staged curriculum, none of four Z2 runs passed even the
-one-link stage.
+one-link stage. [`docs/results/tier1-synthesis.md`](docs/results/tier1-synthesis.md) synthesises the 94 pilot runs
+(including the position-parity shortcut caught by counterfactual testing), the 18-seed Phase 2 protocol and the
+claim-by-claim evidence table; [`docs/results/tier1-ruled-out.md`](docs/results/tier1-ruled-out.md) lists what Tier 1
+has ruled out.
 
 ## Install
 
