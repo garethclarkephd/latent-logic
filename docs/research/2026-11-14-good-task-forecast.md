@@ -1,9 +1,9 @@
 # Task `good`: forecast before the pilot
 
-- Date: 2026-11-14, written by Claude before any model was trained on `good` (generator at 95b3280, gate at 2639d1a).
+- Date: 2026-11-14, recorded before any model was trained on `good` (generator at 95b3280, gate at 2639d1a).
 - Page: https://claude.ai/artifact/FS9KBURKoHwdPBHhNAa7oF (private; source `docs/figures/good-task-page.html`).
-- Plan and its predictions G1-G4: [2026-11-14-good-task.md](../plans/2026-11-14-good-task.md).
-- Status: forecasts and suggestions are Claude's and have not been put to the owner as decisions.
+- Plan and its predictions G1-G4: `docs/plans/2026-11-14-good-task.md` (not published here).
+- Status: exploratory forecasts and suggestions; not pre-registered decision bars.
 
 ## Measured: what cheaper ways of answering would score
 

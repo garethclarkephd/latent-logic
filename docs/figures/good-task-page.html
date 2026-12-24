@@ -160,7 +160,7 @@ table.fc td:first-child{min-width:13rem}
     </div>
   </div>
   <div class="prose">
-    <p>The answer comes from two yes-or-no questions about the parties. The axiom covers one corner. Its mirror covers another. The owner's fifth position puts the mixed corner outside the axiom, where a second principle has to decide.</p>
+    <p>The answer comes from two yes-or-no questions about the parties. The axiom covers one corner. Its mirror covers another. The fifth position puts the mixed corner outside the axiom, where a second principle has to decide.</p>
   </div>
   <div class="quad" role="img" aria-label="Two questions give four answers: nobody better and nobody worse is neutral; somebody better and nobody worse is good; nobody better and somebody worse is bad; somebody better and somebody worse is mixed.">
     <div></div><div class="h">Nobody better off</div><div class="h">Somebody better off</div>
@@ -228,7 +228,7 @@ table.fc td:first-child{min-width:13rem}
 </section>
 
 <section id="forecast">
-  <div class="sec-head"><div class="eyebrow">Claude's forecast, 14 Nov 2026</div><h2>What the pilot will show</h2></div>
+  <div class="sec-head"><div class="eyebrow">Pre-pilot forecast, 14 Nov 2026</div><h2>What the pilot will show</h2></div>
   <div class="prose">
     <p>The pilot is eight runs at 107K parameters: two splits, two arms (four fixed layers, or a looped core), two seeds. The plan fixed four predictions, G1 to G4. The odds below are mine, with four forecasts of my own, F1 to F4.</p>
     <p class="status">Most likely outcome: both arms learn the random split. On the 4-to-8 test, good and bad stay near perfect and almost every error is a mixed table called good or bad, concentrated where one or two parties dissent among many. Pooled accuracy lands between 0.80 and 0.95, so G2 reads partial or carried over depending on the seed, and the arms cannot be told apart.</p>
@@ -262,9 +262,9 @@ table.fc td:first-child{min-width:13rem}
 <section id="why">
   <div class="sec-head"><div class="eyebrow">Significance</div><h2>Why it matters</h2></div>
   <div class="prose">
-    <p><strong>It makes the axiom checkable.</strong> The owner accepted that under the axiom goodness becomes a question of fact: does it benefit, and does it harm anyone? This is the first task in the repo whose label is that question. The label is computed from the outcomes, so a claim that an option is an objective good can be wrong, and a model's answer can be scored.</p>
+    <p><strong>It makes the axiom checkable.</strong> Under the axiom, goodness becomes a question of fact: does it benefit, and does it harm anyone? This is the first task in the repo whose label is that question. The label is computed from the outcomes, so a claim that an option is an objective good can be wrong, and a model's answer can be scored.</p>
     <p><strong>It separates two ideas of good that agree most of the time.</strong> Benefit without harm and benefit on balance give the same answer on three classes in four. They part on the mixed class, and most sharply when many gain and one loses. The task can therefore tell which of the two a model has learned, from its errors alone. That measurement is the contribution, more than the accuracy figure.</p>
-    <p><strong>It is the smallest version of the peace claim.</strong> In the bargaining account behind the owner's eighth position, a settlement both sides prefer to fighting is an option that is good against the default of war. Classifying one option is the first step. Searching a table for an option that is good against the default is the next, and is the "AGI finds deals" half of the claim in miniature.</p>
+    <p><strong>It is the smallest version of the peace claim.</strong> In the bargaining account behind the eighth position, a settlement both sides prefer to fighting is an option that is good against the default of war. Classifying one option is the first step. Searching a table for an option that is good against the default is the next, and is the "AGI finds deals" half of the claim in miniature.</p>
     <p><strong>For the repo's own goals it is a binding test, and a readable extrapolation test.</strong> The depth is two at every size, so it says nothing about recurrence. What it asks for is matching two cells that belong to the same party, which is the binding the Tier 2 predictions are about. Its 4-to-8 split is the first here where every token, length and position appears in training, so a failure can be read.</p>
   </div>
   <div class="bench">
@@ -272,7 +272,7 @@ table.fc td:first-child{min-width:13rem}
     <ul class="facts">
       <li>That a model values the axiom or would act on it. A pass shows it can compute the label.</li>
       <li>Anything about parties whose preferences are unknown, or about a default the parties dispute. The table states every preference and the question states the default. Both are open problems in the write-up.</li>
-      <li>Anything about trust or commitment, which the owner left open in the peace claim. Finding the deal is the part this task touches.</li>
+      <li>Anything about trust or commitment, which are left open in the peace claim. Finding the deal is the part this task touches.</li>
       <li>Anything about larger or pretrained models. Putting the same tables to one is a possible later step.</li>
     </ul>
   </div>
