@@ -66,7 +66,7 @@ good        p4 : a 2 b 0 c 1 ; p1 : a 1 b 1 c 3 ; p7 : a 0 b 0 c 0 ; ? c | a   â
 
 ### Reading a `good` item
 
-The task applies one axiom: an objective good is something that benefits without harm ([research note](docs/research/2026-11-14-reason-ethics-agi.md)).
+The task applies one axiom: an objective good is something that benefits without harm.
 
 | Symbol | What it represents |
 | --- | --- |
