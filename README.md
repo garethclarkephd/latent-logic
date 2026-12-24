@@ -2,6 +2,10 @@
 
 Small-model experiments testing whether weight-tied looped transformers gain reasoning depth over parameter-matched fixed-depth transformers on propositional-logic tasks where the minimum computation for every item is known exactly.
 
+![Visual abstract](docs/figures/visual-abstract.svg)
+
+**[Open interactive visual abstract →](https://garethclarkephd.github.io/garethclarkephd/visuals/latent-logic/interactive.html)**
+
 This repository restarts the **MiniLang v2** (planned synthetic-grammar control for agreement tracking) and **SAFER** (*Subversion Attention For Efficient Reasoning*) work. Standard transformer attention is purely additive (softmax-weighted sums), so negation, contradiction, and suppression must be built across multiple layers; SAFER is this project's name for a planned attention mechanism that adds a native negation/suppression operation directly to attention. The design rationale is in [`docs/design.md`](docs/design.md); the original briefs are in [`docs/background/`](docs/background/).
 
 ## Background

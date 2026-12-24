@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" role="img" aria-label="latent-logic — Counterfactual Collapse on the Position-Parity Axis">
+  <defs>
+    <style>
+      .t-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .t-mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+    </style>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334E68"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="1099" height="519" rx="12" fill="#FAFAF7" stroke="#D8D6CE" stroke-width="1"/>
+  <!-- Header -->
+  <text x="32" y="38" class="t-sans" font-size="21" font-weight="700" fill="#18222F" letter-spacing="-0.3">latent-logic — Counterfactual Collapse on the Position-Parity Axis</text>
+  <text x="32" y="60" class="t-sans" font-size="13" fill="#596575">Linear shortcut gates passed compose_x5; shifting token parity collapses accuracy to chance. Cue-free runs stop at k ≤ 2.</text>
+  <g transform="translate(1068, 26)">
+    <rect x="-213.7" y="0" width="213.7" height="24" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="-106.8" y="16" text-anchor="middle" class="t-mono" font-size="10.5" font-weight="600" fill="#B45309">PILOT: 94 RUNS · G1–G3 OPEN</text>
+  </g>
+  <line x1="32" y1="74" x2="1068" y2="74" stroke="#D8D6CE" stroke-width="1"/>
+  <rect x="32" y="92" width="570" height="372" rx="8" fill="#FFFFFF" stroke="#D8D6CE" stroke-width="1"/><text x="46" y="114" class="t-sans" font-size="12" font-weight="700" fill="#18222F">A. Counterfactual position-parity test (12 measured cells)</text><text x="588" y="114" text-anchor="end" class="t-mono" font-size="10" fill="#596575">z2-parity-check.md</text>
+  <line x1="102" y1="375.2" x2="505" y2="375.2" stroke="#334E68" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="94" y="379.2" text-anchor="end" class="t-mono" font-size="10.5" fill="#334E68">0.5</text>
+  <line x1="102" y1="334.3" x2="505" y2="334.3" stroke="#ECEAE3" stroke-width="1"/>
+  <text x="94" y="338.3" text-anchor="end" class="t-mono" font-size="10.5" fill="#596575">0.6</text>
+  <line x1="102" y1="293.3" x2="505" y2="293.3" stroke="#ECEAE3" stroke-width="1"/>
+  <text x="94" y="297.3" text-anchor="end" class="t-mono" font-size="10.5" fill="#596575">0.7</text>
+  <line x1="102" y1="252.3" x2="505" y2="252.3" stroke="#ECEAE3" stroke-width="1"/>
+  <text x="94" y="256.3" text-anchor="end" class="t-mono" font-size="10.5" fill="#596575">0.8</text>
+  <line x1="102" y1="211.4" x2="505" y2="211.4" stroke="#ECEAE3" stroke-width="1"/>
+  <text x="94" y="215.4" text-anchor="end" class="t-mono" font-size="10.5" fill="#596575">0.9</text>
+  <line x1="102" y1="170.4" x2="505" y2="170.4" stroke="#ECEAE3" stroke-width="1"/>
+  <text x="94" y="174.4" text-anchor="end" class="t-mono" font-size="10.5" fill="#596575">1.0</text>
+  <text x="130" y="368.2" text-anchor="start" class="t-mono" font-size="9.5" fill="#334E68">chance = 0.50</text>
+  <line x1="120" y1="148" x2="120" y2="408" stroke="#D8D6CE" stroke-width="1"/>
+  <text x="120" y="428" text-anchor="middle" class="t-sans" font-size="11.5" font-weight="600" fill="#18222F">Baseline</text>
+  <text x="120" y="443" text-anchor="middle" class="t-mono" font-size="9.5" fill="#596575">factor = 0</text>
+  <line x1="307" y1="148" x2="307" y2="408" stroke="#D8D6CE" stroke-width="1"/>
+  <text x="307" y="428" text-anchor="middle" class="t-sans" font-size="11.5" font-weight="600" fill="#18222F">R · parity removed</text>
+  <text x="307" y="443" text-anchor="middle" class="t-mono" font-size="9.5" fill="#596575">factor = 1</text>
+  <line x1="487" y1="148" x2="487" y2="408" stroke="#D8D6CE" stroke-width="1"/>
+  <text x="487" y="428" text-anchor="middle" class="t-sans" font-size="11.5" font-weight="600" fill="#18222F">K · parity kept</text>
+  <text x="487" y="443" text-anchor="middle" class="t-mono" font-size="9.5" fill="#596575">factor = 2</text>
+  <polyline points="120,170.4 307,378.5 487,248.2" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-opacity="0.82"/>
+  <circle cx="120" cy="170.4" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="307" cy="378.5" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="487" cy="248.2" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <polyline points="120,170.4 307,373.6 487,260.5" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-opacity="0.82"/>
+  <circle cx="120" cy="170.4" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="307" cy="373.6" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="487" cy="260.5" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <polyline points="120,170.4 307,376.9 487,290.0" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-opacity="0.82"/>
+  <circle cx="120" cy="170.4" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="307" cy="376.9" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="487" cy="290.0" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <polyline points="120,170.4 307,377.7 487,329.3" fill="none" stroke="#B45309" stroke-width="1.8" stroke-opacity="0.72"/>
+  <circle cx="120" cy="170.4" r="3.4" fill="#B45309" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="307" cy="377.7" r="3.4" fill="#B45309" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="487" cy="329.3" r="3.4" fill="#B45309" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <polyline points="120,170.4 307,380.6 487,194.6" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-opacity="0.82"/>
+  <circle cx="120" cy="170.4" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="307" cy="380.6" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="487" cy="194.6" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <polyline points="120,170.4 307,375.2 487,255.2" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-opacity="0.82"/>
+  <circle cx="120" cy="170.4" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="307" cy="375.2" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="487" cy="255.2" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <polyline points="120,170.4 307,374.8 487,313.0" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-opacity="0.82"/>
+  <circle cx="120" cy="170.4" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="307" cy="374.8" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="487" cy="313.0" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <polyline points="120,170.4 307,375.2 487,349.8" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-opacity="0.72"/>
+  <circle cx="120" cy="170.4" r="3.4" fill="#94A3B8" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="307" cy="375.2" r="3.4" fill="#94A3B8" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="487" cy="349.8" r="3.4" fill="#94A3B8" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <polyline points="120,171.6 307,375.2 487,241.3" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-opacity="0.82"/>
+  <circle cx="120" cy="171.6" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="307" cy="375.2" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="487" cy="241.3" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <polyline points="120,170.8 307,376.5 487,279.4" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-opacity="0.82"/>
+  <circle cx="120" cy="170.8" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="307" cy="376.5" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="487" cy="279.4" r="3.4" fill="#B91C1C" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <polyline points="120,171.2 307,375.6 487,316.2" fill="none" stroke="#B45309" stroke-width="1.8" stroke-opacity="0.72"/>
+  <circle cx="120" cy="171.2" r="3.4" fill="#B45309" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="307" cy="375.6" r="3.4" fill="#B45309" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="487" cy="316.2" r="3.4" fill="#B45309" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <polyline points="120,171.6 307,376.9 487,357.6" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-opacity="0.72"/>
+  <circle cx="120" cy="171.6" r="3.4" fill="#94A3B8" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="307" cy="376.9" r="3.4" fill="#94A3B8" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <circle cx="487" cy="357.6" r="3.4" fill="#94A3B8" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="0.8"/>
+  <text x="499" y="198.6" class="t-mono" font-size="9.5" fill="#B91C1C">0.941 (s1 k=1)</text>
+  <text x="499" y="361.6" class="t-mono" font-size="9.5" fill="#596575">0.543</text>
+  <text x="130" y="163.2" class="t-mono" font-size="9.5" fill="#18222F">0.997–1.000</text>
+  <line x1="48" y1="134" x2="64" y2="134" stroke="#B91C1C" stroke-width="2.5"/>
+  <text x="70" y="137.5" class="t-sans" font-size="10.5" fill="#596575">8 cue used (K-R ≥ 0.15)</text>
+  <line x1="212" y1="134" x2="228" y2="134" stroke="#B45309" stroke-width="2.5"/>
+  <text x="234" y="137.5" class="t-sans" font-size="10.5" fill="#596575">2 partial</text>
+  <line x1="297" y1="134" x2="313" y2="134" stroke="#94A3B8" stroke-width="2.5"/>
+  <text x="319" y="137.5" class="t-sans" font-size="10.5" fill="#596575">2 unreadable (K ≤ 0.60)</text>
+  <rect x="620" y="92" width="448" height="372" rx="8" fill="#FFFFFF" stroke="#D8D6CE" stroke-width="1"/><text x="634" y="114" class="t-sans" font-size="12" font-weight="700" fill="#18222F">B. Pre-registered depth bet vs cue-free pilot</text><text x="1054" y="114" text-anchor="end" class="t-mono" font-size="10" fill="#596575">SCHEMATIC · not data</text>
+  <rect x="674.0" y="156" width="52.6" height="214" fill="#CCFBF1" fill-opacity="0.45"/>
+  <text x="700.3" y="253.3" text-anchor="middle" class="t-mono" font-size="9" font-weight="600" fill="#0F766E">k ≤ 2</text>
+  <text x="700.3" y="266.3" text-anchor="middle" class="t-sans" font-size="8.8" fill="#0F766E">cue-free</text>
+  <text x="700.3" y="278.3" text-anchor="middle" class="t-sans" font-size="8.8" fill="#0F766E">pilot limit</text>
+  <line x1="674" y1="337.6" x2="1042" y2="337.6" stroke="#334E68" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="666" y="341.1" text-anchor="end" class="t-mono" font-size="10" fill="#596575">0.50</text>
+  <line x1="674" y1="256.5" x2="1042" y2="256.5" stroke="#ECEAE3" stroke-width="1" />
+  <text x="666" y="260.0" text-anchor="end" class="t-mono" font-size="10" fill="#596575">0.75</text>
+  <line x1="674" y1="175.5" x2="1042" y2="175.5" stroke="#ECEAE3" stroke-width="1" />
+  <text x="666" y="179.0" text-anchor="end" class="t-mono" font-size="10" fill="#596575">1.00</text>
+  <text x="674.0" y="386" text-anchor="middle" class="t-mono" font-size="10" fill="#596575">1</text>
+  <text x="726.6" y="386" text-anchor="middle" class="t-mono" font-size="10" fill="#596575">2</text>
+  <text x="779.1" y="386" text-anchor="middle" class="t-mono" font-size="10" fill="#596575">3</text>
+  <text x="831.7" y="386" text-anchor="middle" class="t-mono" font-size="10" fill="#596575">4</text>
+  <text x="884.3" y="386" text-anchor="middle" class="t-mono" font-size="10" fill="#596575">5</text>
+  <text x="936.9" y="386" text-anchor="middle" class="t-mono" font-size="10" fill="#596575">6</text>
+  <text x="989.4" y="386" text-anchor="middle" class="t-mono" font-size="10" fill="#596575">7</text>
+  <text x="1042.0" y="386" text-anchor="middle" class="t-mono" font-size="10" fill="#596575">8</text>
+  <text x="858.0" y="404" text-anchor="middle" class="t-sans" font-size="10.5" fill="#596575">Chain length k (Z2 polarity flips)</text>
+  <polyline points="674.0,177.1 726.6,177.1 779.1,177.1 831.7,177.1 884.3,177.1 936.9,177.1 989.4,177.1 1042.0,177.1" fill="none" stroke="#334E68" stroke-width="2" stroke-dasharray="3 3"/>
+  <polyline points="674.0,188.4 726.6,191.7 779.1,194.9 831.7,198.2 884.3,201.4 936.9,204.6 989.4,207.9 1042.0,211.1" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <polyline points="674.0,188.4 726.6,188.4 779.1,191.7 831.7,201.4 884.3,246.8 936.9,318.1 989.4,334.3 1042.0,337.6" fill="none" stroke="#B91C1C" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <text x="1036.7" y="170.6" text-anchor="end" class="t-mono" font-size="9.5" fill="#334E68">R0 control (measured ≥ 0.998)</text>
+  <text x="1036.7" y="227.3" text-anchor="end" class="t-mono" font-size="9.5" fill="#0F766E">Arm 2 looped (bet: stays high)</text>
+  <text x="1036.7" y="324.6" text-anchor="end" class="t-mono" font-size="9.5" fill="#B91C1C">Arm 1 fixed L=4 (bet: falls ~k=6)</text>
+  <rect x="638" y="410" width="412" height="42" rx="6" fill="#F1F5F9" stroke="#D8D6CE"/>
+  <text x="650" y="427" class="t-sans" font-size="10.5" font-weight="600" fill="#18222F">Phase 2 power gate (Fisher exact, 2-sided α = 0.05)</text>
+  <text x="650" y="442" class="t-mono" font-size="9.8" fill="#596575">n=2 seeds: p ≥ 0.333  ·  n=15: 67.5%  ·  n=18: 83.3% (0.75 vs 0.25)</text>
+  <!-- Footer -->
+  <line x1="32" y1="482" x2="1068" y2="482" stroke="#D8D6CE" stroke-width="1"/>
+  <text x="32" y="504" class="t-mono" font-size="10.5" fill="#596575">Sources: docs/results/z2-parity-check.md · z2-fixed-full.md · tier1-synthesis.md (commit 3af7e43)</text>
+  <text x="1068" y="504" text-anchor="end" class="t-mono" font-size="10.5" fill="#596575">Right panel dashed lines = pre-registered schematic</text>
+</svg>
