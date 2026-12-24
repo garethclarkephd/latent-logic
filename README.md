@@ -1,6 +1,6 @@
 # latent-logic
 
-Small-model experiments on latent reasoning and SAFER (Subversion Attention For Efficient Reasoning), built on propositional-logic tasks where the minimum computation for every item is known exactly.
+Small-model experiments on latent reasoning and Subversion Attention For Efficient Reasoning (SAFER), built on propositional-logic tasks where the minimum computation for every item is known exactly.
 
 This repo restarts the MiniLang v2 and SAFER work. The design rationale is in [`docs/design.md`](docs/design.md); the original briefs are in [`docs/background/`](docs/background/). [`docs/experiments/`](docs/experiments/README.md) maps the six experiments and their order.
 
