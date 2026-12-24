@@ -1,16 +1,8 @@
-# ICHEC National Service, Class C application: draft
+# ICHEC National Service, Class C application
 
-Drafted 2026-11-14 against the interim-service project page (Context and Outcome, Methodology, Justification; 2–3 pages; 2,500 normalised node hours, 1,000 GB, 12 months). Everything above the line below is for the owner and is removed before submitting.
-
-**Before submitting**
-- [ ] Fill every `[OWNER: …]` field.
-- [ ] Confirm with the ICHEC Helpdesk that an adjunct appointment meets the applicant wording (Group Leader, Professor, Lecturer, Post-doc, Graduate Student).
-- [ ] Active ICHEC account for the PI; LuxProvide Terms of Use signed by the PI.
-- [ ] Proposal and abstract exported as two PDFs; apply at register.ichec.ie.
-- [ ] Check the page count in the PDF. With 23 references the proposal may pass 3 pages; set the reference list in small type or cut references 9, 10 and 14 first.
-- [ ] Re-check the figures marked "assumed" once the laptop probe has run.
-
-**Owner's answers (2026-11-14):** "1,800 as drafted", then "Move to 18, 2,116 h" once the power figure was corrected; "Unfunded", "No, first project", "Public with the results".
+Prepared 2026-11-14 against the interim-service project page: Context and Outcome,
+Methodology and Justification within 2-3 pages, against limits of 2,500 normalised node
+hours, 1,000 GB and 12 months.
 
 ### Each claim and what supports it
 
@@ -57,11 +49,10 @@ Does recurrence buy reasoning depth in small transformers trained on proposition
 | Field | Entry |
 |---|---|
 | Project class | C |
-| PI | [OWNER: name, post, department, institution, address, email] |
+| PI | Gareth Clarke |
 | Scientific area | Computer science: machine learning, interpretability |
 | Funding source | Unfunded |
 | Grant number | n/a |
-| Proposed start | [OWNER: date] |
 | Duration | 12 months |
 | Resources | 2,116 normalised node hours (610 GPU node hours, 60 CPU node hours); 100 GB storage; under 16 GB of RAM per run |
 

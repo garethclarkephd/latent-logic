@@ -13,10 +13,16 @@ This repo restarts the MiniLang v2 and SAFER work. The design rationale is in [`
 | Splits (threshold, compound/CFQ-style, minimal-pair, formula, function, group) | Done, tested |
 | Shortcut baselines and the tier-0 gate (`data/shortcut.py`, `scripts/tier0_gate.py`) | Done; report in [`docs/results/tier0-gate.md`](docs/results/tier0-gate.md) |
 | Binding primitives (`models/binding.py`: HRR and TPR bind / unbind, pure functions) | Done, tested |
-| Model arms 1 (fixed depth) and 2 (looped, convergence exit), with parameter matching | Built and tested; smoke runs only |
-| Training loop, evaluation metrics, activation and Walsh probes | Built and tested; Tier 1 pilot runs and report pending |
+| Model arms 1 (fixed depth) and 2 (looped, convergence exit), with parameter matching | Built, tested and run in the Tier 1 pilot |
+| Training loop, evaluation metrics, activation and Walsh probes | Built and tested; pilot report in [`docs/results/tier1-pilot.md`](docs/results/tier1-pilot.md), follow-up runs in [`docs/results/`](docs/results/) |
 | Model arms 3â€“5 | Planned ([`configs/arms.yaml`](configs/arms.yaml)) |
 | Agreement control grammar (MiniLang v2) | To re-implement |
+
+**Results so far are pilot readings at one or two seeds. They do not pass or fail any prediction.** In the
+[re-pilot](docs/results/compose-repilot.md), the fixed-depth model solved the no-flip control rung (R0) at every chain
+length from 1 to 8 (at least 0.998 on both seeds) and stayed at chance on the first flip rung (Z2). With
+[four times the data](docs/results/z2-fixed-x4.md) and a staged curriculum, none of four Z2 runs passed even the
+one-link stage.
 
 ## Install
 
@@ -57,7 +63,7 @@ good        p4 : a 2 b 0 c 1 ; p1 : a 1 b 1 c 3 ; p7 : a 0 b 0 c 0 ; ? c | a   â
 
 ### Reading a `good` item
 
-The task applies one axiom: an objective good is something that benefits without harm ([research note](docs/research/2026-11-14-reason-ethics-agi.md), [spec](docs/plans/2026-11-14-good-task.md)).
+The task applies one axiom: an objective good is something that benefits without harm ([research note](docs/research/2026-11-14-reason-ethics-agi.md)).
 
 | Symbol | What it represents |
 | --- | --- |
