@@ -137,7 +137,7 @@ Phase 1 results (48 runs on a simple SVO grammar): universal memorisation regard
 
 ### Researcher context
 
-Gareth Clarke, Head of Data Science & Analytics at InnoGlobal Research and Adjunct Assistant Professor at Trinity College Dublin. PhD in multimodal nanomaterials for cancer theranostics. Currently focused on neural network interpretability, compositional generalisation, and topological/geometric visualisation approaches. Uses Claude Code CLI, VS Code, GitHub, Obsidian. Prefers peer-level collaborative interaction and concise, direct communication.
+Gareth Clarke, Head of Data Science & Analytics at InnoGlobal Research and Adjunct Assistant Professor at Trinity College Dublin (at the time of writing). PhD in multimodal nanomaterials for cancer theranostics. Currently focused on neural network interpretability, compositional generalisation, and topological/geometric visualisation approaches. Uses Claude Code CLI, VS Code, GitHub, Obsidian. Prefers peer-level collaborative interaction and concise, direct communication.
 
 ## Open questions
 
