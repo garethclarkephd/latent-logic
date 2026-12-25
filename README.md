@@ -26,8 +26,6 @@ The multi-seed comparison ([`docs/results/tier1-synthesis.md`](docs/results/tier
 2. **Fixed-depth ceiling:** Does a parameter-matched fixed-depth transformer (`L = 4`) fail beyond a predictable chain length on polarity-flipping chains (`Z2`) while remaining flat on the no-flip control rung (`R0`)?
 3. **Architecture separation after shortcut removal:** Do fixed-depth and looped models differ reliably across 18 seeds per arm once positional and linear shortcuts are excluded?
 
-A clean negative answer is treated as equally informative because weight-tied looping is widely proposed as a route to depth generalisation.
-
 ## Falsification Strategy
 
 - **Tier-0 surface-baseline gate:** Every generated dataset must pass five non-reasoning shortcut baselines (order-free bag of tokens, kNN, exact match, local window, and position-blind bigram) before model training. Normalised gain over the majority class must satisfy `g = (acc - majority) / (1 - majority) <= 0.10` (two-sided for binary tasks, flagging systematic anti-predictors as `FAIL (inverted)`). Gate rule recorded as decision D4 in [`docs/plans/2026-10-24-tier0-progress.md`](docs/plans/2026-10-24-tier0-progress.md).
@@ -43,7 +41,7 @@ A clean negative answer is treated as equally informative because weight-tied lo
 
 ## Preliminary Results (Tier 1 Pilot — 94 Runs)
 
-**Results so far are pilot readings at one or two seeds; they do not pass or fail any pre-registered prediction.** Full synthesis, claim-by-claim audit, and verified references live in [`docs/results/tier1-synthesis.md`](docs/results/tier1-synthesis.md); ruled-out hypotheses live in [`docs/results/tier1-ruled-out.md`](docs/results/tier1-ruled-out.md).
+These are pilot readings at one or two seeds, too few to decide the pre-registered questions. The full synthesis and references are in [`docs/results/tier1-synthesis.md`](docs/results/tier1-synthesis.md); ruled-out hypotheses live in [`docs/results/tier1-ruled-out.md`](docs/results/tier1-ruled-out.md).
 
 - **Surface gate passed, yet shortcut survived:** On the `compose_x5` corpus, models reached 8-step chains using a position-parity cue invisible to linear position-aware baselines (<= `0.524`). Counterfactual position shifts across 12 cells read *partial* (8 cells cue used, 2 partial, 2 unreadable; [`docs/results/z2-parity-check.md`](docs/results/z2-parity-check.md)).
 - **After removing the cue (fixed-width literals):** On the [re-pilot](docs/results/compose-repilot.md), the fixed-depth model solved the no-flip control rung (`R0`) across lengths `k = 1..8` (`>= 0.998` on both seeds) and stayed at chance on `Z2`. Across 12 follow-up runs with fixed-width literals, no early stop, and 4x corpus size, **no run composed beyond 2 steps** ([`z2-fixed.md`](docs/results/z2-fixed.md), [`z2-fixed-full.md`](docs/results/z2-fixed-full.md), [`z2-fixed-x4.md`](docs/results/z2-fixed-x4.md)).
@@ -88,7 +86,7 @@ latent-logic stats data/compose.jsonl
 - `src/good_probe/` — Zero-training evaluation of pretrained open-weights models on `good` (with optional written working).
 - `scripts/` — `setup_venv.py`, `tier0_gate.py`, `good_pilot.py`, `good_probe*.py`.
 - `configs/arms.yaml` — Model arm configurations.
-- `docs/` — `design.md`, `experiments/`, `plans/` (13 scrubbed Tier 0/1 working plans and decision ledgers), `results/` (including `tier1-synthesis.md` and `tier1-ruled-out.md`), `background/`, and `roadmap.md`.
+- `docs/` — `design.md`, `experiments/`, `plans/` (Tier 0/1 working plans and decision ledgers), `results/` (including `tier1-synthesis.md` and `tier1-ruled-out.md`), `background/`, and `roadmap.md`.
 - `tests/` — Unit and generator verification suites.
 
 ## References
